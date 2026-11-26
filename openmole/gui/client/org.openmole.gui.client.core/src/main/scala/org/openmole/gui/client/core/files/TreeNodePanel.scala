@@ -591,7 +591,7 @@ class TreeNodePanel:
                   )
                 else Seq()
 
-              val upper = goToDirButton(currentDir.parent).amend("..", marginLeft := "33px", fontSize := "25px", paddingBottom := "10px")
+              val upper = goToDirButton(currentDir.parent).amend("..", marginLeft := "30px", fontSize := "25px", paddingBottom := "14px", marginBottom := "4px", background := "#795c85", cls := "dir")
               upper +: (content ++ more)
           }
         }
@@ -692,7 +692,7 @@ class TreeNodePanel:
               case _: TreeNode.Directory =>
                 tn.gitStatus match
                   case Some(GitStatus.Root) => Icon(_.name := "square-git", _.family := "brands")(marginLeft := "-5px", fontSize := "25px") //div(cls := "specific-file git", cursor.pointer)
-                  case _ => div(cls := "dir plus bi-plus", cursor.pointer)
+                  case _ => div(cls := "dir bi-plus", cursor.pointer)
               case f: TreeNode.File =>
                 if (f.pluginState.isPlugin)
                 then
