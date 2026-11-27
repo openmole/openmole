@@ -178,8 +178,10 @@ class TreeNodePanel:
     div(
       fileActions,
       message,
-      div(fileItemCancel, "Cancel", onClick --> { _ => closeMultiTool }),
-      div(fileItemWarning, okText, onClick --> { _ => todo() })
+      ButtonGroup(_.label := "OMSControl")(
+        Button(_.appearance.outlined, _.variant.neutral, _.cls := "buttonWhite", _.onClick --> { _ => closeMultiTool })("Cancel"),
+        Button(_.variant.danger,_.onClick --> { _ => todo() })(okText)
+      )
     )
 
   def archiveFiles(sp: Seq[SafePath]) =

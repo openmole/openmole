@@ -13,6 +13,8 @@ import org.openmole.gui.client.ext.ClientUtil
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.client.core.Waiter.*
 import com.raquo.laminar.nodes.ReactiveHtmlElement
+import io.github.nguyenyou.webawesome.laminar.{Button, ButtonGroup}
+
 import scala.concurrent.Future
 
 object FileToolBox:
@@ -222,14 +224,12 @@ class FileToolBox(initSafePath: SafePath, showExecution: () => Unit, pluginState
     div(
       fileActions,
       div(text, width := "50%", margin := "10px"),
-      div(fileItemCancel, "Cancel", onClick --> {
-        _ => actionConfirmation.set(None)
-      }),
-      div(fileItemWarning, "OK", onClick --> {
-        _ =>
+      ButtonGroup(_.label := text.filterNot(_ == ' ').take(10))(
+        Button(_.appearance.outlined, _.variant.neutral, _.cls := "buttonWhite", _.onClick --> { _ => actionConfirmation.set(None) })("Cancel"),
+        Button(_.variant.danger,_.onClick --> { _ =>
           todo()
-          actionConfirmation.set(None)
-      })
+          actionConfirmation.set(None) })("OK")
+      )
     )
 
   def contentRoot(using panels: Panels, api: ServerAPI, basePath: BasePath, plugins: GUIPlugins, pluginServices: PluginServices, notificationAPI: NotificationService) =
