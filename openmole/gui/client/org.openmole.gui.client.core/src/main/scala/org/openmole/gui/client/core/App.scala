@@ -115,6 +115,7 @@ class OpenMOLEGUI(using panels: Panels, pluginServices: PluginServices, api: Ser
         panels.treeNodePanel.plusFile.set(false)
         panels.treeNodePanel.clearCurrentErrorView
         panels.treeNodePanel.treeNodeManager.resetFileFinder
+        panels.treeNodePanel.treeNodeManager.selected.set(Seq())
         panels.treeNodePanel.fileToolBar.searchValue.set("")
 
       dom.window.onkeydown = (k: KeyboardEvent) => {

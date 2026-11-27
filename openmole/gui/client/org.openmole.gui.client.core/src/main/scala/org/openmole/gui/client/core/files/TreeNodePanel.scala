@@ -565,12 +565,17 @@ class TreeNodePanel:
                   val checked =
                     if multiTool == MultiTool.On || multiTool == MultiTool.Git
                     then
-                      val allCheck: Input = checkbox(false)
-                      allCheck.amend(
-                        cls := "file0", marginBottom := "3px", onClick --> { _ =>
-                          treeNodeManager.switchAllSelection(nodes.data.map { tn => currentDir ++ tn.name }, allCheck.ref.checked)
-                        }
-                      )
+                      Checkbox(
+                        _.size.small,
+                        _.checked := false,
+                        _.inContext { ctx =>
+                          onClick --> { _ =>
+                            treeNodeManager.switchAllSelection(nodes.data.map { tn => currentDir ++ tn.name }, ctx.ref.checked)
+                          }
+                        },
+                        _.cls := "file0",
+                        _.marginBottom := "15px"
+                      )()
                     else emptyNode
                   fileToolBar.gitBranchList.set(nodes.branchData)
                   commitable.set(nodes.data.map(d => d.name -> d.gitStatus).filter(x => x._2.contains(Untracked) || x._2.contains(Conflicting) || x._2.contains(Modified)).map(_._1))
@@ -591,8 +596,11 @@ class TreeNodePanel:
                   )
                 else Seq()
 
-              val upper = goToDirButton(currentDir.parent).amend("..", marginLeft := "30px", fontSize := "25px", paddingBottom := "14px", marginBottom := "4px", background := "#795c85", cls := "dir")
-              upper +: (content ++ more)
+              if multiTool == MultiTool.Off
+              then
+                val upper = goToDirButton(currentDir.parent).amend("..", marginLeft := "30px", fontSize := "25px", paddingBottom := "14px", marginBottom := "4px", background := "#795c85", cls := "dir")
+                upper +: (content ++ more)
+              else (content ++ more)
           }
         }
 
@@ -684,7 +692,7 @@ class TreeNodePanel:
     def dirBox(tn: TreeNode)(using plugins: GUIPlugins) =
       div(
         child <-- multiTool.signal.combineWith(treeNodeManager.selected.signal).map { case (mcot, selected) =>
-          if (mcot == MultiTool.On || mcot == MultiTool.Git) checkbox(isSelected(selected)).amend(onClick --> { _ =>
+          if (mcot == MultiTool.On || mcot == MultiTool.Git) Checkbox(_.size.small, _.checked := isSelected(selected))().amend(onClick --> { _ =>
             treeNodeManager.switchSelection(tnSafePath)
           })
           else {
@@ -749,7 +757,10 @@ class TreeNodePanel:
             },
             cls := s"file1 ${gitDivStatus(tn)}", fileClick(todo), draggable := true
           ),
-          i(timeOrSize(tn), cls := "file2"),
+          child <-- multiTool.signal.map:
+            case On=> div()
+            case _=> i(timeOrSize(tn), cls := "file2")
+          ,
           child <--
             multiTool.signal.map:
               case On | Git => emptyNode
