@@ -168,7 +168,7 @@ object ContainerTask:
           (cacheId(image) ++ install ++ volumeCacheKey ++ embedCacheKey ++ Seq("sif")).mkString("\n")
         .toString
 
-    val cacheDirectory = summon[Workspace].tmpDirectory /> "container" /> "cached" /> cacheKey
+    val cacheDirectory = containerDirectory(summon[Workspace]) /> cacheKey
     val serializedSingularityImage = cacheDirectory / "singularityImage.bin"
 
     val installedImage =
@@ -258,6 +258,7 @@ object ContainerTask:
     )
 
   def repositoryDirectory(workspace: Workspace): File = workspace.persistentDir /> "container" /> "repos"
+  def containerDirectory(workspace: Workspace): File = workspace.tmpDirectory /> "container" /> "cached"
 
   def workDirectoryValue(imageWorkDirectory: Option[String], workDirectory: Option[String]) =
     workDirectory.orElse(imageWorkDirectory.filter(_.trim.nonEmpty)).getOrElse("/")
