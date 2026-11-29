@@ -141,6 +141,22 @@ object ContainerTask:
           (r.file, InstalledSingularityImage.EmbeddedResource(s"$resourcesPath/$hash", r.destination, hash))
     else Seq()
 
+  def createSIFOverlay(containerSystem: SingularitySIF, buildParameters: ExternalTask.BuildParameters, installedImage: _root_.container.Singularity.SingularityImageFile, embeddedResources: Seq[InstalledSingularityImage.EmbeddedResource])(using TmpDirectory, OutputRedirection, EventDispatcher, FileService) =
+
+    containerSystem match
+      case overlay: SingularityOverlay if overlay.copy =>
+        val overlayImageFile = TmpDirectory.newFile("overlay", ".img")
+        val initializedOverlay =
+          buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Building", s"Building overlay"):
+            _root_.container.Singularity.createOverlay(overlayImageFile, overlay.size, output = summon[OutputRedirection].output, error = summon[OutputRedirection].error)
+        InstalledSingularityImage.InstalledSIFOverlayImage(installedImage, overlay, embeddedResources, Some(initializedOverlay))
+      case overlay: SingularityOverlay =>
+        InstalledSingularityImage.InstalledSIFOverlayImage(installedImage, overlay, embeddedResources, None)
+      case overlay: SingularityDirectoryOverlay =>
+        InstalledSingularityImage.InstalledSIFDirectoryOverlayImage(installedImage, overlay, embeddedResources)
+      case memory: SingularityMemory =>
+        InstalledSingularityImage.InstalledSIFMemoryImage(installedImage, memory, embeddedResources)
+
 
   def installSIF(
     containerSystem: SingularitySIF,
@@ -169,7 +185,7 @@ object ContainerTask:
           (cacheId(image) ++ install ++ volumeCacheKey ++ embedCacheKey ++ Seq("sif")).mkString("\n")
         .toString
 
-    val cacheDirectory = containerDirectory(summon[Workspace]) /> cacheKey
+    val cacheDirectory = containerDirectory(summon[Workspace]) /> "cache" /> cacheKey
     val serializedSingularityImage = cacheDirectory / "singularityImage.bin"
 
     val installedImage =
@@ -204,19 +220,7 @@ object ContainerTask:
             summon[SerializerService].serialize(singularityImage, serializedSingularityImage)
             singularityImage
 
-    containerSystem match
-      case overlay : SingularityOverlay if overlay.copy =>
-        val overlayImageFile = TmpDirectory.newFile("overlay", ".img")
-        val initializedOverlay =
-          buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Building", s"Building overlay"):
-            _root_.container.Singularity.createOverlay(overlayImageFile, overlay.size, output = summon[OutputRedirection].output, error = summon[OutputRedirection].error)
-        InstalledSingularityImage.InstalledSIFOverlayImage(installedImage, overlay, embeddedResourcesValue.map(_._2), Some(initializedOverlay))
-      case overlay: SingularityOverlay =>
-        InstalledSingularityImage.InstalledSIFOverlayImage(installedImage, overlay, embeddedResourcesValue.map(_._2), None)
-      case overlay: SingularityDirectoryOverlay =>
-        InstalledSingularityImage.InstalledSIFDirectoryOverlayImage(installedImage, overlay, embeddedResourcesValue.map(_._2))
-      case memory: SingularityMemory =>
-        InstalledSingularityImage.InstalledSIFMemoryImage(installedImage, memory, embeddedResourcesValue.map(_._2))
+    createSIFOverlay(containerSystem, buildParameters, installedImage, embeddedResourcesValue.map(_._2))
 
 
   def executeInstall(image: _root_.container.FlatImage, install: Seq[String], volumes: Seq[(File, String)], environmentVariables: Seq[(String, String)], errorDetail: Int => Option[String])(using tmpDirectory: TmpDirectory, outputRedirection: OutputRedirection, networkService: NetworkService) =
@@ -259,7 +263,7 @@ object ContainerTask:
     )
 
   def repositoryDirectory(workspace: Workspace): File = workspace.persistentDir /> "container" /> "repos"
-  def containerDirectory(workspace: Workspace): File = workspace.tmpDirectory /> "container" /> "cached"
+  def containerDirectory(workspace: Workspace): File = workspace.tmpDirectory /> "container"
 
   def workDirectoryValue(imageWorkDirectory: Option[String], workDirectory: Option[String]) =
     workDirectory.orElse(imageWorkDirectory.filter(_.trim.nonEmpty)).getOrElse("/")
