@@ -1429,7 +1429,7 @@ lazy val dockerBin = Project("docker", binDir / "docker") settings(
       s"""FROM $imageFrom
          |
          |RUN    apt-get update && \\
-         |       apt-get install --no-install-recommends -y ca-certificates openjdk-25-jre-headless ca-certificates-java bash tar gzip sudo locales npm wget e2fsprogs && \\
+         |       apt-get install --no-install-recommends -y ca-certificates openjdk-25-jre-headless ca-certificates-java bash tar gzip sudo locales npm wget e2fsprogs buildah && \\
          |       wget https://github.com/apptainer/apptainer/releases/download/v1.5.4/apptainer_1.5.4-trixie+_amd64.deb && \\
          |       wget https://github.com/apptainer/apptainer/releases/download/v1.5.4/apptainer-suid_1.5.4-trixie+_amd64.deb && \\
          |       apt install -y ./apptainer_1.5.4-trixie+_amd64.deb ./apptainer-suid_1.5.4-trixie+_amd64.deb && \\
@@ -1450,7 +1450,8 @@ lazy val dockerBin = Project("docker", binDir / "docker") settings(
          |
          |RUN groupadd -r openmole && \\
          |       useradd -r -g openmole openmole --home-dir /var/openmole/ --create-home && \\
-         |       chown openmole:openmole -R /var/openmole
+         |       chown openmole:openmole -R /var/openmole && \\
+         |       usermod --add-subuids 100000-165535 --add-subgids 100000-165535 openmole
          |
          |COPY ./assemble /openmole
          |RUN chmod +x /openmole/openmole && \\
