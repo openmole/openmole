@@ -111,15 +111,6 @@ object ContainerTask:
 
   inline def build(className: String)(inline fromContext: ExternalTask.BuildFunction)(using sourcecode.Name, DefinitionScope): ExternalTask = ExternalTask.build(className)(fromContext)
 
-  def embeddedResources(resources: Seq[External.Resource], embed: Boolean)(using FileService, TmpDirectory): Seq[(File, InstalledSingularityImage.EmbeddedResource)] =
-    if embed
-    then
-      def resourcesPath = "/_openmole_data_"
-      resources.collect:
-        case r: External.FileResource =>
-          val hash = FileService.hashNoCache(r.file).toString
-          (r.file, InstalledSingularityImage.EmbeddedResource(s"$resourcesPath/$hash", r.destination, hash))
-    else Seq()
 
   def install(
     containerSystem: Option[ContainerSystem],
@@ -133,6 +124,23 @@ object ContainerTask:
     containerSystem.getOrElse(SingularityDirectoryOverlay()) match
       case containerSystem: SingularitySIF => installSIF(containerSystem, image, install, volumes, environmentVariables, buildParameters, errorDetail, clearContainerCache = clearContainerCache)
       case containerSystem: SingularityFlatImage => FlatContainerTask.install(containerSystem, image, install, volumes, environmentVariables,buildParameters, errorDetail, clearContainerCache = clearContainerCache)
+
+  def embeddedResources(containerSystem: SingularitySIF, resources: Seq[External.Resource])(using FileService, TmpDirectory): Seq[(File, InstalledSingularityImage.EmbeddedResource)] =
+    val embed =
+      containerSystem match
+        case s: SingularityOverlay => s.embedResources
+        case s: SingularityMemory => s.embedResources
+        case s: SingularityDirectoryOverlay => s.embedResources
+
+    if embed
+    then
+      def resourcesPath = "/_openmole_data_"
+      resources.collect:
+        case r: External.FileResource =>
+          val hash = FileService.hashNoCache(r.file).toString
+          (r.file, InstalledSingularityImage.EmbeddedResource(s"$resourcesPath/$hash", r.destination, hash))
+    else Seq()
+
 
   def installSIF(
     containerSystem: SingularitySIF,
@@ -151,14 +159,7 @@ object ContainerTask:
         case image: DockerImage      => Seq(image.image, image.tag, image.registry)
         case image: SavedDockerImage => Seq(Hash.file(image.file).toString)
 
-    lazy val embeddedResourcesValue =
-      val embed =
-        containerSystem match
-          case s: SingularityOverlay => s.embedResources
-          case s: SingularityMemory => s.embedResources
-          case s: SingularityDirectoryOverlay => s.embedResources
-
-      embeddedResources(buildParameters.external.resources, embed)
+    lazy val embeddedResourcesValue = embeddedResources(containerSystem, buildParameters.external.resources)
 
     val cacheKey: String =
       buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Hashing", s"Computing container cache key"):
