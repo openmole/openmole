@@ -51,7 +51,7 @@ object NetLogoContainerTask:
     environmentVariables:   Seq[EnvironmentVariable]            = Vector.empty,
     hostFiles:              Seq[HostFile]                       = Vector.empty,
     //    workDirectory:          OptionalArgument[String]       = None,
-    clearContainerCache:    Boolean                             = false,
+    noCache:    Boolean                             = false,
     containerSystem:        OptionalArgument[ContainerSystem]   = None)(using sourcecode.Name, DefinitionScope) =
     val volumesValue = volumes(script, embedWorkspace)
 
@@ -67,7 +67,7 @@ object NetLogoContainerTask:
           install,
           buildParameters = buildParameters,
           volumes = volumesValue.map { (lv, cv) => lv -> cv },
-          clearContainerCache = clearContainerCache)
+          noCache = noCache)
 
       import NetLogoContainerTask.{workspace, netLogoWorkspace}
 

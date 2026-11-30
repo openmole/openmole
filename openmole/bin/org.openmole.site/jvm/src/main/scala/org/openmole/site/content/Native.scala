@@ -67,5 +67,5 @@ object Native:
 
   def containerCache =
     import org.openmole.site.tools
-    li{html"${tools.code{"clearContainerCache"}} Boolean, $optional (default = ${tools.code{"false"}}). Should the container image and libraries be cleared and reinstalled (to ensure an update for example)? If ${tools.code{"true"}}, the task will perform the installation (and thus the update) even if the library was already installed."}
+    li{html"${tools.code{"noCache"}} Boolean, $optional (default = ${tools.code{"false"}}). Should the container image and libraries be cleared and reinstalled (to ensure an update for example)? If ${tools.code{"true"}}, the task will perform the installation (and thus the update) even if the library was already installed."}
 

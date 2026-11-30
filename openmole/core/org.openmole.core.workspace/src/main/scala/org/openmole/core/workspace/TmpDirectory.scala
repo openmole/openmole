@@ -34,7 +34,7 @@ object TmpDirectory:
     finally file.delete
 
   def withTmpDir[T](f: File => T)(using TmpDirectory): T =
-    val file = newFile()
+    val file = newFile("dir", "")
     try
       file.mkdirs()
       f(file)

@@ -23,7 +23,7 @@ object CORMASTask:
     environmentVariables: Vector[EnvironmentVariable]           = Vector.empty,
     hostFiles:            Vector[HostFile]                      = Vector.empty,
     install:              Seq[String]                           = Seq.empty,
-    clearContainerCache:    Boolean                             = false,
+    noCache:    Boolean                             = false,
     version:                String                              = "latest",
     containerSystem:        OptionalArgument[ContainerSystem]   = None)(using sourcecode.Name, DefinitionScope) =
 
@@ -37,7 +37,7 @@ object CORMASTask:
           cormasImage("elcep/cormas", version),
           buildParameters = buildParameters,
           install = install,
-          clearContainerCache = clearContainerCache)
+          noCache = noCache)
 
       def scriptName = "_script_.st"
 

@@ -58,7 +58,7 @@ object DockerImage:
     )
 
 sealed trait ContainerImage
-case class DockerImage(image: String, tag: String = "latest", registry: String = "https://registry-1.docker.io") extends ContainerImage
+case class DockerImage(image: String, tag: String = "latest", registry: Option[String] = None) extends ContainerImage
 case class SavedDockerImage(file: java.io.File, compressed: Boolean) extends ContainerImage
 
 type FileBinding = (String, String)

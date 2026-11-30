@@ -29,7 +29,7 @@ object GAMALegacyTask:
     containerSystem:        Option[ContainerSystem],
     image:                  ContainerImage,
     buildParameters:        ExternalTask.BuildParameters,
-    clearContainerCache:             Boolean)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
+    noCache:             Boolean)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
 
     def fixIni = Seq("""sed -i -E '/-XX:\+UseG1GC/ d; /-XX:G1[^ ]*/ d' /opt/gama-platform/Gama.ini""")
 
@@ -39,7 +39,7 @@ object GAMALegacyTask:
         image,
         fixIni ++ install,
         buildParameters = buildParameters,
-        clearContainerCache = clearContainerCache)
+        noCache = noCache)
 
     val (modelName, volumesValue) = volumes(workspace, model)
 
@@ -184,7 +184,7 @@ object GAMALegacyTask:
     hostFiles:              Seq[HostFile]                       = Vector.empty,
     fewerThreads:           Boolean                             = true,
     //    workDirectory:          OptionalArgument[String]       = None,
-    clearContainerCache:    Boolean                             = false,
+    noCache:    Boolean                             = false,
     containerSystem:        OptionalArgument[ContainerSystem]   = None)(using sourcecode.Name, DefinitionScope) =
 
     ContainerTask.build("GAMATask"): buildParameters =>
@@ -202,7 +202,7 @@ object GAMALegacyTask:
 
       val (preparedImage, inputXML) =
         import taskExecutionBuildContext.given
-        prepare(project, gaml, experiment, install, containerSystem, gamaContainerImage, buildParameters = buildParameters, clearContainerCache = clearContainerCache)
+        prepare(project, gaml, experiment, install, containerSystem, gamaContainerImage, buildParameters = buildParameters, noCache = noCache)
 
       checkXML(inputXML, experiment, frameRate.option, mapped) match
         case errors if errors.nonEmpty => throw MultipleException(errors)

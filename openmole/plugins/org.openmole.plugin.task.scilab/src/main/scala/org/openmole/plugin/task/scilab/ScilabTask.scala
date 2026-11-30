@@ -35,7 +35,7 @@ object ScilabTask:
     environmentVariables:   Seq[EnvironmentVariable]            = Vector.empty,
     hostFiles:              Seq[HostFile]                       = Vector.empty,
     containerSystem:        OptionalArgument[ContainerSystem]   = None,
-    clearContainerCache:             Boolean                    = false)(using sourcecode.Name, DefinitionScope) =
+    noCache:             Boolean                    = false)(using sourcecode.Name, DefinitionScope) =
 
     ExternalTask.build("ScilabTask"): buildParameters =>
       import buildParameters.*
@@ -47,7 +47,7 @@ object ScilabTask:
           scilabImage(version),
           install,
           buildParameters = buildParameters,
-          clearContainerCache = clearContainerCache
+          noCache = noCache
         )
 
       def workDirectory = "/_workdirectory_"

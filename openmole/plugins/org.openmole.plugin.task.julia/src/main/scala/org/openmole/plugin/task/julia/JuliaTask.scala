@@ -75,7 +75,7 @@ object JuliaTask:
     stdOut:                 OptionalArgument[Val[String]]      = None,
     stdErr:                 OptionalArgument[Val[String]]      = None,
     containerSystem:        OptionalArgument[ContainerSystem]  = None,
-    clearContainerCache:             Boolean                   = false)(using sourcecode.Name, DefinitionScope) =
+    noCache:             Boolean                   = false)(using sourcecode.Name, DefinitionScope) =
 
   ContainerTask.build("JuliaTask"): buildParameters =>
     import buildParameters.*
@@ -89,7 +89,7 @@ object JuliaTask:
         volumes = installFiles.map(f => f -> f.getName) ++ Library.volumes(libraries),
         environmentVariables = Library.variables(precompileCPUTarget),
         buildParameters = buildParameters,
-        clearContainerCache = clearContainerCache)
+        noCache = noCache)
 
     def workDirectory = "/_workdirectory_"
     def scriptName = s"$workDirectory/_generatescript_.jl"

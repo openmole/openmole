@@ -28,7 +28,7 @@ object GAMATask:
     containerSystem:        Option[ContainerSystem],
     image:                  ContainerImage,
     buildParameters:        ExternalTask.BuildParameters,
-    clearContainerCache:    Boolean)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
+    noCache:    Boolean)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
 
     def fixIni =
       Seq("""sed -i -E '/-XX:/ d; /-Xms[^ ]*/ d; /-Xmx[^ ]*/ d; /-Xss[^ ]*/ d' /opt/gama-platform/Gama.ini""")
@@ -43,7 +43,7 @@ object GAMATask:
         image,
         fixIni ++ fixHeadless ++ install,
         buildParameters = buildParameters,
-        clearContainerCache = clearContainerCache)
+        noCache = noCache)
 
     installedImage
 
@@ -75,7 +75,7 @@ object GAMATask:
     environmentVariables:   Seq[EnvironmentVariable]              = Vector.empty,
     hostFiles:              Seq[HostFile]                         = Vector.empty,
     fewerThreads:           Boolean                               = true,
-    clearContainerCache:    Boolean                               = false,
+    noCache:    Boolean                               = false,
     containerSystem:        OptionalArgument[ContainerSystem]     = None)(using sourcecode.Name, DefinitionScope) =
 
     ContainerTask.build("GAMATask"): buildParameters =>
@@ -92,7 +92,7 @@ object GAMATask:
 
       val preparedImage =
         import taskExecutionBuildContext.given
-        prepare(project, gaml, install, containerSystem, gamaContainerImage, buildParameters = buildParameters, clearContainerCache = clearContainerCache)
+        prepare(project, gaml, install, containerSystem, gamaContainerImage, buildParameters = buildParameters, noCache = noCache)
 
       val inputFilePath = s"${GAMATask.gamaWorkspaceDirectory}/__om_experiment__.gaml"
 

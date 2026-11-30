@@ -62,7 +62,7 @@ object PythonTask:
     stdErr:                 OptionalArgument[Val[String]]      = None,
     containerSystem:        OptionalArgument[ContainerSystem]  = None,
     useUV:                  Boolean                            = true,
-    clearContainerCache:    Boolean                            = false)(using sourcecode.Name, DefinitionScope) =
+    noCache:    Boolean                            = false)(using sourcecode.Name, DefinitionScope) =
 
     ContainerTask.build("PythonTask"): buildParameters =>
       import buildParameters.*
@@ -79,7 +79,7 @@ object PythonTask:
           image,
           installCommands(install, libraries, major, useUV = useUV),
           buildParameters = buildParameters,
-          clearContainerCache = clearContainerCache
+          noCache = noCache
         )
 
       def containerWorkDirectory = "/_workdirectory_"

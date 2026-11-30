@@ -16,7 +16,7 @@ object common {
   def gridscaleVersion = CommitVersion("75f3702516", "2.63")
   def mgoVersion = CommitVersion("b16d255912", "3.68")
   def sshjVersion = "0.40.0"
-  def containerVersion = CommitVersion("4575ad2254", "1.33")
+  def containerVersion = CommitVersion("afbf7c93ab", "1.33")
   def bouncyCastleVersion = "1.82"
   def scalaTagsVersion = "0.13.1"
   def laminarVersion = "17.2.1"

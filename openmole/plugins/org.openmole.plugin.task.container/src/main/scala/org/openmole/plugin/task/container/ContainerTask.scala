@@ -72,7 +72,7 @@ object ContainerTask:
     returnValue:            OptionalArgument[Val[Int]]                         = None,
     stdOut:                 OptionalArgument[Val[String]]                      = None,
     stdErr:                 OptionalArgument[Val[String]]                      = None,
-    clearContainerCache:             Boolean                                   = false)(using sourcecode.Name, DefinitionScope) =
+    noCache:                Boolean                                            = false)(using sourcecode.Name, DefinitionScope) =
     ExternalTask.build("ContainerTask"): buildParameters =>
       import buildParameters.*
 
@@ -84,7 +84,7 @@ object ContainerTask:
           install,
           buildParameters = buildParameters,
           volumes = installFiles.map(f => f -> f.getName),
-          clearContainerCache = clearContainerCache
+          noCache = noCache
         )
 
       ContainerTask.execution(
@@ -120,10 +120,18 @@ object ContainerTask:
     volumes: Seq[(File, String)] = Seq.empty,
     environmentVariables: Seq[(String, String)] = Seq.empty,
     errorDetail: Int => Option[String] = _ => None,
-    clearContainerCache: Boolean = false)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher): InstalledSingularityImage =
+    noCache: Boolean = false)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher): InstalledSingularityImage =
     containerSystem.getOrElse(SingularityDirectoryOverlay()) match
-      case containerSystem: SingularitySIF => installSIF(containerSystem, image, install, volumes, environmentVariables, buildParameters, errorDetail, clearContainerCache = clearContainerCache)
-      case containerSystem: SingularityFlatImage => FlatContainerTask.install(containerSystem, image, install, volumes, environmentVariables,buildParameters, errorDetail, clearContainerCache = clearContainerCache)
+      case containerSystem: SingularitySIF =>
+        def buildSystem = containerSystem match
+          case s: SingularityOverlay => s.buildSystem
+          case s: SingularityMemory => s.buildSystem
+          case s: SingularityDirectoryOverlay => s.buildSystem
+
+        buildSystem match
+          case ContainerSystem.BuildSystem.Flat => installSIF(containerSystem, image, install, volumes, environmentVariables, buildParameters, errorDetail, noCache = noCache)
+          case ContainerSystem.BuildSystem.Buildah => installSIFBuildah(containerSystem, image, install, volumes, environmentVariables, buildParameters, errorDetail, noCache = noCache)
+      case containerSystem: SingularityFlatImage => FlatContainerTask.install(containerSystem, image, install, volumes, environmentVariables,buildParameters, errorDetail, noCache = noCache)
 
   def embeddedResources(containerSystem: SingularitySIF, resources: Seq[External.Resource])(using FileService, TmpDirectory): Seq[(File, InstalledSingularityImage.EmbeddedResource)] =
     val embed =
@@ -142,7 +150,6 @@ object ContainerTask:
     else Seq()
 
   def createSIFOverlay(containerSystem: SingularitySIF, buildParameters: ExternalTask.BuildParameters, installedImage: _root_.container.Singularity.SingularityImageFile, embeddedResources: Seq[InstalledSingularityImage.EmbeddedResource])(using TmpDirectory, OutputRedirection, EventDispatcher, FileService) =
-
     containerSystem match
       case overlay: SingularityOverlay if overlay.copy =>
         val overlayImageFile = TmpDirectory.newFile("overlay", ".img")
@@ -158,6 +165,86 @@ object ContainerTask:
         InstalledSingularityImage.InstalledSIFMemoryImage(installedImage, memory, embeddedResources)
 
 
+  def installSIFBuildah(
+    containerSystem: SingularitySIF,
+    image: ContainerImage,
+    install: Seq[String],
+    volumes: Seq[(File, String)],
+    environmentVariables: Seq[(String, String)],
+    buildParameters: ExternalTask.BuildParameters,
+    errorDetail: Int => Option[String] = _ => None,
+    noCache: Boolean = false)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
+
+    import org.openmole.tool.hash.*
+    def outputRedirection = summon[OutputRedirection]
+
+    def cacheId(image: ContainerImage): Seq[String] =
+      image match
+        case image: DockerImage => Seq(image.image, image.tag, image.registry.getOrElse("default"))
+        case image: SavedDockerImage => Seq(Hash.file(image.file).toString)
+
+    lazy val embeddedResourcesValue = embeddedResources(containerSystem, buildParameters.external.resources)
+
+    val cacheKey: String =
+      buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Hashing", s"Computing container cache key"):
+        Hash.string:
+          val volumeCacheKey = volumes.map((f, _) => FileService.hashNoCache(f).toString) ++ volumes.map((_, d) => d)
+          val embedCacheKey = embeddedResourcesValue.map((_, e) => e.hash)
+          (cacheId(image) ++ install ++ volumeCacheKey ++ embedCacheKey ++ Seq("buildah+sif")).mkString("\n")
+        .toString
+
+    val cacheDirectory = containerDirectory(summon[Workspace]) /> "cache" /> cacheKey
+    val serializedSingularityImage = cacheDirectory / "singularityImage.bin"
+    val buildahDirectory = imageDirectory(summon[Workspace]) /> "buildah"
+
+    val installedImage =
+      cacheDirectory.withLockInDirectory:
+        TmpDirectory.withTmpDir: tmpDirectory =>
+          val containerDirectory = tmpDirectory / "fs"
+          val singularityImageFile = cacheDirectory / "image.sif"
+
+          if noCache then serializedSingularityImage.delete
+
+          if serializedSingularityImage.exists
+          then summon[SerializerService].deserialize[_root_.container.Singularity.SingularityImageFile](serializedSingularityImage)
+          else
+            import _root_.container.{Buildah, Dockerfile}
+
+            val imageId =
+              image match
+                case image: DockerImage => s"${image.registry.getOrElse("docker.io")}/${image.image}:${image.tag}"
+                case image: SavedDockerImage => Buildah.load(image.file, output = outputRedirection.output, error = outputRedirection.error).id
+
+            val dockerFile = Dockerfile:
+              import Dockerfile.*
+              from(imageId)
+              for i <- install do run(i)
+
+            val installedImage =
+              val img =
+                buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Installing", s"Executing install commands"):
+                  TmpDirectory.withTmpDir: tmpDirectory =>
+                    (tmpDirectory / "Dockerfile").content = dockerFile
+                    Buildah.buildDockerFile(tmpDirectory, layers = true, root = Some(buildahDirectory), noCache = noCache, output = outputRedirection.output, error = outputRedirection.error)
+
+              if embeddedResourcesValue.isEmpty
+              then img
+              else
+                buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Embedding", s"Embedding the resources into the container"):
+                  Buildah.copy(img, embeddedResourcesValue.map((f, d) => f -> d.path), root = Some(buildahDirectory), output = outputRedirection.output, error = outputRedirection.error)
+
+            val singularityImage =
+              buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Building", s"Building singularity image"):
+                TmpDirectory.withTmpDir: tmpDirectory =>
+                  val ociDirectory =  Buildah.saveOCIDirectory(installedImage, tmpDirectory, root = Some(buildahDirectory), output = outputRedirection.output, error = outputRedirection.error)
+                  _root_.container.Singularity.buildSIFFromOCIDirectory(ociDirectory, singularityImageFile, logger = summon[OutputRedirection].output)
+
+            summon[SerializerService].serialize(singularityImage, serializedSingularityImage)
+            singularityImage
+
+    createSIFOverlay(containerSystem, buildParameters, installedImage, embeddedResourcesValue.map(_._2))
+
+
   def installSIF(
     containerSystem: SingularitySIF,
     image: ContainerImage,
@@ -166,13 +253,13 @@ object ContainerTask:
     environmentVariables: Seq[(String, String)],
     buildParameters: ExternalTask.BuildParameters,
     errorDetail: Int => Option[String] = _ => None,
-    clearContainerCache: Boolean = false)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
+    noCache: Boolean = false)(using TmpDirectory, SerializerService, OutputRedirection, NetworkService, ThreadProvider, Preference, Workspace, FileService, EventDispatcher) =
 
     import org.openmole.tool.hash.*
 
     def cacheId(image: ContainerImage): Seq[String] =
       image match
-        case image: DockerImage      => Seq(image.image, image.tag, image.registry)
+        case image: DockerImage      => Seq(image.image, image.tag, image.registry.getOrElse("default"))
         case image: SavedDockerImage => Seq(Hash.file(image.file).toString)
 
     lazy val embeddedResourcesValue = embeddedResources(containerSystem, buildParameters.external.resources)
@@ -194,7 +281,7 @@ object ContainerTask:
           val containerDirectory = tmpDirectory / "fs"
           val singularityImageFile = cacheDirectory / "image.sif"
 
-          if clearContainerCache
+          if noCache
           then
             serializedSingularityImage.delete
             containerDirectory.recursiveDelete
@@ -202,7 +289,7 @@ object ContainerTask:
           if serializedSingularityImage.exists
           then summon[SerializerService].deserialize[_root_.container.Singularity.SingularityImageFile](serializedSingularityImage)
           else
-            val img = localImage(image, containerDirectory, clearContainerCache = clearContainerCache, buildParameters = buildParameters)
+            val img = localImage(image, repositoryDirectory(summon[Workspace]), containerDirectory, noCache = noCache, buildParameters = buildParameters)
             val installedImage =
               buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Installing", s"Executing install commands"):
                 executeInstall(img, install, volumes = volumes, environmentVariables = environmentVariables, errorDetail = errorDetail)
@@ -231,13 +318,13 @@ object ContainerTask:
       if (retCode != 0) throw new UserBadDataError(s"Process exited a non 0 return code ($retCode)" + errorDetail(retCode).map(m => s": $m").getOrElse(""))
       image
 
-  def localImage(image: ContainerImage, containerDirectory: File, clearContainerCache: Boolean, buildParameters: ExternalTask.BuildParameters)(using NetworkService, Workspace, ThreadProvider, Preference, TmpDirectory, EventDispatcher) =
+  def localImage(image: ContainerImage, repositoryDirectory: File, containerDirectory: File, noCache: Boolean, buildParameters: ExternalTask.BuildParameters)(using NetworkService, Workspace, ThreadProvider, Preference, TmpDirectory, EventDispatcher) =
     image match
       case image: DockerImage =>
-        if clearContainerCache then _root_.container.ImageDownloader.imageDirectory(repositoryDirectory(summon[Workspace]), DockerImage.toRegistryImage(image)).recursiveDelete
+        if noCache then _root_.container.ImageDownloader.imageDirectory(repositoryDirectory, DockerImage.toRegistryImage(image)).recursiveDelete
         val savedImage =
           buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Downloading", s"Downloading docker image ${image.image}:${image.tag}"):
-            downloadImage(image, repositoryDirectory(summon[Workspace]))
+            downloadImage(image, repositoryDirectory)
         buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Extracting", s"Extracting docker image ${image.image}:${image.tag}"):
           _root_.container.ImageBuilder.flattenImage(savedImage, containerDirectory)
       case image: SavedDockerImage =>
@@ -262,7 +349,8 @@ object ContainerTask:
       proxy = networkService.httpProxy.map(p => ImageDownloader.HttpProxy(p.hostURI))
     )
 
-  def repositoryDirectory(workspace: Workspace): File = workspace.persistentDir /> "container" /> "repos"
+  def imageDirectory(workspace: Workspace): File = workspace.persistentDir /> "container"
+  def repositoryDirectory(workspace: Workspace): File = imageDirectory(workspace) /> "repos"
   def containerDirectory(workspace: Workspace): File = workspace.tmpDirectory /> "container"
 
   def workDirectoryValue(imageWorkDirectory: Option[String], workDirectory: Option[String]) =
@@ -489,7 +577,8 @@ object ContainerTask:
             hostFiles.map(h => h.path -> h.destination) ++
             preparedFilesInfo.map((f, d) => d.getAbsolutePath -> containerPathResolver(f.expandedUserPath).toString)
 
-        volumes.sortBy((_, bind) => bind.split("/").length)
+        volumes.
+          sortBy((_, bind) => bind.split("/").length)
 
       def uniquePathResolver(path: String): File =
         import org.openmole.tool.hash.*
@@ -503,6 +592,7 @@ object ContainerTask:
           pathResolver(image.workDirectory, relativePathRoot, workDirectory, _),
           hostFiles
         ).toVector
+
 
       val containerEnvironmentVariables =
         environmentVariables.map(v => v.name.from(preparedContext) -> v.value.from(preparedContext))

@@ -47,12 +47,12 @@ object FlatContainerTask:
     environmentVariables: Seq[(String, String)],
     buildParameters: ExternalTask.BuildParameters,
     errorDetail: Int => Option[String] = _ => None,
-    clearContainerCache: Boolean = false)(using tmpDirectory: TmpDirectory, serializerService: SerializerService, outputRedirection: OutputRedirection, networkService: NetworkService, threadProvider: ThreadProvider, preference: Preference, workspace: Workspace, fileService: FileService, eventDispatcher: EventDispatcher) =
+    noCache: Boolean = false)(using tmpDirectory: TmpDirectory, serializerService: SerializerService, outputRedirection: OutputRedirection, networkService: NetworkService, threadProvider: ThreadProvider, preference: Preference, workspace: Workspace, fileService: FileService, eventDispatcher: EventDispatcher) =
     import org.openmole.tool.hash._
 
     def cacheId(image: ContainerImage): Seq[String] =
       image match
-        case image: DockerImage      => Seq(image.image, image.tag, image.registry)
+        case image: DockerImage      => Seq(image.image, image.tag, image.registry.getOrElse("default"))
         case image: SavedDockerImage => Seq(Hash.file(image.file).toString)
 
     val cacheKey: String =
@@ -66,7 +66,7 @@ object FlatContainerTask:
       cacheDirectory.withLockInDirectory:
         val containerDirectory = cacheDirectory / "fs"
 
-        if clearContainerCache
+        if noCache
         then
           serializedFlatImage.delete
           containerDirectory.recursiveDelete
@@ -74,7 +74,7 @@ object FlatContainerTask:
         if serializedFlatImage.exists
         then serializerService.deserialize[_root_.container.FlatImage](serializedFlatImage)
         else
-          val img = ContainerTask.localImage(image, containerDirectory, clearContainerCache = clearContainerCache, buildParameters = buildParameters)
+          val img = ContainerTask.localImage(image, ContainerTask.repositoryDirectory(summon[Workspace]), containerDirectory, noCache = noCache, buildParameters = buildParameters)
           val installedImage = ContainerTask.executeInstall(img, install, volumes, environmentVariables, errorDetail = errorDetail)
           serializerService.serialize(installedImage, serializedFlatImage)
           installedImage

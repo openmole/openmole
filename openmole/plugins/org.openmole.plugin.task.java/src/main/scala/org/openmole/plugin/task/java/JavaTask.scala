@@ -57,7 +57,7 @@ object JavaTask:
     jvmVersion: String = "21",
     scalaVersion: OptionalArgument[String] = None,
     containerSystem: OptionalArgument[ContainerSystem] = None,
-    clearContainerCache:    Boolean                            = false)(using sourcecode.Name, DefinitionScope) =
+    noCache:    Boolean                            = false)(using sourcecode.Name, DefinitionScope) =
 
     ExternalTask.build("JavaTask"): buildContext =>
       import buildContext.*
@@ -73,7 +73,7 @@ object JavaTask:
           dockerImage(version),
           cacheLibraries ++ install,
           buildParameters = buildContext,
-          clearContainerCache = clearContainerCache)
+          noCache = noCache)
 
       def workspaceName = "/_workspace_"
       def scriptName = "_generatedscript_.sc"

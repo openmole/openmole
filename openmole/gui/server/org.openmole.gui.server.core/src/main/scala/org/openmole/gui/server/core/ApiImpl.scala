@@ -656,7 +656,7 @@ class ApiImpl(val services: Services, applicationControl: Option[ApplicationCont
   def clearNotification(ids: Seq[Long]) = serverState.clearNotification(ids)
 
   def removeContainerCache(): Unit =
-    org.openmole.plugin.task.container.ContainerTask.repositoryDirectory(services.workspace).recursiveDelete
+    org.openmole.plugin.task.container.ContainerTask.imageDirectory(services.workspace).recursiveDelete
     org.openmole.plugin.task.container.ContainerTask.containerDirectory(services.workspace).recursiveDelete
 
   def downloadHTTP(url: String, path: SafePath, extract: Boolean, overwrite: Boolean): Unit =
