@@ -29,19 +29,19 @@ object CORMASTask:
 
     ContainerTask.build("CORMASTask"): buildParameters =>
       import buildParameters.*
-
+      
+      def workDirectory = "/_workdirectory_"
+      
       val preparedImage =
         import taskExecutionBuildContext.given
         ContainerTask.install(
           containerSystem,
           cormasImage("elcep/cormas", version),
           buildParameters = buildParameters,
-          install = install,
+          install = install ++ Seq(s"mkdir -p \"${workDirectory}\""),
           noCache = noCache)
 
       def scriptName = "_script_.st"
-
-      def workDirectory = "/_workdirectory_"
 
       ContainerTask.execution(
         image = preparedImage,

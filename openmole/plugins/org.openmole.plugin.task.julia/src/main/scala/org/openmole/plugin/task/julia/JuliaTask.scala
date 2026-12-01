@@ -80,18 +80,19 @@ object JuliaTask:
   ContainerTask.build("JuliaTask"): buildParameters =>
     import buildParameters.*
 
+    def workDirectory = "/_workdirectory_"
+    
     val image =
       import taskExecutionBuildContext.given
       ContainerTask.install(
         containerSystem,
         DockerImage("julia", version),
-        install = install ++ Library.installCommands(Seq[Library]("JSON") ++ libraries),
+        install = install ++ Library.installCommands(Seq[Library]("JSON") ++ libraries) ++ Seq(s"mkdir -p \"${workDirectory}\""),
         volumes = installFiles.map(f => f -> f.getName) ++ Library.volumes(libraries),
         environmentVariables = Library.variables(precompileCPUTarget),
         buildParameters = buildParameters,
         noCache = noCache)
 
-    def workDirectory = "/_workdirectory_"
     def scriptName = s"$workDirectory/_generatescript_.jl"
 
     val argumentsValue = arguments.map(" " + _).getOrElse("")

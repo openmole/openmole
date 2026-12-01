@@ -66,16 +66,17 @@ object JavaTask:
         val deps = libraries.map(l => s"--dep $l").mkString(" ")
         Seq("cd /tmp", "touch _empty.sc", scalaCLI(jvmVersion, jvmOptions, scalaVersion, fewerThreads) + s" $deps  _empty.sc", "rm _empty.sc")
 
+      def workspaceName = "/_workspace_"
+      
       val image =
         import taskExecutionBuildContext.given
         ContainerTask.install(
           containerSystem,
           dockerImage(version),
-          cacheLibraries ++ install,
+          cacheLibraries ++ install ++ Seq(s"mkdir -p \"${workspaceName}\""),
           buildParameters = buildContext,
           noCache = noCache)
 
-      def workspaceName = "/_workspace_"
       def scriptName = "_generatedscript_.sc"
 
       val jarResources = jars.map(j => (j, s"/jars/${j.getName}"))

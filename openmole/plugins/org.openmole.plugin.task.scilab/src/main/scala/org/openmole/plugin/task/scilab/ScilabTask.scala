@@ -40,17 +40,17 @@ object ScilabTask:
     ExternalTask.build("ScilabTask"): buildParameters =>
       import buildParameters.*
 
+      def workDirectory = "/_workdirectory_"
+
       val image =
         import taskExecutionBuildContext.given
         ContainerTask.install(
           containerSystem,
           scilabImage(version),
-          install,
+          install ++ Seq(s"mkdir -p \"${workDirectory}\""),
           buildParameters = buildParameters,
           noCache = noCache
         )
-
-      def workDirectory = "/_workdirectory_"
 
       def scriptName = s"$workDirectory/openmolescript.sci"
 

@@ -133,6 +133,8 @@ object ContainerTask:
           case ContainerSystem.BuildSystem.Buildah => installSIFBuildah(containerSystem, image, install, volumes, environmentVariables, buildParameters, errorDetail, noCache = noCache)
       case containerSystem: SingularityFlatImage => FlatContainerTask.install(containerSystem, image, install, volumes, environmentVariables,buildParameters, errorDetail, noCache = noCache)
 
+  def resourcesPath = "/_openmole_data_"
+
   def embeddedResources(containerSystem: SingularitySIF, resources: Seq[External.Resource])(using FileService, TmpDirectory): Seq[(File, InstalledSingularityImage.EmbeddedResource)] =
     val embed =
       containerSystem match
@@ -142,7 +144,6 @@ object ContainerTask:
 
     if embed
     then
-      def resourcesPath = "/_openmole_data_"
       resources.collect:
         case r: External.FileResource =>
           val hash = FileService.hashNoCache(r.file).toString
@@ -571,14 +572,14 @@ object ContainerTask:
         preparedFilesInfo: Iterable[FileInfo],
         containerPathResolver: String => File,
         hostFiles: Seq[HostFile],
-        volumesInfo: Seq[VolumeInfo] = Seq()): Iterable[MountPoint] =
+        volumesInfo: Seq[VolumeInfo] = Seq()) =
         val volumes =
           volumesInfo.map((f, d) => f.toString -> d) ++
             hostFiles.map(h => h.path -> h.destination) ++
             preparedFilesInfo.map((f, d) => d.getAbsolutePath -> containerPathResolver(f.expandedUserPath).toString)
 
         volumes.
-          sortBy((_, bind) => bind.split("/").length)
+          map((s, d) => (source = s, destination = d, mountPoint = s"${ContainerTask.resourcesPath}/${Hash.string(d)}"))
 
       def uniquePathResolver(path: String): File =
         import org.openmole.tool.hash.*
@@ -593,7 +594,6 @@ object ContainerTask:
           hostFiles
         ).toVector
 
-
       val containerEnvironmentVariables =
         environmentVariables.map(v => v.name.from(preparedContext) -> v.value.from(preparedContext))
 
@@ -601,9 +601,19 @@ object ContainerTask:
       def retCodeVariable = "_PROCESS_RET_CODE_"
 
       val linkCommand: Seq[String] =
-        image.embeddedResources.flatMap: e =>
-          val destination = ContainerTask.pathResolver(image.workDirectory, relativePathRoot, workDirectory, e.destination.from(context))
-          Seq(s"mkdir -p \"$$(dirname \"$destination\")\"", s"ln -sf \"${e.path}\" \"$destination\"")
+        def embeddedResourcesLinks = image.embeddedResources.map(e => (path = e.path, destination = e.destination.from(context), link = false))
+        def volumesLinks = volumes.map(v => (path = v.mountPoint, destination = v.destination, link = true))
+        def resolvedLinks =
+          (embeddedResourcesLinks ++ volumesLinks).map: e =>
+            (path = e.path, destination = ContainerTask.pathResolver(image.workDirectory, relativePathRoot, workDirectory, e.destination).getAbsolutePath, link = e.link)
+
+        resolvedLinks.sortBy(l => l.destination.split("/").length).flatMap: l =>
+          val linkCommand =
+            if l.link
+            then s"ln -s \"${l.path}\" \"${l.destination}\""
+            else s"cp -al \"${l.path}\" \"${l.destination}\""
+
+          Seq(s"mkdir -p \"$$(dirname \"${l.destination}\")\"", linkCommand)
 
       val commandValue =
         def dropEmptyLinesAtTheEnd(s: String) = s.split("\n").reverse.dropWhile(_.trim.isEmpty).reverse.mkString("\n")
@@ -649,7 +659,7 @@ object ContainerTask:
               workDirectory = Some(workDirectoryValue(image.workDirectory, workDirectory)),
               output = out,
               error = err,
-              volumes = volumes ++ Seq(copyVolume),
+              volumes = volumes.map(v => (v.source, v.mountPoint)) ++ Seq(copyVolume),
               environmentVariables = containerEnvironmentVariables,
               verbose = image.containerSystem.verbose,
               userNamespace = image.containerSystem.userNamespace.getOrElse(runtimeSetting.userNamespace)
@@ -679,7 +689,7 @@ object ContainerTask:
                 workDirectory = Some(workDirectoryValue(image.workDirectory, workDirectory)),
                 output = out,
                 error = err,
-                volumes = volumes ++ Seq(copyVolume),
+                volumes = volumes.map(v => (v.source, v.mountPoint)) ++ Seq(copyVolume),
                 environmentVariables = containerEnvironmentVariables,
                 verbose = image.containerSystem.verbose,
                 debug = image.containerSystem.debug,
@@ -694,7 +704,7 @@ object ContainerTask:
               workDirectory = Some(workDirectoryValue(image.workDirectory, workDirectory)),
               output = out,
               error = err,
-              volumes = volumes ++ Seq(copyVolume),
+              volumes = volumes.map(v => (v.source, v.mountPoint)) ++ Seq(copyVolume),
               environmentVariables = containerEnvironmentVariables,
               verbose = image.containerSystem.verbose,
               debug = image.containerSystem.debug,
@@ -709,7 +719,7 @@ object ContainerTask:
               workDirectory = Some(workDirectoryValue(image.workDirectory, workDirectory)),
               output = out,
               error = err,
-              volumes = volumes ++ Seq(copyVolume),
+              volumes = volumes.map(v => (v.source, v.mountPoint)) ++ Seq(copyVolume),
               environmentVariables = containerEnvironmentVariables,
               verbose = image.containerSystem.verbose,
               debug = image.containerSystem.debug,

@@ -50,13 +50,15 @@ object NetLogoContainerTask:
     stdErr:                 OptionalArgument[Val[String]]       = None,
     environmentVariables:   Seq[EnvironmentVariable]            = Vector.empty,
     hostFiles:              Seq[HostFile]                       = Vector.empty,
-    //    workDirectory:          OptionalArgument[String]       = None,
-    noCache:    Boolean                             = false,
+    //    workDirectory:          OptionalArgument[String]      = None,
+    noCache:    Boolean                                         = false,
     containerSystem:        OptionalArgument[ContainerSystem]   = None)(using sourcecode.Name, DefinitionScope) =
     val volumesValue = volumes(script, embedWorkspace)
 
     ExternalTask.build("NetLogoContainerTask"): buildParameters =>
       import buildParameters.*
+      import NetLogoContainerTask.{workspace, netLogoWorkspace}
+
       val image: ContainerImage = s"openmole/netlogo:${version}"
 
       val preparedImage =
@@ -64,12 +66,10 @@ object NetLogoContainerTask:
         ContainerTask.install(
           containerSystem,
           image,
-          install,
+          install ++ Seq(s"mkdir -p \"${workspace}\""),
           buildParameters = buildParameters,
           volumes = volumesValue.map { (lv, cv) => lv -> cv },
           noCache = noCache)
-
-      import NetLogoContainerTask.{workspace, netLogoWorkspace}
 
       def inputFileName = s"$workspace/_inputs_openmole_.bin"
       def outputFileName = s"$workspace/_outputs_openmole_.bin"

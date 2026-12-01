@@ -71,25 +71,26 @@ object PythonTask:
         image match
           case image: DockerImage if image.tag.startsWith("2") => 2
           case _ => 3
-        
+
+      def containerWorkDirectory = "/_workdirectory_"
+
       val containerImage =
         import taskExecutionBuildContext.given
         ContainerTask.install(
           containerSystem,
           image,
-          installCommands(install, libraries, major, useUV = useUV),
+          installCommands(install ++ Seq(s"mkdir -p \"${containerWorkDirectory}\""), libraries, major, useUV = useUV),
           buildParameters = buildParameters,
           noCache = noCache
         )
-
-      def containerWorkDirectory = "/_workdirectory_"
 
       def scriptDirectory =
         executionDirectory.option match
           case Some(d) => s"$containerWorkDirectory/$d"
           case None => containerWorkDirectory
 
-      def scriptPath = s"$scriptDirectory/_generatescript_.py"
+      def scriptName = "_generatedscript_.py"
+      def scriptPath = s"${scriptDirectory}/${scriptName}"
       
       val argumentsValue = arguments.map(" " + _).getOrElse("")
 
@@ -97,11 +98,11 @@ object PythonTask:
 
       ContainerTask.execution(
         image = containerImage,
-        command = prepare ++ changeDirectory ++ Seq(s"python${major.toString} $scriptPath" + argumentsValue),
+        command = prepare ++ changeDirectory ++ Seq(s"python${major.toString} ${scriptName}" + argumentsValue),
         workDirectory = Some(containerWorkDirectory),
         errorOnReturnValue = errorOnReturnValue,
         returnValue = returnValue,
-        environmentVariables = environmentVariables,
+        environmentVariables = environmentVariables ++ Seq(("PYTHONPATH", scriptDirectory)),
         hostFiles = hostFiles,
         stdOut = stdOut,
         stdErr = stdErr,

@@ -92,7 +92,7 @@ object GAMATask:
 
       val preparedImage =
         import taskExecutionBuildContext.given
-        prepare(project, gaml, install, containerSystem, gamaContainerImage, buildParameters = buildParameters, noCache = noCache)
+        prepare(project, gaml, install ++ Seq(s"mkdir -p \"${GAMATask.workspaceDirectory}\""), containerSystem, gamaContainerImage, buildParameters = buildParameters, noCache = noCache)
 
       val inputFilePath = s"${GAMATask.gamaWorkspaceDirectory}/__om_experiment__.gaml"
 

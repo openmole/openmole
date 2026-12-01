@@ -74,7 +74,7 @@ object RTask:
       def inputJSONPath = s"$workDirectory/_generatedominputs_.json"
       def outputJSONPath = s"$workDirectory/_generatedomoutputs_.json"
 
-      def installCommands = install ++ RTask.RLibrary.installCommands(libraries.toVector)
+      def installCommands = install ++ RTask.RLibrary.installCommands(libraries.toVector) ++ Seq(s"mkdir -p \"${workDirectory}\"")
 
       def containerInstall =
         import taskExecutionBuildContext.given
