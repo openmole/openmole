@@ -83,7 +83,6 @@ package object ext {
 
   lazy val fileItemWarning = cls := "file-item-warning"
 
-  lazy val fileItemCancel = cls := "file-item-cancel"
 
   lazy val fileActions = cls := "file-actions"
 

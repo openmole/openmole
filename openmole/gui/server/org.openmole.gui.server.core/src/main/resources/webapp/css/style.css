@@ -667,8 +667,6 @@ li.selectElement {
 }
 
 .center-in-div,
-.file-item-cancel,
-.file-item-warning,
 .file-item-text,
 .file-confirmation,
 .file-actions,
@@ -677,27 +675,6 @@ li.selectElement {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.file-item-warning {
-    background-color: #dc3545;
-    cursor: pointer;
-    height: 38px;
-    color: white;
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
-    padding: 7px;
-    min-width: 60px;
-}
-
-.file-item-cancel {
-    background-color: white;
-    cursor: pointer;
-    height: 38px;
-    color: #6c757d;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    padding: 7px;
 }
 
 .file-actions {

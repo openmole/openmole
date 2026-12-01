@@ -22,7 +22,7 @@ import org.openmole.gui.shared.data.*
 import org.scalajs.dom.html.TextArea
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import org.openmole.gui.client.ext.{OptionsDiv, *}
+import org.openmole.gui.client.ext.*
 import com.raquo.laminar.api.L.*
 import Waiter.*
 import org.openmole.gui.client.ext.*
