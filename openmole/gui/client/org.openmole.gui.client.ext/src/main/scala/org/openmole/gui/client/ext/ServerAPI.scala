@@ -76,6 +76,7 @@ trait ServerAPI:
   def listNotification()(using BasePath): Future[Seq[NotificationEvent]]
   def clearNotification(ids: Seq[Long])(using BasePath): Future[Unit]
   def removeContainerCache()(using BasePath): Future[Unit]
+  def containerCacheSize()(using BasePath): Future[String]
 
   def mdToHtml(safePath: SafePath)(using BasePath): Future[String]
   def sequence(safePath: SafePath)(using BasePath): Future[SequenceData]

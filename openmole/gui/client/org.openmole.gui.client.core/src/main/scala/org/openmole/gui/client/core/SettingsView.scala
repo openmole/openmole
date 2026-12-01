@@ -105,7 +105,10 @@ object SettingsView:
     button(
       btn_danger,
       marginBottom := "10px",
-      "Remove Container Cache",
+      child <--
+        Signal.fromFuture(api.containerCacheSize()).map:
+          case None => "Remove Container Cache"
+          case Some(s) => s"Remove Container Cache (${s})",
       disabled <-- disableButton,
       onClick --> { _ =>
         disableButton.set(true)

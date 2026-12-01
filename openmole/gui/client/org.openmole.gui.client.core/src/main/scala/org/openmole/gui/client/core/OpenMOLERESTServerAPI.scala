@@ -75,6 +75,7 @@ class OpenMOLERESTServerAPI(sttp: STTPInterpreter, notificationService: Notifica
   override def listNotification()(using BasePath): Future[Seq[NotificationEvent]] = sttp.toRequest(CoreAPI.listNotification)(())
   override def clearNotification(ids: Seq[Long])(using BasePath): Future[Unit] = sttp.toRequest(CoreAPI.clearNotification)(ids)
   override def removeContainerCache()(using BasePath): Future[Unit] = sttp.toRequest(CoreAPI.removeContainerCache)(())
+  override def containerCacheSize()(using BasePath): Future[String] = sttp.toRequest(CoreAPI.containerCacheSize)(())
 
   override def cloneRepository(repositoryURL: String, destination: SafePath, overwrite: Boolean)(using BasePath) = sttp.toRequest(CoreAPI.cloneRepository)(repositoryURL, destination, overwrite)
   override def commitFiles(files: Seq[SafePath], message: String)(using BasePath): Future[Unit] = sttp.toRequest(CoreAPI.commit)(files, message)

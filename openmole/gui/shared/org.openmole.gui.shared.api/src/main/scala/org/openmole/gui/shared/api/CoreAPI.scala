@@ -385,6 +385,12 @@ object CoreAPI:
       .in(prefix / "application" / "remove-container-cache")
       .errorOut(jsonBody[ErrorData])
 
+  lazy val containerCacheSize: TapirEndpoint[Unit, String] =
+    endpoint.post
+      .in(prefix / "application" / "container-cache-size")
+      .out(jsonBody[String])
+      .errorOut(jsonBody[ErrorData])
+
   lazy val mdToHtml: TapirEndpoint[SafePath, String] =
     endpoint.post
       .in(prefix / "tool" / "md-to-html")

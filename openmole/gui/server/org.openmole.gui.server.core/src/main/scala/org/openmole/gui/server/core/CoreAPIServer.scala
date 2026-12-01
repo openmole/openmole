@@ -134,6 +134,7 @@ class CoreAPIServer(apiImpl: ApiImpl):
       listNotification.implementedBy(_ => apiImpl.listNotification),
       clearNotification.implementedBy(apiImpl.clearNotification),
       removeContainerCache.implementedBy(_ => apiImpl.removeContainerCache()),
+      containerCacheSize.implementedBy(_ => apiImpl.containerCacheSize()),
       mdToHtml.implementedBy(apiImpl.mdToHtml),
       sequence.implementedBy(sp => apiImpl.sequence(sp)),
       size.implementedBy(apiImpl.size),
