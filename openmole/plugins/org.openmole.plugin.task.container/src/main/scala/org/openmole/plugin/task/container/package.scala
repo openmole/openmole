@@ -43,11 +43,15 @@ object ContainerImage:
     SavedDockerImage(f, compressed)
 
   def fromString(s: String): ContainerImage =
-    if s.contains(":")
-    then
-      val Vector(image, tag) = s.split(':').toVector
+    val slashIndex = s.lastIndexOf('/')
+    val colonIndex = s.lastIndexOf(':')
+
+    if colonIndex > slashIndex then
+      val image = s.substring(0, colonIndex)
+      val tag = s.substring(colonIndex + 1)
+
       val imageParts = image.split('/')
-      if imageParts.size > 2
+      if imageParts.length > 2
       then DockerImage(imageParts.drop(1).mkString("/"), tag, registry = Some(imageParts.head))
       else DockerImage(image, tag)
     else DockerImage(s)
