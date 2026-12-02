@@ -45,8 +45,11 @@ object ContainerImage:
   def fromString(s: String): ContainerImage =
     if s.contains(":")
     then
-      val Vector(image, tag) = s.split(":").toVector
-      DockerImage(image, tag)
+      val Vector(image, tag) = s.split(':').toVector
+      val imageParts = image.split('/')
+      if imageParts.size > 2
+      then DockerImage(imageParts.drop(1).mkString("/"), tag, registry = Some(imageParts.head))
+      else DockerImage(image, tag)
     else DockerImage(s)
 
 object DockerImage:
