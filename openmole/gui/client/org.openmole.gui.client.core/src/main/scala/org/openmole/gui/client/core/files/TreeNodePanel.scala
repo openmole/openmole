@@ -118,6 +118,7 @@ class TreeNodePanel:
         `type` := "file",
         display.none,
         multiple := true,
+        OMTags.webkitdirectory <-- directoryToggle.toggled.signal
       )
 
     ipt.ref.addEventListener(
