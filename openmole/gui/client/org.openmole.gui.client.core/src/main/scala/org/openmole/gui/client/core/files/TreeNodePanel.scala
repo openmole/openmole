@@ -101,7 +101,7 @@ class TreeNodePanel:
     object FileType
     val folder = ToggleState("Folder", "btn purple-button", () => {})
     val file = ToggleState("File", "btn purple-button", () => {})
-    toggle(folder, false, file, () => {})
+    toggle(folder, false, file, () => focused.set(true))
 
   def createNewNode(newFile: String)(using api: ServerAPI, basePath: BasePath, panels: Panels) =
     val currentDirNode = treeNodeManager.directory
