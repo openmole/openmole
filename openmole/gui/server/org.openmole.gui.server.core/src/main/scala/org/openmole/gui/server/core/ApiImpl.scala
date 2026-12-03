@@ -656,13 +656,13 @@ class ApiImpl(val services: Services, applicationControl: Option[ApplicationCont
   def clearNotification(ids: Seq[Long]) = serverState.clearNotification(ids)
 
   def removeContainerCache(): Unit =
-    org.openmole.plugin.task.container.ContainerTask.imageDirectory(services.workspace).recursiveDelete
+    org.openmole.plugin.task.container.ContainerTask.repositoryDirectory(services.workspace).recursiveDelete
     org.openmole.plugin.task.container.ContainerTask.containerDirectory(services.workspace).recursiveDelete
 
   def containerCacheSize() =
     import org.openmole.tool.file.*
     readableByteCount(
-      org.openmole.plugin.task.container.ContainerTask.imageDirectory(services.workspace).size +
+      org.openmole.plugin.task.container.ContainerTask.repositoryDirectory(services.workspace).size +
         org.openmole.plugin.task.container.ContainerTask.containerDirectory(services.workspace).size
     )
 

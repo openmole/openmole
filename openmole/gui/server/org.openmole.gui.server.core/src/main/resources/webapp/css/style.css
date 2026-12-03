@@ -1520,7 +1520,7 @@ input:checked + .slider:before {
 
 /*SETTINGS*/
 .settingButtons {
-    width: 250px;
+    width: 280px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
