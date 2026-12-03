@@ -43,18 +43,14 @@ object ContainerImage:
     SavedDockerImage(f, compressed)
 
   def fromString(s: String): ContainerImage =
-    val slashIndex = s.lastIndexOf('/')
-    val colonIndex = s.lastIndexOf(':')
-
-    if colonIndex > slashIndex then
-      val image = s.substring(0, colonIndex)
-      val tag = s.substring(colonIndex + 1)
-
-      val imageParts = image.split('/')
-      if imageParts.length > 2
-      then DockerImage(imageParts.drop(1).mkString("/"), tag, registry = Some(imageParts.head))
-      else DockerImage(image, tag)
-    else DockerImage(s)
+    val tagIdx = s.lastIndexOf(':')
+    val hasTag = tagIdx > s.lastIndexOf('/')   // colon after last '/' = tag; before it = registry port
+    val image = if hasTag then s.substring(0, tagIdx) else s
+    val tag = if hasTag then s.substring(tagIdx + 1) else "latest"
+    val imageParts = image.split('/')
+    if imageParts.size > 2
+    then DockerImage(imageParts.drop(1).mkString("/"), tag, registry = Some(imageParts.head))
+    else DockerImage(image, tag)
 
 object DockerImage:
   def toRegistryImage(image: DockerImage) =
