@@ -37,7 +37,7 @@ import org.openmole.gui.shared.api
 import org.openmole.gui.shared.data.*
 import org.openmole.tool.file.*
 import org.openmole.tool.archive.*
-
+import org.openmole.tool.hash.Hash
 import sttp.tapir.*
 import sttp.tapir.generic.auto.*
 import sttp.tapir.json.circe.*
@@ -232,7 +232,7 @@ class CoreAPIServer(apiImpl: ApiImpl):
           def addHashHeader(r: org.http4s.Response[IO], f: File) =
             val hash = req.params.get(org.openmole.gui.shared.api.Download.hashParam).flatMap(_.toBooleanOption).getOrElse(false)
             if hash
-            then r.withHeaders(org.http4s.Header.Raw(CIString(org.openmole.gui.shared.api.hashHeader), apiImpl.services.fileService.hashNoCache(f).toString))
+            then r.withHeaders(org.http4s.Header.Raw(CIString(org.openmole.gui.shared.api.hashHeader), Hash.fileOrDirectory(f).toString))
             else r
 
           r.map { r => addHashHeader(r, safePathToFile(safePath)) }

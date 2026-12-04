@@ -43,10 +43,41 @@ object Hash:
 
   def string(s: String, hashType: HashType = HashType.default) = computeHash(new StringInputStream(s), hashType)
 
+  def fileOrDirectory(file: File, hashType: HashType = HashType.default) =
+    if file.isDirectory
+    then Hash.directory(file, hashType)
+    else Hash.file(file, hashType)
+
   def file(file: File, hashType: HashType = HashType.default): Hash =
     val d = digest(hashType)
     digestFile(file, d)
     fromDigest(d)
+
+  def directory(dir: File, hashType: HashType): Hash =
+    val digest = Hash.digest(hashType)
+
+    val stack = collection.mutable.Stack[(File, String)]()
+    stack.push((dir, ""))
+
+    while stack.nonEmpty
+    do
+      val (f, rel) = stack.pop()
+      digest.update(rel.getBytes(java.nio.charset.StandardCharsets.UTF_8))
+
+      val buffer = java.nio.ByteBuffer.allocate(4)
+      buffer.putInt(f.mode)
+      digest.update(buffer)
+
+      if f.isDirectory
+      then
+        digest.update(Array[Byte]('d'))
+        val children = f.listFiles.toSeq.sortBy(_.getName)
+        children.reverse.foreach(c => stack.push((c, rel + "/" + c.getName)))
+      else
+        digest.update(Array[Byte]('f'))
+        Hash.digestFile(f, digest)
+
+    Hash.fromDigest(digest)
 
   def fromDigest(d: MessageDigest) = Hash(d.digest())
 

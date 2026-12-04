@@ -56,7 +56,7 @@ object FlatContainerTask:
         case image: SavedDockerImage => Seq(Hash.file(image.file).toString)
 
     val cacheKey: String =
-      val volumeCacheKey = volumes.map((f, _) => FileService.hashNoCache(f).toString) ++ volumes.map((_, d) => d)
+      val volumeCacheKey = volumes.map((f, _) => Hash.fileOrDirectory(f).toString) ++ volumes.map((_, d) => d)
       (cacheId(image) ++ install ++ volumeCacheKey ++ Seq("flat")).mkString("\n")
 
     val cacheDirectory = workspace.tmpDirectory /> "container" /> "cached" /> cacheKey

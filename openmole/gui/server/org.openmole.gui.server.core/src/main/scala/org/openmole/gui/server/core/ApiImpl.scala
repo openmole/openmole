@@ -241,6 +241,7 @@ class ApiImpl(val services: Services, applicationControl: Option[ApplicationCont
     MarkDownProcessor(safePathToFile(safePath).content)
 
   def saveFile(path: SafePath, fileContent: String, hash: Option[String]): (Boolean, String) =
+    import org.openmole.tool.hash.Hash
     import services._
 
     val file = safePathToFile(path)
@@ -255,13 +256,13 @@ class ApiImpl(val services: Services, applicationControl: Option[ApplicationCont
         finally
           if tmpFile.exists() then tmpFile.delete()
 
-        def newHash = services.fileService.hashNoCache(file).toString
+        def newHash = Hash.fileOrDirectory(file).toString
 
         (true, newHash)
 
       hash match
         case Some(expectedHash) =>
-          val hashOnDisk = services.fileService.hashNoCache(file).toString
+          val hashOnDisk = Hash.fileOrDirectory(file).toString
           if hashOnDisk == expectedHash
           then save()
           else (false, hashOnDisk)

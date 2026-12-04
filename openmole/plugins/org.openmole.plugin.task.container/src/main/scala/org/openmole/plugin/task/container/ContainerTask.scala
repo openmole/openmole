@@ -146,7 +146,7 @@ object ContainerTask:
     then
       resources.collect:
         case r: External.FileResource =>
-          val hash = FileService.hashNoCache(r.file).toString
+          val hash = Hash.fileOrDirectory(r.file).toString
           (r.file, InstalledSingularityImage.EmbeddedResource(s"$resourcesPath/$hash", r.destination, hash))
     else Seq()
 
@@ -189,7 +189,7 @@ object ContainerTask:
     val cacheKey: String =
       buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Hashing", s"Computing container cache key"):
         Hash.string:
-          val volumeCacheKey = volumes.map((f, _) => FileService.hashNoCache(f).toString) ++ volumes.map((_, d) => d)
+          val volumeCacheKey = volumes.map((f, _) => Hash.fileOrDirectory(f).toString) ++ volumes.map((_, d) => d)
           val embedCacheKey = embeddedResourcesValue.map((_, e) => e.hash)
           (cacheId(image) ++ install ++ volumeCacheKey ++ embedCacheKey ++ Seq("buildah+sif")).mkString("\n")
         .toString
@@ -268,7 +268,7 @@ object ContainerTask:
     val cacheKey: String =
       buildParameters.taskExecutionBuildContext.buildEventHandler.stage("Hashing", s"Computing container cache key"):
         Hash.string:
-          val volumeCacheKey = volumes.map((f, _) => FileService.hashNoCache(f).toString) ++ volumes.map((_, d) => d)
+          val volumeCacheKey = volumes.map((f, _) => Hash.fileOrDirectory(f).toString) ++ volumes.map((_, d) => d)
           val embedCacheKey = embeddedResourcesValue.map((_, e) => e.hash)
           (cacheId(image) ++ install ++ volumeCacheKey ++ embedCacheKey ++ Seq("sif")).mkString("\n")
         .toString

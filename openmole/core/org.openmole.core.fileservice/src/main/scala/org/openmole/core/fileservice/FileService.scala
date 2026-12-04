@@ -59,9 +59,6 @@ object FileService:
 
   def stub() = apply()(using Preference.stub(), ThreadProvider.stub())
 
-  def hashNoCache(file: File, hashType: HashType = HashType.default)(using TmpDirectory, FileService) =
-    summon[FileService].hashNoCache(file, hashType)
-
 object FileServiceCache:
   def apply()(implicit preference: Preference) = new FileServiceCache()
 
@@ -80,40 +77,9 @@ class FileService(implicit preference: Preference):
 
   private[fileservice] val deleteEmpty = ListBuffer[File]()
 
-  def hashNoCache(file: File, hashType: HashType = HashType.default)(using TmpDirectory) =
-    if file.isDirectory
-    then hashDirectory(file, hashType)
-    else Hash.file(file, hashType)
-
   def hash(file: File, hashType: HashType = HashType.default)(implicit newFile: TmpDirectory, fileServiceCache: FileServiceCache): Hash =
-    fileServiceCache.hashCache.get((hashType, file.getCanonicalPath), hashNoCache(file, hashType))
-
-  def hashDirectory(dir: File, hashType: HashType): Hash =
-    val digest = Hash.digest(hashType)
-
-    val stack = collection.mutable.Stack[(File, String)]()
-    stack.push((dir, ""))
-
-    while stack.nonEmpty
-    do
-      val (f, rel) = stack.pop()
-      digest.update(rel.getBytes(java.nio.charset.StandardCharsets.UTF_8))
-
-      val buffer = java.nio.ByteBuffer.allocate(4)
-      buffer.putInt(f.mode)
-      digest.update(buffer)
-
-      if f.isDirectory
-      then
-        digest.update(Array[Byte]('d'))
-        val children = f.listFiles.toSeq.sortBy(_.getName)
-        children.reverse.foreach(c => stack.push((c, rel + "/" + c.getName)))
-      else
-        digest.update(Array[Byte]('f'))
-        Hash.digestFile(f, digest)
-
-    Hash.fromDigest(digest)
-
+    fileServiceCache.hashCache.get((hashType, file.getCanonicalPath), Hash.fileOrDirectory(file, hashType))
+  
   def archiveForDir(directory: File)(implicit newFile: TmpDirectory, fileServiceCache: FileServiceCache): File =
     def archive =
       val ret = TmpDirectory.newFile("archive", ".tar")

@@ -293,14 +293,14 @@ object utils:
   val esBuildJsonPackage = "package.json"
   val nodeModulesFileName = "node_modules.zip"
 
-  def updateIfChanged(file: File, hashFile: Option[File] = None)(update: File => Unit)(implicit fileService: FileService, newFile: TmpDirectory) =
-    import org.openmole.core.fileservice._
+  def updateIfChanged(file: File, hashFile: Option[File] = None)(update: File => Unit) =
+    import org.openmole.tool.hash.Hash
 
     def hash(f: File) = hashFile.getOrElse(new File(f.toString + "-hash"))
 
     lockFile(file).withLock: _ =>
       val hashFile = hash(file)
-      lazy val currentHash = fileService.hashNoCache(file).toString
+      lazy val currentHash = Hash.fileOrDirectory(file).toString
       val upToDate =
         if (!file.exists || !hashFile.exists) false
         else

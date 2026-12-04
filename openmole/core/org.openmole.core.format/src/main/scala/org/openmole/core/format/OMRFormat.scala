@@ -415,7 +415,7 @@ object OMRFormatV1:
     script: Option[Script],
     timeStart: Long,
     openMOLEVersion: String,
-    option: APIV1.OMROption)(using TimeService, FileService, TmpDirectory) =
+    option: APIV1.OMROption)(using TimeService) =
 
     def methodFormat(existingData: Seq[String], fileName: String, dataContent: OMRFormatV1.DataContent, fileDirectory: Option[String]) =
       def mode =
@@ -463,7 +463,8 @@ object OMRFormatV1:
     val storeFileDirectory = directory / resultFileDirectoryName
 
     def storeFile(f: File) =
-      val destinationPath = s"${summon[FileService].hashNoCache(f)}/${f.getName}"
+      import org.openmole.tool.hash.Hash
+      val destinationPath = s"${Hash.fileOrDirectory(f)}/${f.getName}"
       f.copy(storeFileDirectory / destinationPath)
       org.json4s.JString(destinationPath)
 
@@ -739,7 +740,7 @@ object OMRFormatV2:
     methodJson: Json,
     script: Option[Script],
     timeStart: Long,
-    openMOLEVersion: String)(using TimeService, FileService, TmpDirectory) =
+    openMOLEVersion: String)(using TimeService) =
 
     def omrFormat(dataContent: OMRFormatV2.DataContent, fileDirectory: Option[String]) =
       OMRFormatV2(
@@ -777,7 +778,8 @@ object OMRFormatV2:
     val storeFileDirectory = directory / resultFileDirectoryName
 
     def storeFile(f: File) =
-      val destinationPath = s"${summon[FileService].hashNoCache(f)}/${f.getName}"
+      import org.openmole.tool.hash.Hash
+      val destinationPath = s"${Hash.fileOrDirectory(f)}/${f.getName}"
       f.copy(storeFileDirectory / destinationPath)
       org.json4s.JString(destinationPath)
 
