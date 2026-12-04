@@ -44,9 +44,36 @@ object Hash:
   def string(s: String, hashType: HashType = HashType.default) = computeHash(new StringInputStream(s), hashType)
 
   def file(file: File, hashType: HashType = HashType.default): Hash =
-    val is = new FileInputStream(file)
-    try computeHash(is, hashType)
-    finally is.close
+    val d = digest(hashType)
+    digestFile(file, d)
+    fromDigest(d)
+
+  def fromDigest(d: MessageDigest) = Hash(d.digest())
+
+  def digestFile(file: File, digest: MessageDigest): Unit =
+    val ch = java.nio.channels.FileChannel.open(file.toPath, java.nio.file.StandardOpenOption.READ)
+    try
+      val buf = java.nio.ByteBuffer.allocateDirect(64 * 1024)
+      while ch.read(buf) != -1
+      do
+        buf.flip
+        digest.update(buf)
+        buf.clear
+    finally ch.close()
+
+  def digest(hashType: HashType = HashType.default) =
+    hashType match
+      case HashType.SHA1 => MessageDigest.getInstance("SHA-1")
+      case HashType.SHA256 => MessageDigest.getInstance("SHA-256")
+      case HashType.Blake3 =>
+        import org.apache.commons.codec.digest.*
+        new MessageDigest("BLAKE3"):
+          val hasher = Blake3.initHash()
+          override def engineUpdate(input: Byte): Unit = hasher.update(Array(input))
+          override def engineUpdate(input: Array[Byte], offset: Int, len: Int): Unit = hasher.update(input, offset, len)
+          override def engineDigest(): Array[Byte] = hasher.doFinalize(32)
+          override def engineReset(): Unit = hasher.reset()
+
 
   def computeHash(is: InputStream, hashType: HashType): Hash =
     val buffer = new Array[Byte](DefaultBufferSize)

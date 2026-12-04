@@ -19,21 +19,22 @@ package org.openmole.core.fileservice
 
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.google.common.cache._
-import org.openmole.core.preference.{ Preference, PreferenceLocation }
-import org.openmole.core.threadprovider.{ ThreadProvider, Updater }
-import org.openmole.tool.hash._
-import org.openmole.core.workspace._
+import com.google.common.cache.*
+import org.openmole.core.preference.{Preference, PreferenceLocation}
+import org.openmole.core.threadprovider.{ThreadProvider, Updater}
+import org.openmole.tool.hash.*
+import org.openmole.core.workspace.*
 import org.openmole.tool.cache.AssociativeCache
-import org.openmole.tool.hash._
-import org.openmole.tool.archive._
-import org.openmole.tool.file._
-import org.openmole.tool.thread._
-import squants._
-import squants.time.TimeConversions._
+import org.openmole.tool.hash.*
+import org.openmole.tool.archive.*
+import org.openmole.tool.file.*
+import org.openmole.tool.thread.*
+import squants.*
+import squants.time.TimeConversions.*
 
-import scala.collection.mutable.{ ListBuffer, WeakHashMap }
-import scala.ref.{ PhantomReference, ReferenceQueue, WeakReference }
+import java.util
+import scala.collection.mutable.{ListBuffer, WeakHashMap}
+import scala.ref.{PhantomReference, ReferenceQueue, WeakReference}
 
 object FileService:
   val GCInterval = PreferenceLocation("FileService", "GCInterval", Some(1 minutes))
@@ -81,15 +82,37 @@ class FileService(implicit preference: Preference):
 
   def hashNoCache(file: File, hashType: HashType = HashType.default)(using TmpDirectory) =
     if file.isDirectory
-    then
-      TmpDirectory.withTmpFile: archive =>
-        file.archive(archive, time = false)
-        Hash.file(archive, hashType)
+    then hashDirectory(file, hashType)
     else Hash.file(file, hashType)
 
   def hash(file: File, hashType: HashType = HashType.default)(implicit newFile: TmpDirectory, fileServiceCache: FileServiceCache): Hash =
-    def hash = Hash.file(if file.isDirectory then archiveForDir(file) else file, hashType)
-    fileServiceCache.hashCache.get((hashType, file.getCanonicalPath), hash)
+    fileServiceCache.hashCache.get((hashType, file.getCanonicalPath), hashNoCache(file, hashType))
+
+  def hashDirectory(dir: File, hashType: HashType): Hash =
+    val digest = Hash.digest(hashType)
+
+    val stack = collection.mutable.Stack[(File, String)]()
+    stack.push((dir, ""))
+
+    while stack.nonEmpty
+    do
+      val (f, rel) = stack.pop()
+      digest.update(rel.getBytes(java.nio.charset.StandardCharsets.UTF_8))
+
+      val buffer = java.nio.ByteBuffer.allocate(4)
+      buffer.putInt(f.mode)
+      digest.update(buffer)
+
+      if f.isDirectory
+      then
+        digest.update(Array[Byte]('d'))
+        val children = f.listFiles.toSeq.sortBy(_.getName)
+        children.reverse.foreach(c => stack.push((c, rel + "/" + c.getName)))
+      else
+        digest.update(Array[Byte]('f'))
+        Hash.digestFile(f, digest)
+
+    Hash.fromDigest(digest)
 
   def archiveForDir(directory: File)(implicit newFile: TmpDirectory, fileServiceCache: FileServiceCache): File =
     def archive =

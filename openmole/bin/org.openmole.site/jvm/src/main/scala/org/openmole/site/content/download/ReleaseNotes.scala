@@ -56,6 +56,7 @@ ${
   notes("""
     - Engine: Upgrade Scala Version
     - Engine: Reduce memory footprint of OMR export in append mode
+    - Engine: Optimize computation of directory hash
     - Task: Use faster directory overlay instead of ext3 for container based tasks
     - Method: Fix deterministic HDOSE
     - Method: Use initial distance of 0.0 for HDOSE

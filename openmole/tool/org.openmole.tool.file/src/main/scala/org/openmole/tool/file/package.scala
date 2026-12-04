@@ -510,11 +510,11 @@ package file:
           f.setReadable(true)
           f.setWritable(true)
           try g
-          finally if (f.exists) f.mode = originalMode
+          finally if f.exists then f.mode = originalMode
 
         if file.isDirectory && !file.isSymbolicLink
         then authorizeListFiles(file):
-          for (f ← file.listFilesSafe)
+          for f <- file.listFilesSafe
           do recurse(f)(operation, stopPath)
 
         operation(file)
