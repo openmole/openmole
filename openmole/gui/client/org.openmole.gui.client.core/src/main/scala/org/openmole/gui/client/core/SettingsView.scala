@@ -102,20 +102,24 @@ object SettingsView:
   
   def removeContainerCacheButton(using api: ServerAPI, basePath: BasePath) =
     val disableButton = Var(false)
+    val size = Var[Option[String]](None)
+
     button(
       btn_danger,
       marginBottom := "10px",
-      onMountInsert: ctx =>
-        child <--
-          Signal.fromFuture(api.containerCacheSize()).map:
-            case None => "Remove Container Cache"
-            case Some(s) => s"Remove Container Cache - ${s}",
+      child <--
+        size.signal.map:
+          case None => "Remove Container Cache"
+          case Some(s) => s"Remove Container Cache - ${s}",
       disabled <-- disableButton,
       onClick --> { _ =>
         disableButton.set(true)
         api.removeContainerCache().andThen: _ =>
           disableButton.set(false)
-      }
+          api.containerCacheSize().foreach(s => size.set(Some(s)))
+      },
+      onMountCallback: _ =>
+        api.containerCacheSize().foreach(s => size.set(Some(s)))
     )
 
   def dowloadAllFiles =
