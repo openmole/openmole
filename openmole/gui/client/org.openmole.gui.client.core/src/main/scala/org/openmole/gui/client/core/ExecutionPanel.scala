@@ -290,6 +290,9 @@ class ExecutionPanel:
   lazy val autoRemoveFailed = Component.Switch("remove failed", true)
 
   def render(using panels: Panels, api: ServerAPI, path: BasePath) =
+    val forceUpdate = Var(0)
+    def triggerStateUpdate = forceUpdate.update(_ + 1)
+
     def filterExecutions(execs: Executions): (Executions, Seq[ExecutionId]) =
       import ExecutionPanel.ExecutionDetails.State
       val (ids, cleanIds) =
@@ -400,10 +403,11 @@ class ExecutionPanel:
           case Some(Expand.Console) =>
             val size = Var(1000)
             val showConsoleControls = Var(false)
+            val update: Var[Long] = Var(0)
 
             div(
               child <--
-                size.signal.flatMapSwitch: sizeValue =>
+                (size.signal combineWith update.signal).flatMapSwitch: (sizeValue, _) =>
                   Signal.fromFuture(api.executionOutput(id, sizeValue)).map:
                     case Some(output) =>
                       val Convert = scalajs.js.Dynamic.global.require("./node_modules/ansi-to-html/lib/ansi_to_html.js")
@@ -450,19 +454,22 @@ class ExecutionPanel:
                         child <-- outputDiv,
                         outputDiv.toObservable --> Observer[ReactiveElement[HTMLDivElement]](e => e.ref.scrollTop = e.ref.scrollHeight),
 
-                        div(display.flex, flexDirection.row, alignItems.center, height := "100",
-                          child <--
-                            showConsoleControls.signal.map:
-                              case true =>
-                                div(
-                                  columnFlex,
-                                  marginTop := "20px",
-                                  ansiSwitch.element.amend(justifyContent.flexEnd),
-                                  more
-                                )
-                              case false => emptyNode,
-                          div(cls := "bi-three-dots-vertical execControls", color := "#373f46", backgroundColor := "white",
-                            onClick --> showConsoleControls.update(!_))
+                        div(columnFlex, alignItems.end,
+                          div(glyph_refresh, color.black, cursor.pointer, onClick --> update.update(_ + 1)),
+                          div(display.flex, flexDirection.row, alignItems.center, height := "100",
+                              child <--
+                                showConsoleControls.signal.map:
+                                  case true =>
+                                    div(
+                                      columnFlex,
+                                      marginTop := "20px",
+                                      ansiSwitch.element.amend(justifyContent.flexEnd),
+                                      more
+                                    )
+                                  case false => emptyNode,
+                              div(cls := "bi-three-dots-vertical execControls", color := "#373f46", backgroundColor := "white",
+                                onClick --> showConsoleControls.update(!_))
+                            ),
                         ),
                       )
                       //outputDiv ++ more ++ Seq(bottom)
@@ -471,37 +478,50 @@ class ExecutionPanel:
           case Some(Expand.ErrorLog) => div(execTextArea(details.error.map(ErrorData.stackTrace).getOrElse("")))
           case Some(Expand.Computing) => jobs(id, details.envStates)
           case Some(Expand.Build) =>
-            div(
-              cls := "execTextArea",
-              table(
-                cls := "table table-striped table-sm mb-0",
-                overflow.auto,
+            def buildDiv =
+              div(
+                cls := "execTextArea",
+                table(
+                  cls := "table table-striped table-sm mb-0",
+                  overflow.auto,
 
-                tbody(
-                  details.buildStages.map: row =>
-                    tr(
-                      height := "38px",
-                      td(verticalAlign := "middle", row.text),
-                      td(verticalAlign := "middle",s"${row.duration / 1000} s"),
-                      td(
-                        cls := "text-center",
-                        verticalAlign := "middle",
-                        if row.finished
-                        then span(cls := "text-success fw-bold", "✔")
-                        else span(cls := "text-muted", "–")
+                  tbody(
+                    details.buildStages.map: row =>
+                      tr(
+                        height := "38px",
+                        td(verticalAlign := "middle", row.text),
+                        td(verticalAlign := "middle",s"${row.duration / 1000} s"),
+                        td(
+                          cls := "text-center",
+                          verticalAlign := "middle",
+                          if row.finished
+                          then span(cls := "text-success fw-bold", "✔")
+                          else span(cls := "text-muted", "–")
+                        )
                       )
-                    )
+                  )
                 )
               )
+
+            div(
+              display.flex, flexDirection.row, marginTop := "50px",
+              height := "500",
+              buildDiv,
+
+//              div(columnFlex, alignItems.end,
+//                div(glyph_refresh, color.black, cursor.pointer, onClick --> triggerStateUpdate)
+//              )
             )
+
           case None => div()
       )
 
-    val forceUpdate = Var(0)
-    def triggerStateUpdate = forceUpdate.update(_ + 1)
-
     val initialUpdate = EventStream.delay(500)
-    val periodicUpdate = EventStream.periodic(10000).drop(1, resetOnStop = true).filter(_ => !queryingState && !showExpander.now().isDefined)
+    val periodicUpdate =
+      EventStream.periodic(10000).
+        drop(1, resetOnStop = true).
+        filter: _ =>
+          !queryingState && !showExpander.now().isDefined
 
     div(
       columnFlex, width := "100%", marginTop := "20",

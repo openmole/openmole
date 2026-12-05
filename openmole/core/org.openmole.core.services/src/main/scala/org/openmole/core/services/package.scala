@@ -127,7 +127,7 @@ package services {
       loggerService:       LoggerService       = services.loggerService,
       timeService:         TimeService         = services.timeService
     ) =
-      new ServicesContainer()(
+      new ServicesContainer()(using
         workspace = workspace,
         preference = preference,
         cypher = cypher,
