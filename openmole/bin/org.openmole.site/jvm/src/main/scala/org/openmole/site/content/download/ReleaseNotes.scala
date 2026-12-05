@@ -43,10 +43,12 @@ ${
     - Engine: Implement OMR format version 2
     - Plugin: Use UV instead of PIP to install package in the python task
     - Plugin: Resume download on connection error for container layers
+    - Plugin: Improve robustness of container resources injection and volume binding
     - Plugin: Fix container repository parsing
     - PLugin: Fix downloading container images from altenative repositories
     - GUI: Full GUI rework
     - GUI: Display container cache size
+    - GUI: Add refresh button for execution output
   """)
 }
 
