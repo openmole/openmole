@@ -98,7 +98,7 @@ object PythonTask:
 
       ContainerTask.execution(
         image = containerImage,
-        command = prepare ++ changeDirectory ++ Seq(s"python${major.toString} ${scriptName}" + argumentsValue),
+        command = prepare ++ changeDirectory ++ Seq(s"python${major.toString} ${scriptPath}" + argumentsValue),
         workDirectory = Some(containerWorkDirectory),
         errorOnReturnValue = errorOnReturnValue,
         returnValue = returnValue,
