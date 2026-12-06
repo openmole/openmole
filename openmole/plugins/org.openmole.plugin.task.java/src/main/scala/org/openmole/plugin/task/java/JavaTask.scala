@@ -25,6 +25,9 @@ import org.openmole.core.json.*
 import monocle.*
 import org.openmole.core.context.ValType
 
+
+export org.openmole.plugin.task.java.{JavaTask as JVMTask}
+
 object JavaTask:
 
   def scalaCLI(jvmVersion: String, javaOptions: Seq[String], scalaVersion: Option[String], fewerThreads: Boolean, server: Boolean = false, offline: Boolean = false) =
