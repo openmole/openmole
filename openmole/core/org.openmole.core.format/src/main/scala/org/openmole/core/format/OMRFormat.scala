@@ -755,14 +755,14 @@ object OMRFormatV2:
       )
 
     val directory = omrFile.getParentFileSafe
-
+    
     val existingContent =
       if omrFile.exists()
       then
         val contentExecutionId = readSingleJSONField(omrFile, "execution-id", gz = true).get
         if contentExecutionId != executionId
         then
-          delete(omrFile)
+          OMRFormat.delete(omrFile)
           None
         else
           Some(omrContent(omrFile))
