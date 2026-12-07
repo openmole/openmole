@@ -22,7 +22,8 @@ class Activator extends BundleActivator:
         WordHighLight("weight"),
         WordHighLight("by"),
         WordHighLight("on"),
-        WordHighLight("or")
+        WordHighLight("or"),
+        WordHighLight(objectName(testing))
       )
 
     PluginRegistry.register(

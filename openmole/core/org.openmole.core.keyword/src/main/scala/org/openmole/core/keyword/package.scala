@@ -69,4 +69,7 @@ package keyword:
     implicit class OrDecorator[A](a: A):
       infix def or[B](b: B) = Or(a, b)
 
+    opaque type testing = Unit
+    lazy val testing: testing = ()
+
 package object keyword extends KeyWordPackage
