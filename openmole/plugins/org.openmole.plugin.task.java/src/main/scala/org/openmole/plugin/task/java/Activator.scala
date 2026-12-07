@@ -29,7 +29,8 @@ class Activator extends BundleActivator:
   override def start(context: BundleContext): Unit =
     val keyWords: Vector[HighLight] =
       Vector(
-        HighLight.TaskHighLight(HighLight.objectName(JavaTask))
+        HighLight.TaskHighLight(HighLight.objectName(JavaTask)),
+        HighLight.TaskHighLight(HighLight.objectName(JVMTask))
       )
 
     PluginRegistry.register(
