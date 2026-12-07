@@ -21,6 +21,8 @@ import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 
 object ContainerSystem:
+  given Conversion[testing, ContainerSystem] = _ => cachedInstall
+  
   enum SingularityVariant:
     case Singularity, Apptainer
 
