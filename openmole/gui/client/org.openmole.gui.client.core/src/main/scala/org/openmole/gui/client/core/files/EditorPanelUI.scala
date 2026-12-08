@@ -109,6 +109,7 @@ class EditorPanelUI(val safePath: SafePath)(using plugins: GUIPlugins, panels: P
 
     ed.setOptions(
       js.Dynamic.literal(
+        "tabSize" -> 2,
         "enableBasicAutocompletion" -> true,
 //        "enableSnippets" -> true,
         "enableLiveAutocompletion" -> true
