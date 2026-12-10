@@ -119,7 +119,7 @@ class TreeNodePanel:
         `type` := "file",
         display.none,
         multiple := true,
-        OMTags.webkitdirectory <-- directoryToggle.toggled.signal
+        ClientUtil.webkitdirectory <-- directoryToggle.toggled.signal
       )
 
     ipt.ref.addEventListener(
@@ -741,9 +741,16 @@ class TreeNodePanel:
         case _ => ""
 
     def render(using panels: Panels, api: ServerAPI, basePath: BasePath, plugins: GUIPlugins, pluginServices: PluginServices, notificationAPI: NotificationService): HtmlElement =
+      val hovered = Var(false)
       div(display.flex, flexDirection.column,
-        div(display.flex, alignItems.center, lineHeight := "30px",
-          backgroundColor <-- treeNodeManager.selected.signal.map { s => if (isSelected(s)) toolBoxColor else "" },
+        onMouseOver --> { ev => hovered.set(true) },
+        onMouseLeave --> { ev => hovered.set(false) },
+          div(display.flex, alignItems.center, lineHeight := "30px",
+          backgroundColor <-- treeNodeManager.selected.signal.combineWith(hovered.signal).map { case (s, h) =>
+            if (isSelected(s)) "#795c85"
+            else if (h) "#778899"
+            else ""
+          },
           dropPairs,
           onDragStart --> { e =>
             e.dataTransfer.setData("text/plain", "nothing") //  FIREFOX TRICK
