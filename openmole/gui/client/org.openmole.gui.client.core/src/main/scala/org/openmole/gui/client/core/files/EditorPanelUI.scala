@@ -16,7 +16,7 @@ import com.raquo.laminar.nodes.ReactiveElement
 import org.openmole.gui.client.tool.Component
 import org.openmole.gui.shared.data
 import org.scalajs.dom.MouseEvent
-import org.openmole.gui.client.tool.bootstrapnative.Tools.MyPopoverBuilder
+import org.openmole.gui.client.tool.Tools.MyPopoverBuilder
 
 import scala.scalajs.js.timers.*
 import scala.scalajs.js.annotation.JSImport

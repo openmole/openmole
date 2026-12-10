@@ -30,6 +30,7 @@ import org.openmole.gui.client.core.files.TreeNodeManager
 import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.ext.InputFilter
 import org.openmole.gui.shared.api.*
+import org.openmole.gui.client.tool.Tools.*
 
 
 object MarketPanel:
@@ -45,7 +46,7 @@ object MarketPanel:
     val selectedEntry: Var[Option[MarketIndexEntry]] = Var(None)
 
     val overwriteAlert: Var[Option[MarketIndexEntry]] = Var(None)
-    lazy val downloading: Var[Seq[(MarketIndexEntry, Var[_ <: ProcessState])]] = Var(marketIndex.now().map {
+    lazy val downloading: Var[Seq[(MarketIndexEntry, Var[? <: ProcessState])]] = Var(marketIndex.now().map {
       _.entries.map {
         (_, Var(Processed()))
       }

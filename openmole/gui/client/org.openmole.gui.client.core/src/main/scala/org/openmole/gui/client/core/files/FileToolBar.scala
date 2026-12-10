@@ -109,7 +109,6 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
               _.value <-- selectedVar,
               _.onInput.mapToValue --> { b =>
                 selectedVar.set(b)
-                println("SelectVar " + selectedVar.now())
                 if !treeNodePanel.commitable.now().isEmpty
                 then
                   treeNodePanel.multiTool.set(Git)

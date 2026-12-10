@@ -19,8 +19,8 @@ package org.openmole.gui.plugin.authentication.sshlogin
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
-import org.scalajs.dom.raw.HTMLElement
+import io.github.nguyenyou.webawesome.laminar.*
+import org.scalajs.dom.HTMLElement
 import org.openmole.gui.shared.data.*
 
 import scala.concurrent.Future
@@ -38,32 +38,43 @@ object TopLevelExports:
 
 class LoginAuthenticationFactory(using api: LoginAuthenticationAPI) extends AuthenticationPluginFactory:
   type AuthType = LoginAuthenticationData
+
   def buildEmpty = new LoginAuthenticationGUI
+
   def build(data: AuthType) = new LoginAuthenticationGUI(data)
+
   def name = "Cluster SSH Login/Password"
+
   def getData(using basePath: BasePath, notificationAPI: NotificationService): Future[Seq[AuthType]] = api.loginAuthentications()
+
   def remove(data: AuthType)(using basePath: BasePath, notificationAPI: NotificationService) = api.removeAuthentication(data)
+
   def test(data: AuthType)(using basePath: BasePath, notificationAPI: NotificationService): Future[Seq[Test]] = api.testAuthentication(data)
 
 class LoginAuthenticationGUI(val data: LoginAuthenticationData = LoginAuthenticationData())(using api: LoginAuthenticationAPI) extends AuthenticationPlugin[LoginAuthenticationData]:
   def name = s"${data.login}@${data.target}"
-  
-  val loginInput = inputTag(data.login).amend(placeholder := "Login")
-  val passwordInput = inputTag(data.password).amend(placeholder := "Password", `type` := "password")
-  val targetInput = inputTag(data.target).amend(placeholder := "Host")
-  val portInput = inputTag(data.port).amend(placeholder := "Port")
+
+  val login = Var(data.login)
+  val password = Var(data.password)
+  val target = Var(data.target)
+  val port = Var(data.port)
+
+  val loginInput = Input(_.label := "Login", _.value <-- login.signal, _.placeholder := "Login", _.marginTop.px(50), _.onInput.mapToValue --> login)()
+  val passwordInput = Input(_.label := "Password", _.value <-- password.signal, _.placeholder := "Password", _.marginTop.px(20), _.`typ` := "password", _.passwordToggle := true, _.onInput.mapToValue --> password)()
+  val targetInput = Input(_.label := "Target host", _.value <-- target.signal, _.placeholder := "Host", _.marginTop.px(20), _.onInput.mapToValue --> target)()
+  val portInput = Input(_.label := "Port", _.value <-- port.signal, _.placeholder := "Port", _.marginTop.px(20), _.onInput.mapToValue --> port)()
 
   def panel(using api: ServerAPI, basePath: BasePath, notificationAPI: NotificationService): HtmlElement = div(
-    flexColumn, width := "400px", height := "220",
-    div(cls := "verticalFormItem", div("Login", width:="150px"), loginInput),
-    div(cls := "verticalFormItem", div("Password", width:="150px"), passwordInput),
-    div(cls := "verticalFormItem", div("Target", width:="150px"), targetInput),
-    div(cls := "verticalFormItem", div("Port", width:="150px"), portInput)
+    flexColumn,
+    loginInput,
+    passwordInput,
+    targetInput,
+    portInput
   )
 
   def save(using basePath: BasePath, notificationAPI: NotificationService) =
     for
       _ <- api.removeAuthentication(data)
-      _ <- api.addAuthentication(LoginAuthenticationData(loginInput.ref.value, passwordInput.ref.value, targetInput.ref.value, portInput.ref.value))
+      _ <- api.addAuthentication(LoginAuthenticationData(login.now(), password.now(), target.now(), port.now()))
     yield ()
 

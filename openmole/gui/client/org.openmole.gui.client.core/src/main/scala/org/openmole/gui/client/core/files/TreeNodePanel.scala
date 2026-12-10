@@ -5,6 +5,7 @@ import org.openmole.gui.client.core.Waiter.*
 import org.openmole.gui.shared.data.*
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
+import org.openmole.gui.client.tool.Tools.*
 import org.scalajs.dom.raw.*
 import org.openmole.gui.client.core.*
 import org.openmole.gui.client.ext.*
@@ -181,7 +182,7 @@ class TreeNodePanel:
       message,
       ButtonGroup(_.label := "OMSControl")(
         Button(_.appearance.outlined, _.variant.neutral, _.cls := "buttonWhite", _.onClick --> { _ => closeMultiTool })("Cancel"),
-        Button(_.variant.danger,_.onClick --> { _ => todo() })(okText)
+        Button(_.variant.danger, _.onClick --> { _ => todo() })(okText)
       )
     )
 
@@ -761,8 +762,8 @@ class TreeNodePanel:
             cls := s"file1 ${gitDivStatus(tn)}", fileClick(todo), draggable := true
           ),
           child <-- multiTool.signal.map:
-            case On=> div()
-            case _=> i(timeOrSize(tn), cls := "file2")
+            case On => div()
+            case _ => i(timeOrSize(tn), cls := "file2")
           ,
           child <--
             multiTool.signal.map:

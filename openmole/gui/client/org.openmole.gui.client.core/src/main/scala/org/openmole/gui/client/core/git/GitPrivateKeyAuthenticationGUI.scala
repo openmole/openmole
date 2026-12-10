@@ -17,30 +17,11 @@ package org.openmole.gui.client.core.git
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * Created by Romain Reuillon on 28/11/16.
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- *
- */
-
-
 import com.raquo.laminar.api.L.*
+import io.github.nguyenyou.webawesome.laminar.*
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -60,20 +41,16 @@ class GitPrivateKeyAuthenticationFactory(api: ServerAPI) extends AuthenticationP
 
 class GitPrivateKeyAuthenticationGUI(api: ServerAPI, data: GitPrivateKeyAuthenticationData) extends AuthenticationPlugin[GitPrivateKeyAuthenticationData]:
 
-  val passwordStyle: HESetters = Seq(
-    width := "130",
-    `type` := "password"
-  )
-
+  val password = Var(data.password)
   val privateKeyUploader = AuthenticationUploaderUI(data.privateKey, data.directory)
-  val passwordInput = inputTag(data.password).amend(placeholder := "Password", `type` := "password")
+  val passwordInput = Input(_.label := "Password", _.value <-- password.signal, _.placeholder := "Password", _.marginTop.px(20), _.`typ` := "password", _.passwordToggle := true, _.onInput.mapToValue --> password)()
 
   def name = data.privateKeyPath.map(_.name).getOrElse("No Name")
 
   def panel(using api: ServerAPI, basePath: BasePath, notificationAPI: NotificationService) = div(
-    flexColumn, width := "400px", height := "220",
-    div(cls := "verticalFormItem", div("Password", width := "150px"), passwordInput),
-    div(cls := "verticalFormItem", div("Private key", width := "150px"), display.flex, div(privateKeyUploader.view.amend(flexRow, justifyContent.flexEnd), width := "100%"))
+    flexColumn,
+    privateKeyUploader.view.amend(marginTop.px(50)),
+    passwordInput,
   )
 
   def save(using basePath: BasePath, notificationAPI: NotificationService) =
@@ -81,7 +58,7 @@ class GitPrivateKeyAuthenticationGUI(api: ServerAPI, data: GitPrivateKeyAuthenti
       val data =
         GitPrivateKeyAuthenticationData(
           privateKey = privateKeyUploader.file.now(),
-          password = passwordInput.ref.value,
+          password = password.now(),
           directory = privateKeyUploader.directory
         )
 

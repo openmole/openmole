@@ -108,25 +108,3 @@ object OMTags:
 
   def glyphSpan(glyCA: HESetters, linkName: String = "", todo: => Unit = () => {}): HtmlElement =
     span(cursor := "pointer", glyCA, linkName, onClick --> (_ => todo))
-
-  def uploadButton(todo: Input => Unit): HtmlElement = {
-    span(
-      cls := "btn-file",
-      cursor.pointer,
-      idAttr := "success-like",
-      glyphSpan(glyph_upload),
-      fileInput(todo).amend(multiple := true)
-    )
-  }
-
-  val webkitdirectory = new HtmlAttr[Boolean]("webkitdirectory", BooleanAsAttrPresenceCodec)
-  val mozdirectory = new HtmlAttr[Boolean]("mozdirectory", BooleanAsAttrPresenceCodec)
-
-  def omFileInput(todo: Input => Unit, directory: Boolean = false) =
-    fileInput(todo).amend(L.multiple := true,
-      if directory
-      then Seq(
-        webkitdirectory := true,
-        mozdirectory := true)
-      else emptyMod
-    )

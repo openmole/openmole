@@ -84,12 +84,6 @@ trait BootstrapTags {
   //val input_group_lg = "input-group-lg"
 
   // for multiple files, add multiple := true attr
-  def fileInput(todo: Input => Unit) =
-    input(
-      idAttr := "fileinput",
-      `type` := "file",
-      inContext(thisNode => onChange --> { _ => todo(thisNode) })
-    )
 
   // CHECKBOX
   def checkbox(isChecked: Boolean) = input(`type` := "checkbox", checked := isChecked)
@@ -474,36 +468,6 @@ trait BootstrapTags {
                 fixedTitle: Option[String] = None) =
       tool.bootstrapnative.Selector.options(s, defaultIndex, key, naming, onclose, onclickExtra, decorations, fixedTitle)
 
-  }
-
-  // COLLAPSERS
-  implicit class TagCollapserOnClick[S <: HtmlElement](trigger: S) {
-    def expandOnclick[T <: HtmlElement](inner: T) = {
-
-      val clicked: Var[Boolean] = Var(false)
-      div(
-        trigger.amend(
-          onClick --> { _ =>
-            clicked.update(!_)
-          }
-        ),
-        clicked.signal.expand(inner)
-      )
-    }
-  }
-
-  implicit class TTagCollapserWithReactive(r: Signal[Boolean]) {
-
-    def expand(inner: HtmlElement) = {
-      div(overflow.hidden,
-        transition := "height 300ms",
-        height <-- r.map { rr =>
-          if (rr) inner.ref.style.height
-          else "0px"
-        },
-        inner
-      )
-    }
   }
 
 

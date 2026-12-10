@@ -5,6 +5,7 @@ import Sorting.*
 import Table.{Column, DataContent}
 import bsn.*
 import org.openmole.gui.client.tool.randomId
+import org.openmole.gui.client.tool.Tools.*
 
 import scala.util.Try
 

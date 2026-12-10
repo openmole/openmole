@@ -17,22 +17,25 @@ package org.openmole.gui.client.core
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.ext.*
+import io.github.nguyenyou.webawesome.laminar.*
+import io.github.nguyenyou.webawesome.laminar.SharedTypes.ThemeVariant
 
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.shared.data.*
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.api.features.unitArrows
+import io.github.nguyenyou.webawesome.laminar.CommonKeys.ThemeVariant
 import org.openmole.gui.client.core.NotificationManager.toService
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
-import org.openmole.gui.client.tool.bootstrapnative.bsn
+import org.openmole.gui.client.tool.Tools.*
 
 object AuthenticationPanel:
 
   case class TestingAuthentication(auth: AuthenticationPlugin[?], tests: Signal[Seq[Test]], factoryName: String, remove: () => Future[Unit])
+
   case class DisplayedAuthentication(plugin: AuthenticationPlugin[?], factoryName: String)
 
   val currentAuthentication: Var[Option[DisplayedAuthentication]] = Var(None)
@@ -50,30 +53,28 @@ object AuthenticationPanel:
             data.map: d =>
               TestingAuthentication(factory.build(d), EventStream.fromFuture(factory.test(d), true).toSignal(Seq()), factory.name, () => factory.remove(d))
           .recover: e =>
-            toService(panels.notifications).notify(NotificationLevel.Error,  s"Error while getting authentication", org.openmole.gui.client.ext.ClientUtil.errorTextArea(ErrorData.toStackTrace(e)))
+            toService(panels.notifications).notify(NotificationLevel.Error, s"Error while getting authentication", org.openmole.gui.client.ext.ClientUtil.errorTextArea(ErrorData.toStackTrace(e)))
             Seq()
 
       Future.sequence(tested).map(_.flatten).foreach(testingAuthentications.set)
 
     def getAuthSelector(factoryName: String) =
-      lazy val authenticationSelector: Options[AuthenticationPluginFactory] =
-        val factories = plugins.authenticationFactories.sortBy(_.name)
+      val factories =
+        plugins.authenticationFactories.sortBy(_.name).map: f =>
+          UOption(_.value := f.name)(f.name)
 
-        val currentInd =
-          val ind = factories.indexWhere(_.name == factoryName)
-          if ind == -1 then 0 else ind
+      def getFactory(name: String) =
+        plugins.authenticationFactories.filter(_.name == name).headOption
 
-        factories.options(
-          currentInd,
-          bsn.btn_warning,
-          _.name,
-          onclose =
-            () => currentAuthentication.set:
-              authenticationSelector.content.now().map: s =>
-                DisplayedAuthentication(s.buildEmpty, s.name)
-          )
-
-      authenticationSelector
+      Select(
+        _.styleAttr := "--wa-form-control-activated-color: #bdadc4",
+        _.value <-- currentAuthentication.signal.map(_.map(_.factoryName).getOrElse("")),
+        _.onInput.mapToValue --> { b =>
+          currentAuthentication.set:
+            getFactory(b).map: f =>
+              DisplayedAuthentication(f.buildEmpty, f.name)
+        }
+      )(factories *)
 
     def save =
       currentAuthentication.now().foreach: auth =>
@@ -81,26 +82,34 @@ object AuthenticationPanel:
           currentAuthentication.set(None)
           refreshAuthentications
 
-    val newButton = button(
-      "New authentication",
-      btn_primary,
-      marginLeft := "40",
-      onClick -->
-        currentAuthentication.set:
-          plugins.authenticationFactories.sortBy(_.name).headOption.map: factory =>
-            DisplayedAuthentication(factory.buildEmpty, factory.name)
-    )
+    val newButton =
+      Button(
+        _.cls := "purple",
+        _.marginLeft.px(40),
+        _.onClick --> { _ =>
+          currentAuthentication.set:
+            plugins.authenticationFactories.sortBy(_.name).headOption.map: factory =>
+              DisplayedAuthentication(factory.buildEmpty, factory.name)
+        })("New authentication")
 
-    val saveButton = button("Save", btn_primary, onClick --> save)
+    val saveButton =
+      Button(
+        _.cls := "purple",
+        _.onClick --> { _ => save }
+      )("Save")
 
     val cancelButton =
-      button("Cancel", btn_secondary_outline, onClick -->
-        currentAuthentication.update: as =>
-          as match
-            case None => panels.closeExpandable
-            case _ =>
-          None
-      )
+      Button(
+        _.variant.neutral,
+        _.appearance.outlined,
+        _.onClick --> { _ =>
+          currentAuthentication.update: as =>
+            as match
+              case None => panels.closeExpandable
+              case _ =>
+            None
+        }
+      )("Cancel")
 
     case class Reactive(testingAuthentication: TestingAuthentication, i: Int):
 
@@ -108,48 +117,52 @@ object AuthenticationPanel:
       val currentStack: Var[String] = Var("")
 
       def toLabel(test: Test) =
-        def lab(message: String) = span(
-          message,
-          cls := "badgeStatus"
-        )
 
         test match
-          case t: PassedTest => lab(t.message).amend(background := "#a5be21")
-          case t: FailedTest => lab(t.message).amend(
-            background := "#c8102e", color := "white", cursor.pointer,
-            onClick --> { _ =>
-              currentStack.set(t.error.map(ErrorData.stackTrace).getOrElse(""))
-              errorOn.update(!_)
-            }
-          )
+          case t: PassedTest =>
+            Badge(
+              _.variant.success,
+              _.color.white, _.fontWeight.bold, _.fontSize.px(14),
+              _.marginLeft.px(30))(t.message)
+          case t: FailedTest =>
+            Badge(
+              _.variant.danger,
+              _.color.white, _.fontWeight.bold, _.fontSize.px(14),
+              _.marginLeft.px(30),
+              _.onClick --> { _ =>
+                currentStack.set(t.error.map(ErrorData.stackTrace).getOrElse(""))
+                errorOn.update(!_)
+              }
+            )(t.message)
 
-      def columnizer(el: HtmlElement) = div(el, width := "150px")
+      def columnizer(el: HtmlElement) = div(el, width.px(150))
 
       def render =
         div(flexRow,
           cls := "docEntry",
           backgroundColor := (if i % 2 == 0 then "#d1dbe4" else "#f4f4f4"),
           a(
-            testingAuthentication.auth.name, float.left, color := "#222", width := "350px", cursor.pointer,
+            testingAuthentication.auth.name, float.left, color := "#222", width.px(350), cursor.pointer,
             onClick -->
               currentAuthentication.set:
                 Some(DisplayedAuthentication(testingAuthentication.auth, testingAuthentication.factoryName))
           ),
-          columnizer(
-            span(
-              cls := "badgeOM",
-              testingAuthentication.factoryName)
+          div(width.px(200), display.flex, justifyContent.start,
+            Badge(
+              _.variant.neutral, _.appearance.outlined,
+              _.backgroundColor := "#3f3d56", _.color.white, _.fontWeight.bold,
+              _.fontSize.px(14))(testingAuthentication.factoryName)
           ),
-          div(
-            glyphSpan(glyph_trash).amend(
-              cls := "glyphitem", marginLeft := "50px", color := "#222", fontSize := "18",
-              onClick --> {
-                _ =>
-                  testingAuthentication.remove().andThen: _ =>
-                    refreshAuthentications
-              }
-            )
-          ),
+          Icon(
+            _.name := "trash",
+            _.cursor.pointer,
+            _.color := "#3f3d56",
+            _.marginLeft.px(15),
+            _.onClick --> { _ =>
+              testingAuthentication.remove().andThen: _ =>
+                refreshAuthentications
+            }
+          )(),
           div(
             children <--
               testingAuthentication.tests.map: tests =>
@@ -158,20 +171,19 @@ object AuthenticationPanel:
         )
 
 
-
     val authPanel =
-      div(marginTop := "50",
+      div(marginTop.px(50),
         child <-- currentAuthentication.signal.map:
           case Some(p) =>
             div(
-              padding := "20",
-              getAuthSelector(p.factoryName).selector,
+              padding.px(20), width.px(400),
+              getAuthSelector(p.factoryName),
               p.plugin.panel.amend(
                 div(
-                  marginTop := "20",
+                  marginTop.px(20),
                   display.flex,
                   justifyContent.flexEnd,
-                  div(btnGroup, saveButton, cancelButton)
+                  ButtonGroup(_.label := "authSave", _.marginLeft.px(40))(saveButton, cancelButton)
                 )
               )
             )
@@ -195,8 +207,8 @@ object AuthenticationPanel:
       )
 
     div(
-      div(margin := "20px", flexRow, alignItems.center,
-        div(cls := "close-button bi-x", backgroundColor := "#bdadc4", borderRadius := "20px", onClick --> { _ => panels.closeExpandable }),
+      div(margin.px(20), flexRow, alignItems.center,
+        div(cls := "close-button bi-x", backgroundColor := "#bdadc4", borderRadius.px(20), onClick --> { _ => panels.closeExpandable }),
         newButton
       ),
       authPanel,

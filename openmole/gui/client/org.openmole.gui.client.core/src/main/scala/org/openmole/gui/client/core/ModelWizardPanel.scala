@@ -31,6 +31,7 @@ import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.tool.{Component, OMTags, TagBadge}
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
+import org.openmole.gui.client.tool.Tools.*
 
 import scala.concurrent.Future
 
@@ -123,7 +124,7 @@ object ModelWizardPanel:
             div(
               child <--
                 uploadDirectorySwitch.checked.signal.map: directory =>
-                  OMTags.omFileInput(fInput =>
+                  ClientUtil.fileInput(fInput =>
                     if fInput.ref.files.length > 0
                     then uploadAndParse(tmpDirectory, fInput).andThen { _ => fInput.ref.value = "" },
                     directory = directory

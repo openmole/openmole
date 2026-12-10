@@ -1,6 +1,7 @@
 package org.openmole.gui.client.core
 
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
+import org.openmole.gui.client.tool.Tools.*
 import org.openmole.gui.client.ext.*
 
 import scala.concurrent.Future

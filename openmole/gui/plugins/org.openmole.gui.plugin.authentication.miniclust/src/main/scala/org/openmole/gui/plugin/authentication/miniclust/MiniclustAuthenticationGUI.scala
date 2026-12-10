@@ -18,11 +18,11 @@
 package org.openmole.gui.plugin.authentication.miniclust
 
 import com.raquo.laminar.api.L.*
+import io.github.nguyenyou.webawesome.laminar.Input
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
-import org.scalajs.dom.raw.HTMLElement
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
+import org.scalajs.dom.HTMLElement
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -37,30 +37,41 @@ object TopLevelExports:
 
 class MiniclustAuthenticationFactory(using api: MiniclustAuthenticationAPI) extends AuthenticationPluginFactory:
   type AuthType = MiniclustAuthenticationData
+
   def buildEmpty = new MiniclustAuthenticationGUI
+
   def build(data: AuthType) = new MiniclustAuthenticationGUI(data)
+
   def name = "MiniClust Login/Password"
+
   def getData(using basePath: BasePath, notificationAPI: NotificationService): Future[Seq[AuthType]] = api.loginAuthentications()
+
   def remove(data: AuthType)(using basePath: BasePath, notificationAPI: NotificationService) = api.removeAuthentication(data)
+
   def test(data: AuthType)(using basePath: BasePath, notificationAPI: NotificationService): Future[Seq[Test]] = api.testAuthentication(data)
 
 class MiniclustAuthenticationGUI(val data: MiniclustAuthenticationData = MiniclustAuthenticationData())(using api: MiniclustAuthenticationAPI) extends AuthenticationPlugin[MiniclustAuthenticationData]:
   def name = s"${data.login}@${data.url}"
-  
-  val loginInput = inputTag(data.login).amend(placeholder := "Login")
-  val passwordInput = inputTag(data.password).amend(placeholder := "Password", `type` := "password")
-  val urlInput = inputTag(data.url).amend(placeholder := "https://miniclust.domain")
 
-  def panel(using api: ServerAPI, basePath: BasePath, notificationAPI: NotificationService): HtmlElement = div(
-    flexColumn, width := "400px", height := "220",
-    div(cls := "verticalFormItem", div("Login", width:="150px"), loginInput),
-    div(cls := "verticalFormItem", div("Password", width:="150px"), passwordInput),
-    div(cls := "verticalFormItem", div("URL", width:="150px"), urlInput),
-  )
+  val login = Var(data.login)
+  val password = Var(data.password)
+  val url = Var(data.url)
+
+  val loginInput = Input(_.label := "Login", _.value <-- login.signal, _.placeholder := "Login", _.marginTop.px(50), _.onInput.mapToValue --> login)()
+  val passwordInput = Input(_.label := "Password", _.value <-- password.signal, _.placeholder := "Password", _.marginTop.px(20), _.`typ` := "password", _.passwordToggle := true, _.onInput.mapToValue --> password)()
+  val urlInput = Input(_.label := "Target host", _.value <-- url.signal, _.placeholder := "Host", _.marginTop.px(20), _.onInput.mapToValue --> url)()
+
+  def panel(using api: ServerAPI, basePath: BasePath, notificationAPI: NotificationService): HtmlElement =
+    div(
+      flexColumn,
+      loginInput,
+      passwordInput,
+      urlInput,
+    )
 
   def save(using basePath: BasePath, notificationAPI: NotificationService) =
     for
       _ <- api.removeAuthentication(data)
-      _ <- api.addAuthentication(MiniclustAuthenticationData(loginInput.ref.value, passwordInput.ref.value, urlInput.ref.value))
+      _ <- api.addAuthentication(MiniclustAuthenticationData(login.now(), password.now(), url.now()))
     yield ()
 
