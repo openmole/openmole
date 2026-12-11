@@ -1,7 +1,6 @@
 package org.openmole.core.format
 
 import au.com.bytecode.opencsv.CSVReader
-import org.openmole.core.context.ValType
 import org.openmole.tool.logger.Prettifier
 
 import scala.reflect.ClassTag
@@ -25,7 +24,6 @@ import scala.reflect.ClassTag
 object CSVFormat:
   import org.openmole.core.context.{Val, Variable}
   import org.openmole.core.exception.UserBadDataError
-  import Prettifier.*
   import org.openmole.tool.file.*
   import org.openmole.tool.stream.*
 
@@ -153,20 +151,20 @@ object CSVFormat:
       s.drop(1).dropRight(1).split(",").map { s => convert(s.trim) }
 
     v match
-      case Val.caseDouble(v)            => s.toDouble
-      case Val.caseString(v)            => s
-      case Val.caseBoolean(v)           => s.toBoolean
-      case Val.caseInt(v)               => s.toInt
-      case Val.caseLong(v)              => s.toLong
-      case Val.caseArrayDouble(v)       => matchArray(s, _.toDouble)
-      case Val.caseArrayInt(v)          => matchArray(s, _.toInt)
-      case Val.caseArrayLong(v)         => matchArray(s, _.toLong)
-      case Val.caseArrayString(v)       => matchArray(s, identity)
-      case Val.caseArrayBoolean(v)      => matchArray(s, _.toBoolean)
-      case Val.caseArrayArrayDouble(v)  => matchArray(s, matchArray(_, _.toDouble))
-      case Val.caseArrayArrayInt(v)     => matchArray(s, matchArray(_, _.toInt))
-      case Val.caseArrayArrayLong(v)    => matchArray(s, matchArray(_, _.toLong))
-      case Val.caseArrayArrayString(v)  => matchArray(s, matchArray(_, identity))
-      case Val.caseArrayArrayBoolean(v) => matchArray(s, matchArray(_, _.toBoolean))
+      case Val.caseDouble(_)            => s.toDouble
+      case Val.caseString(_)            => s
+      case Val.caseBoolean(_)           => s.toBoolean
+      case Val.caseInt(_)               => s.toInt
+      case Val.caseLong(_)              => s.toLong
+      case Val.caseArrayDouble(_)       => matchArray(s, _.toDouble)
+      case Val.caseArrayInt(_)          => matchArray(s, _.toInt)
+      case Val.caseArrayLong(_)         => matchArray(s, _.toLong)
+      case Val.caseArrayString(_)       => matchArray(s, identity)
+      case Val.caseArrayBoolean(_)      => matchArray(s, _.toBoolean)
+      case Val.caseArrayArrayDouble(_)  => matchArray(s, matchArray(_, _.toDouble))
+      case Val.caseArrayArrayInt(_)     => matchArray(s, matchArray(_, _.toInt))
+      case Val.caseArrayArrayLong(_)    => matchArray(s, matchArray(_, _.toLong))
+      case Val.caseArrayArrayString(_)  => matchArray(s, matchArray(_, identity))
+      case Val.caseArrayArrayBoolean(_) => matchArray(s, matchArray(_, _.toBoolean))
       case _                            => throw new UserBadDataError(s"Unsupported type in CSV sampling prototype $v mapped to column $name")
 

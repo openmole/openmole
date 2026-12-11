@@ -97,7 +97,7 @@ class SSHJobService[S](s: S, space: StorageSpace, services: BatchEnvironment.Ser
     given AccessControl.Priority = priority
     env.stateRegistry.get(job) match
       case None                               => ExecutionState.DONE
-      case Some(state: SSHEnvironment.Queued) => ExecutionState.SUBMITTED
+      case Some(_: SSHEnvironment.Queued) => ExecutionState.SUBMITTED
       case Some(SSHEnvironment.Failed)        => ExecutionState.FAILED
       case Some(SSHEnvironment.Submitted(id)) =>
         accessControl:

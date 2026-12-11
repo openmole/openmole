@@ -18,9 +18,8 @@
 package org.openmole.core.workflow.validation
 
 import org.openmole.core.context.*
-import org.openmole.core.argument.{Default, DefaultSet}
+import org.openmole.core.argument.DefaultSet
 import org.openmole.core.fileservice.FileService
-import org.openmole.core.outputmanager.OutputManager
 import org.openmole.core.workflow.composition.Puzzle
 import org.openmole.core.workflow.mole.*
 import org.openmole.core.workflow.task.*
@@ -89,8 +88,8 @@ object Validation {
 
       (defaultOverride, receivedInput, receivedSource, receivedImplicit, defaultNonOverride) match {
         case (Some(parameter), _, _, _, _)               => checkPrototypeMatch(parameter)
-        case (None, Some(received), impl, source, param) => checkPrototypeMatch(received.toVal)
-        case (None, None, Some(source), impl, param)     => checkPrototypeMatch(source)
+        case (None, Some(received), _, _, _) => checkPrototypeMatch(received.toVal)
+        case (None, None, Some(source), _, _)     => checkPrototypeMatch(source)
         case (None, None, None, Some(impl), _)           => checkPrototypeMatch(impl)
         case (None, None, None, None, Some(parameter))   => checkPrototypeMatch(parameter)
         case (None, None, None, None, None) =>
@@ -137,7 +136,7 @@ object Validation {
 
         (defaultOverride, receivedInput, receivedImplicit, defaultNonOverride) match {
           case (Some(parameter), _, _, _)          => checkPrototypeMatch(parameter)
-          case (None, Some(received), impl, param) => checkPrototypeMatch(received.toVal)
+          case (None, Some(received), _, _) => checkPrototypeMatch(received.toVal)
           case (None, None, Some(impl), _)         => checkPrototypeMatch(impl)
           case (None, None, None, Some(param))     => checkPrototypeMatch(param)
           case (None, None, None, None)            => Some(MissingSourceInput(sl, so, i))
@@ -185,7 +184,7 @@ object Validation {
       }
     }
 
-    seen.filter { case (caps, paths) => paths.map { case (path, level) => level }.distinct.size > 1 }.map {
+    seen.filter { case (_, paths) => paths.map { case (_, level) => level }.distinct.size > 1 }.map {
       case (caps, paths) => LevelProblem(caps, paths)
     } ++
       seen.flatMap {

@@ -1,6 +1,5 @@
 package org.openmole.marketindex
 
-import org.openmole.tool.file._
 import org.json4s._
 import org.json4s.jackson._
 import org.openmole.core.buildinfo

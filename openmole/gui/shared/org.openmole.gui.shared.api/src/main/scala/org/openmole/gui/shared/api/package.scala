@@ -75,7 +75,6 @@ object Util:
     char.mkString("")
 
 def safePathToURLParams(sp: SafePath) =
-  import Download.*
   val uri = Util.toURI(sp.path.value.map(Util.encode))
   val fileType = sp.context
     Seq(

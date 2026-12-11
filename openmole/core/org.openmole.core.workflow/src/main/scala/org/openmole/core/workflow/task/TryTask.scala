@@ -17,18 +17,12 @@ package org.openmole.core.workflow.task
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.core.context.*
-import org.openmole.core.argument.{FromContext, Validate}
-import org.openmole.core.fileservice.FileService
-import org.openmole.core.preference.Preference
-import org.openmole.core.setter._
+import org.openmole.core.argument.Validate
 import org.openmole.core.workflow.task
 import org.openmole.core.workflow.*
 import org.openmole.core.workflow.dsl.*
 import org.openmole.core.setter.*
 import org.openmole.core.workflow.validation.*
-import org.openmole.core.workspace.TmpDirectory
-import org.openmole.tool.random.RandomProvider
 import monocle.Focus
 
 
@@ -62,5 +56,5 @@ case class TryTask(
       import p.*
       try TaskExecution.execute(taskProcessing, executionContext).from(context)
       catch
-        case t: Throwable =>
+        case _: Throwable =>
           p.context

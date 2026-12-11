@@ -1,9 +1,8 @@
 package org.openmole.gui.client.tool
 
 import org.querki.jsext._
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 import scala.scalajs.js
-import scala.scalajs.js.|
 import js.annotation._
 
 object nouislider:

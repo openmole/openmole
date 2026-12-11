@@ -19,7 +19,7 @@ package org.openmole.plugin.environment.batch.environment
 
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
-import java.util.concurrent.{CountDownLatch, Semaphore}
+import java.util.concurrent.Semaphore
 import org.openmole.core.communication.message.*
 import org.openmole.core.communication.storage.{RemoteStorage, TransferOptions}
 import org.openmole.core.event.{Event, EventDispatcher}
@@ -40,7 +40,7 @@ import org.openmole.plugin.environment.batch.refresh.*
 import org.openmole.tool.cache.*
 import org.openmole.tool.collection.RingBuffer
 import org.openmole.tool.file.*
-import org.openmole.tool.logger.{JavaLogger, LoggerService}
+import org.openmole.tool.logger.LoggerService
 import org.openmole.tool.random.{RandomProvider, Seeder, shuffled}
 import squants.information.Information
 import squants.information.InformationConversions.*
@@ -48,9 +48,8 @@ import squants.time.TimeConversions.*
 import org.openmole.tool.lock.*
 import org.openmole.tool.outputredirection.OutputRedirection
 import org.openmole.core.compiler.CompilationContext
-import org.openmole.tool.crypto.Cypher
 
-import scala.collection.immutable.{LongMap, TreeSet}
+import scala.collection.immutable.TreeSet
 
 object BatchEnvironment:
 

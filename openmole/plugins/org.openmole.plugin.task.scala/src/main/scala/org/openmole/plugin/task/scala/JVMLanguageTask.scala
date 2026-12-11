@@ -19,9 +19,8 @@ package org.openmole.plugin.task.scala
 
 import org.openmole.core.context.{Context, PrototypeSet, Val, Variable}
 import org.openmole.core.argument.FromContext
-import org.openmole.core.serializer.plugin.Plugins
 import org.openmole.core.workflow.dsl.*
-import org.openmole.core.workflow.task.{Task, TaskExecutionContext}
+import org.openmole.core.workflow.task.TaskExecutionContext
 import org.openmole.plugin.task.external.External
 
 import java.io.File

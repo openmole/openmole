@@ -3,11 +3,8 @@ package org.openmole.plugin.environment.batch.environment
 import java.io.File
 import org.openmole.core.context.*
 import org.openmole.core.serializer.SerializerService
-import org.openmole.core.workflow.job.Job.Canceled
 import org.openmole.core.workflow.job.{Job, JobGroup, RuntimeTask}
 import org.openmole.core.workflow.mole.MoleExecution
-import org.openmole.core.workflow.task.Task
-import org.openmole.core.workspace.*
 import org.openmole.tool.file.*
 import org.openmole.tool.collection.*
 

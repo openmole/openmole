@@ -17,10 +17,9 @@
  */
 package org.openmole.gui.plugin.wizard.container
 
-import org.openmole.gui.server.ext.{GUIPluginInfo, GUIPluginRegistry, OMRouter}
+import org.openmole.gui.server.ext.{GUIPluginInfo, GUIPluginRegistry}
 import org.osgi.framework.{BundleActivator, BundleContext}
 
-import scala.concurrent.ExecutionContext.Implicits.global
 
 class Activator extends BundleActivator:
   def info = GUIPluginInfo(

@@ -17,7 +17,6 @@ package org.openmole.plugin.domain.modifier
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
 
 object AppendDomain {

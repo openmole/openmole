@@ -19,8 +19,6 @@ package org.openmole.plugin.domain.range
 
 import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
-import cats.implicits._
-import org.openmole.core.workflow.domain
 
 import org.openmole.plugin.domain.modifier.*
 

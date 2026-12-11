@@ -4,7 +4,6 @@ import org.osgi.framework.Bundle
 import org.openmole.tool.file.*
 import org.openmole.core.workspace.TmpDirectory
 import org.openmole.core.fileservice.FileService
-import cats.instances.int
 import org.openmole.core.exception.InternalProcessingError
 
 object REPL:

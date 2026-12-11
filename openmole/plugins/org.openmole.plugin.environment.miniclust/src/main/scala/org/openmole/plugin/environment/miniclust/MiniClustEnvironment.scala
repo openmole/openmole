@@ -24,7 +24,6 @@ import org.openmole.plugin.environment.batch.storage.*
 import org.openmole.plugin.environment.batch.environment.AccessControl.*
 import org.openmole.core.communication.storage.*
 import org.openmole.core.communication.message.*
-import _root_.gridscale.miniclust
 import org.openmole.plugin.environment.gridscale.GridScaleJobService
 
 import java.util.UUID
@@ -216,12 +215,12 @@ class MiniClustEnvironment(
     BatchJobControl(
       BatchEnvironment.defaultUpdateInterval(using services.preference),
       StorageService.id(storage),
-      priority => state,
-      priority => delete,
-      priority => stdOutErr,
+      _ => state,
+      _ => delete,
+      _ => stdOutErr,
       downloadResult,
       resultName,
-      priority => clean
+      _ => clean
     )
 
   override def start(): Unit =

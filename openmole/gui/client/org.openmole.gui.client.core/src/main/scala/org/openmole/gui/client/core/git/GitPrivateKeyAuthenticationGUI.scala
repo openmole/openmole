@@ -20,13 +20,10 @@ package org.openmole.gui.client.core.git
 import com.raquo.laminar.api.L.*
 import io.github.nguyenyou.webawesome.laminar.*
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
-import scala.scalajs.js
-import scala.scalajs.js.annotation.*
 
 
 class GitPrivateKeyAuthenticationFactory(api: ServerAPI) extends AuthenticationPluginFactory:

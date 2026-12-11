@@ -21,16 +21,12 @@ import java.io.PrintStream
 import org.openmole.core.communication.message._
 import org.openmole.core.communication.storage._
 import org.openmole.core.exception.InternalProcessingError
-import org.openmole.core.outputmanager.OutputManager
 import org.openmole.tool.exception.Retry._
 import org.openmole.core.workflow.execution
 import org.openmole.core.workflow.execution._
 import org.openmole.plugin.environment.batch.environment.BatchEnvironment._
 import org.openmole.plugin.environment.batch.environment._
 import org.openmole.tool.file._
-import org.openmole.tool.logger.JavaLogger
-import org.openmole.core.workflow.job._
-import org.openmole.tool.stream.StringPrintStream
 
 import scala.util.{ Failure, Success }
 

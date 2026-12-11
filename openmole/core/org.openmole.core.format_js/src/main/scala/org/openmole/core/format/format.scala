@@ -19,8 +19,6 @@ package org.openmole.core.format
 
 
 import io.circe.*
-import io.circe.parser.*
-import io.circe.syntax.*
 
 implicit val omrCirceDefault: io.circe.derivation.Configuration =
   io.circe.derivation.Configuration.default.withKebabCaseMemberNames.withDefaults.withDiscriminator("type").withTransformConstructorNames(derivation.renaming.kebabCase)

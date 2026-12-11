@@ -16,7 +16,6 @@
  */
 package org.openmole.plugin.sampling.combine
 
-import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
 
 object ConcatenateSampling {

@@ -35,13 +35,13 @@ object ClientUtil:
         inner
       )
 
-      expanded.ref.addEventListener("transitionend", (e: Event) => {
+      expanded.ref.addEventListener("transitionend", (_: Event) => {
         onended()
       })
       expanded
 
   def toJSObject(pluginFactory: GUIPluginFactory) = new js.Object {
-    val factory = pluginFactory
+    pluginFactory
   }
 
   def errorTextArea(content: String) =
@@ -65,6 +65,6 @@ object ClientUtil:
 
     ipt.ref.addEventListener(
       "change",
-      (e: org.scalajs.dom.Event) => todo(ipt))
+      (_: org.scalajs.dom.Event) => todo(ipt))
 
     ipt

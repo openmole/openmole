@@ -17,8 +17,8 @@
 
 package org.openmole.plugin.environment.batch.refresh
 
-import org.openmole.plugin.environment.batch.environment.{ AccessControl, BatchEnvironment }
-import org.openmole.tool.logger.{ JavaLogger, LoggerService }
+import org.openmole.plugin.environment.batch.environment.BatchEnvironment
+import org.openmole.tool.logger.LoggerService
 
 object RetryActionActor {
 

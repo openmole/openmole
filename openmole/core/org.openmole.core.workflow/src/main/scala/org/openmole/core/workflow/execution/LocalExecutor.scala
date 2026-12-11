@@ -108,8 +108,8 @@ class LocalExecutor(environment: WeakReference[LocalEnvironment]) extends Runnab
                 environment.eventDispatcherService.trigger(environment: Environment, er)
           case None => stop = true
     catch
-      case e: InterruptedException =>
-      case e: ThreadDeath          =>
+      case _: InterruptedException =>
+      case _: ThreadDeath          =>
 
 
   case class Output(stream: PrintStream, output: String, error: String)

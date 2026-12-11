@@ -17,10 +17,6 @@
 
 package org.openmole.plugin.domain.distribution
 
-import org.openmole.core.dsl.*
-import org.openmole.core.dsl.extension.*
-import org.openmole.plugin.domain.modifier.*
-import scala.util.Random
 
 
 

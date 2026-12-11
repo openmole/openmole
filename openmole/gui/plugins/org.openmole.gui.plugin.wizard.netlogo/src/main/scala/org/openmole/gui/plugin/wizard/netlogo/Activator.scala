@@ -19,8 +19,7 @@ package org.openmole.gui.plugin.wizard.netlogo
 
 import org.osgi.framework.{BundleActivator, BundleContext}
 
-import scala.concurrent.ExecutionContext.Implicits.global
-import org.openmole.gui.server.ext.{GUIPluginInfo, GUIPluginRegistry, OMRouter}
+import org.openmole.gui.server.ext.{GUIPluginInfo, GUIPluginRegistry}
 
 class Activator extends BundleActivator {
 

@@ -18,13 +18,12 @@
 package org.openmole.core.serializer.file
 
 import org.openmole.tool.file.*
-import org.openmole.tool.archive.*
-import org.openmole.core.workspace.{TmpDirectory, Workspace}
+import org.openmole.core.workspace.TmpDirectory
 import org.openmole.tool.archive.*
 
 import scala.collection.immutable.HashMap
 import java.util.UUID
-import java.io.{File, FileOutputStream}
+import java.io.File
 import org.openmole.core.fileservice.FileService
 
 object FileSerialisation:

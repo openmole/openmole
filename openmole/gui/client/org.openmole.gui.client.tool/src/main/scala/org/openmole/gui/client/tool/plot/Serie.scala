@@ -2,8 +2,6 @@ package org.openmole.gui.client.tool.plot
 
 import org.openmole.plotlyjs._
 import org.openmole.plotlyjs.all._
-import org.openmole.plotlyjs.PlotlyImplicits._
-import org.openmole.plotlyjs.plotlyConts._
 
 import scala.scalajs.js.JSConverters._
 

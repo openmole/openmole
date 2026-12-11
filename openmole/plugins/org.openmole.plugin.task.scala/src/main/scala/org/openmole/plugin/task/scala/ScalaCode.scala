@@ -17,7 +17,6 @@ package org.openmole.plugin.task.scala
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 import monocle.*
 

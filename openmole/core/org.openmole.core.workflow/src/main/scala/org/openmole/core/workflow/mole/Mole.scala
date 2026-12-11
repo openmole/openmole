@@ -23,7 +23,6 @@ import org.openmole.core.workflow.transition._
 import org.openmole.core.argument.Validate
 
 import scala.collection._
-import monocle.Focus
 
 object Mole {
 
@@ -81,12 +80,12 @@ case class Mole(
   validate:     Validate              = Validate.success
 ):
 
-  lazy val slots = (TransitionSlot(root) :: transitions.map(_.end).toList).groupBy(_.capsule).map { case (k, v) => k -> v.toSet }.withDefault(c => Iterable.empty)
+  lazy val slots = (TransitionSlot(root) :: transitions.map(_.end).toList).groupBy(_.capsule).map { case (k, v) => k -> v.toSet }.withDefault(_ => Iterable.empty)
   lazy val capsules = slots.keys
-  lazy val inputTransitions = transitions.groupBy(_.end).map((k, v) => k -> v.toSet).withDefault(c => Iterable.empty)
-  lazy val outputTransitions = transitions.groupBy(_.start).map((k, v) => k -> v.toSet).withDefault(c => Iterable.empty)
-  lazy val inputDataChannels = dataChannels.groupBy(_.end).map((k, v) => k -> v.toSet).withDefault(c => Iterable.empty)
-  lazy val outputDataChannels = dataChannels.groupBy(_.start).map((k, v) => k -> v.toSet).withDefault(c => Iterable.empty)
+  lazy val inputTransitions = transitions.groupBy(_.end).map((k, v) => k -> v.toSet).withDefault(_ => Iterable.empty)
+  lazy val outputTransitions = transitions.groupBy(_.start).map((k, v) => k -> v.toSet).withDefault(_ => Iterable.empty)
+  lazy val inputDataChannels = dataChannels.groupBy(_.end).map((k, v) => k -> v.toSet).withDefault(_ => Iterable.empty)
+  lazy val outputDataChannels = dataChannels.groupBy(_.start).map((k, v) => k -> v.toSet).withDefault(_ => Iterable.empty)
 
   lazy val levels = Mole.levels(this)
   def level(c: MoleCapsule) =

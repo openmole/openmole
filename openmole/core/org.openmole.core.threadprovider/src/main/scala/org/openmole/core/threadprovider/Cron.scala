@@ -17,7 +17,7 @@ package org.openmole.core.threadprovider
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import java.util.concurrent.{Callable, Executors, ThreadFactory, TimeUnit}
+import java.util.concurrent.TimeUnit
 import scala.concurrent.{Future}
 import scala.util.*
 import squants.time.*
@@ -51,7 +51,7 @@ object Cron:
               then task()
           .onComplete:
             case Success(_) =>
-              stopTask.delay.foreach: w =>
+              stopTask.delay.foreach: _ =>
                 schedule(false, false)
             case Failure(_) =>
               if !fail
@@ -60,7 +60,7 @@ object Cron:
       if initial
       then scheduledTask.run()
       else
-        def delayValue = if first then startDelay.getOrElse(delay) else delay
+        
         threadProvider.scheduler.schedule(scheduledTask, delay.millis, TimeUnit.MILLISECONDS)
 
     schedule(initialSchedule, first = true)

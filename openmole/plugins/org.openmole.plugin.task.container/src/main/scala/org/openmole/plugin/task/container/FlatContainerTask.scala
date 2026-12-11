@@ -18,23 +18,18 @@ package org.openmole.plugin.task.container
  */
 
 import java.io.PrintStream
-import monocle.Focus
 import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
-import org.openmole.core.exception.{InternalProcessingError, UserBadDataError}
+import org.openmole.core.exception.InternalProcessingError
 import org.openmole.core.networkservice.NetworkService
-import org.openmole.core.outputmanager.OutputManager
-import org.openmole.core.preference.{Preference, PreferenceLocation}
+import org.openmole.core.preference.Preference
 import org.openmole.core.serializer.SerializerService
 import org.openmole.core.threadprovider.ThreadProvider
-import org.openmole.core.setter.{DefinitionScope, InfoBuilder, InfoConfig, InputOutputBuilder, InputOutputConfig}
-import org.openmole.core.workflow.task.{Task, TaskExecutionContext}
+import org.openmole.core.setter.{InfoConfig, InputOutputConfig}
+import org.openmole.core.workflow.task.TaskExecutionContext
 import org.openmole.core.workspace.{TmpDirectory, Workspace}
 import org.openmole.plugin.task.external.*
-import org.openmole.tool.cache.{CacheKey, WithInstance}
-import org.openmole.tool.hash.*
-import org.openmole.tool.lock.*
-import org.openmole.tool.outputredirection.*
+import org.openmole.tool.cache.WithInstance
 import org.openmole.tool.stream.*
 
 object FlatContainerTask:

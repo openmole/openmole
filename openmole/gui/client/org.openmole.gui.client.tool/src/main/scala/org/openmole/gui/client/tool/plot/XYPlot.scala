@@ -6,8 +6,6 @@ import org.openmole.plotlyjs.PlotlyImplicits.*
 
 import scala.scalajs.js.JSConverters.*
 import org.openmole.plotlyjs.all.*
-import com.raquo.laminar.api.L.*
-import org.openmole.gui.client.tool.plot.Plot.LayoutedPlot
 
 object XYPlot:
 

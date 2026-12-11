@@ -19,9 +19,7 @@ package org.openmole.plugin.sampling.file
 
 import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
-import monocle.{Focus, Lens}
 
-import org.openmole.core.format.*
 
 object OMRSampling:
 
@@ -55,7 +53,7 @@ case class OMRSampling(
   variable:      Seq[Val[?]]):
 
   def validate =
-    Validate: v =>
+    Validate: _ =>
       if !omr.omrFile.exists
       then Seq(UserBadDataError(s"File ${omr.omrFile} doesn't exist"))
       else
@@ -75,7 +73,6 @@ case class OMRSampling(
   def outputs = variable
 
   def apply() = FromContext: p =>
-    import p.*
     val variableValues = OMRSampling.readVariables(omr, variable)
 
     def values =

@@ -28,7 +28,6 @@ import org.apache.commons.compress.archivers.tar.*
 import java.util.zip.{ZipFile, ZipInputStream}
 import scala.collection.mutable
 import scala.collection.mutable.{ListBuffer, Stack}
-import scala.io.{BufferedSource, Codec}
 import scala.jdk.CollectionConverters.*
 
 
@@ -188,11 +187,7 @@ implicit class TarOutputStreamDecorator(tos: TarArchiveOutputStream):
 
       // Hard links support has been disabled for now
       // it raises too many levels of symbolic links after extraction
-      def archiveHardLink(target: String) =
-        val e = new TarArchiveEntry(entryName, TarConstants.LF_LINK)
-        val targetName = if target.startsWith("/") then target.drop(1) else target
-        e.setLinkName(targetName)
-        (e, false)
+      
 
       def archiveDirectory =
         // walk the directory tree to add all its entries to stack
@@ -303,17 +298,17 @@ implicit class TarInputStreamDecorator(tis: TarArchiveInputStream):
           val link = Paths.get(l.linkName)
           try Files.createSymbolicLink(l.dest, link)
           catch
-            case e: java.nio.file.FileAlreadyExistsException if overwrite =>
+            case _: java.nio.file.FileAlreadyExistsException if overwrite =>
               l.dest.toFile.delete()
               Files.createSymbolicLink(l.dest, link)
         else
           val link = Paths.get(directory.toString, l.linkName)
           try Files.createLink(l.dest, link)
           catch
-            case e: java.nio.file.FileAlreadyExistsException if overwrite =>
+            case _: java.nio.file.FileAlreadyExistsException if overwrite =>
               l.dest.toFile.delete()
               Files.createLink(l.dest, link)
-            case e: java.nio.file.FileSystemException =>
+            case _: java.nio.file.FileSystemException =>
               Files.copy(link, l.dest, Seq(StandardCopyOption.REPLACE_EXISTING).filter { _ => overwrite } *)
               setMode(l.dest, link.toFile.mode)
 

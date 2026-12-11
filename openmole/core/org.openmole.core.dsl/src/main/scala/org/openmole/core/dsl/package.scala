@@ -21,15 +21,12 @@ import cats.*
 
 import org.openmole.core.workspace.TmpDirectory
 import org.openmole.core.logconfig.LoggerConfig
-import org.openmole.core.workflow.mole
 import org.openmole.core.serializer.SerializerService
 import org.openmole.core.pluginmanager.PluginManager
 import org.openmole.core.fileservice.FileService
 import org.openmole.tool.crypto.Cypher
 import org.openmole.core.context.Context
-import squants.information.*
 
-import scala.collection.immutable.NumericRange
 
 package dsl:
 

@@ -3,7 +3,6 @@ package org.openmole.gui.client.core.files
 import org.openmole.gui.client.core.CoreUtils
 import org.openmole.gui.client.core.Waiter.*
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.tool.Tools.*
 import org.scalajs.dom.raw.*
@@ -15,15 +14,11 @@ import TreeNode.*
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.nodes.ReactiveElement
 import org.openmole.gui.client.core.files.FileToolBox.{glyphItemize, iconAction}
-import org.openmole.gui.client.ext.FileManager
 import org.openmole.gui.client.tool.OMTags
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.GitStatus.{Conflicting, Modified, Untracked}
 
-import scala.collection.immutable.ArraySeq
-import org.openmole.gui.client.core.files.TabContent.TabData
 import io.github.nguyenyou.webawesome.laminar.*
-import org.scalajs.dom.html
 
 /*
  * Copyright (C) 16/04/15 // mathieu.leclaire@openmole.org
@@ -134,7 +129,7 @@ class TreeNodePanel:
 
     ipt.ref.addEventListener(
       "change",
-      (e: org.scalajs.dom.Event) => {
+      (_: org.scalajs.dom.Event) => {
         val current = treeNodeManager.directory.now()
 
         api.upload(
@@ -217,7 +212,7 @@ class TreeNodePanel:
         confirmationDiv.set:
           Some:
             confirmation(s"${existing.size} files have already the same name. Overwrite them?", "Overwrite", () =>
-              api.copyFiles(selectedFiles.map(toTarget(target)), overwrite = true).foreach: b =>
+              api.copyFiles(selectedFiles.map(toTarget(target)), overwrite = true).foreach: _ =>
                 refresh
                 closeMultiTool
             )
@@ -250,7 +245,7 @@ class TreeNodePanel:
       Some:
         val selectedFiles = treeNodeManager.selected.now()
 
-        def toTarget(target: SafePath)(p: SafePath) = p -> (target ++ p.name)
+        
 
         confirmation(s"${selectedFiles.size} files copied. Browse to the target folder and press Paste", "Paste", () =>
           val target = treeNodeManager.directory.now()
@@ -288,7 +283,7 @@ class TreeNodePanel:
               Some(
                 confirmationWithMessage(messageInput, "Commit",
                   () =>
-                    val target = treeNodeManager.directory.now()
+                    treeNodeManager.directory.now()
                     val commitMsg = messageInput.ref.value
                     if !commitMsg.isEmpty
                     then
@@ -651,7 +646,7 @@ class TreeNodePanel:
         span(
           flexDirection.row, alignItems.center,
           cls := "close-button close-button-tab bi-x", color.white, marginLeft := "5px",
-          onClick --> { e => panels.treeNodePanel.clearCurrentErrorView }
+          onClick --> { _ => panels.treeNodePanel.clearCurrentErrorView }
         )
       )
 
@@ -752,8 +747,8 @@ class TreeNodePanel:
     def render(using panels: Panels, api: ServerAPI, basePath: BasePath, plugins: GUIPlugins, pluginServices: PluginServices, notificationAPI: NotificationService): HtmlElement =
       val hovered = Var(false)
       div(display.flex, flexDirection.column,
-        onMouseOver --> { ev => hovered.set(true) },
-        onMouseLeave --> { ev => hovered.set(false) },
+        onMouseOver --> { _ => hovered.set(true) },
+        onMouseLeave --> { _ => hovered.set(false) },
           div(display.flex, alignItems.center, lineHeight := "30px",
           backgroundColor <-- treeNodeManager.selected.signal.combineWith(hovered.signal).map { case (s, h) =>
             if (isSelected(s)) "#795c85"

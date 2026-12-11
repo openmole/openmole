@@ -17,7 +17,7 @@
 
 package org.openmole.core.logconfig
 
-import org.apache.log4j.{ Appender => L4JAppender, Level => L4JLevel, Logger => L4JLogger }
+import org.apache.log4j.{ Level => L4JLevel, Logger => L4JLogger }
 import org.apache.log4j.BasicConfigurator
 import java.util.logging._
 
@@ -49,6 +49,6 @@ object LoggerConfig:
   def init =
     BasicConfigurator.configure
     L4JLogger.getRootLogger.setLevel(L4JLevel.ERROR)
-    val root = org.slf4j.LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME)
+    org.slf4j.LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME)
     level(Level.INFO)
 

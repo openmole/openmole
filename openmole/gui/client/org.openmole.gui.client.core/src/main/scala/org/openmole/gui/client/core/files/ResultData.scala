@@ -2,7 +2,7 @@ package org.openmole.gui.client.core.files
 
 import org.openmole.gui.shared.data.GUIVariable.ValueType
 import org.openmole.gui.shared.data.GUIVariable.ValueType.*
-import org.openmole.gui.shared.data.{GUIOMRSectionContent, GUIVariable, SafePath}
+import org.openmole.gui.shared.data.{GUIOMRSectionContent, SafePath}
 import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.tool.bootstrapnative.Table
 
@@ -88,7 +88,7 @@ object ResultData:
               case Some(ap: ArrayPending) =>
                 val newString = ap.string + currentChar
                 parse0(tail, Some(ap.copy(string = newString, balance(newString))), parsed)
-              case Some(rp: RegularPending) => throw ParsingException("'[' or ']' set in bad position")
+              case Some(_: RegularPending) => throw ParsingException("'[' or ']' set in bad position")
               case _ => currentChar match {
                 case '[' => parse0(tail, Some(ArrayPending(currentChar.toString, balance = 1)), parsed)
                 case _ => throw ParsingException("']' set in bad position")

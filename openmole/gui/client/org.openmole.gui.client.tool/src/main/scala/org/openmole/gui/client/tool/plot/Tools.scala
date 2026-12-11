@@ -19,7 +19,7 @@ object Tools {
   }
 
   def dataArrayIndexes(row: Array[String]) =
-    row.zipWithIndex.filter { case (r, i) => isDataArray(r) }.map {
+    row.zipWithIndex.filter { case (r, _) => isDataArray(r) }.map {
       _._2
     }
 

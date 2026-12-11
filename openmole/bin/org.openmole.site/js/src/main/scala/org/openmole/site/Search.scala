@@ -17,7 +17,7 @@ package org.openmole.site
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.scalajs.dom.{KeyboardEvent, window}
+import org.scalajs.dom.KeyboardEvent
 import org.scalajs.dom
 import com.raquo.laminar.api.L.*
 
@@ -114,12 +114,12 @@ object Search {
     val ddd = org.scalajs.dom.window.document.getElementById(shared.searchImg)
 
     ddd.addEventListener("mouseover", {
-      (e: dom.MouseEvent) =>
+      (_: dom.MouseEvent) =>
         SiteJS.getIndex
     })
 
     ddd.addEventListener("click", {
-      (e: dom.MouseEvent) =>
+      (_: dom.MouseEvent) =>
         searchOpen.update(!_)
         searchInput.ref.focus()
     })

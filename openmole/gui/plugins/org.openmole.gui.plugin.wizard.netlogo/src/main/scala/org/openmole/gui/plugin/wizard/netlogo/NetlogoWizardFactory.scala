@@ -19,16 +19,12 @@ package org.openmole.gui.plugin.wizard.netlogo
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.ext
-import org.scalajs.dom.raw.HTMLElement
 
 import scala.concurrent.Future
 import scala.scalajs.js.annotation.*
-import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.ext.wizard.*
-import org.openmole.gui.shared.api.*
 
 import scala.scalajs.js
 

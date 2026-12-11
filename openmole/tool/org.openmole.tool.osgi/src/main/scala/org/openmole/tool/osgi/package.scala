@@ -17,14 +17,14 @@
  */
 package org.openmole.tool
 
-import java.io.{ ByteArrayInputStream, File }
+import java.io.File
 import java.util.jar.*
 import java.util.zip.ZipEntry
 
 import org.openmole.tool.file.*
 import org.openmole.tool.stream.*
 import org.openmole.tool.bytecode.*
-import org.osgi.framework.{ Bundle, Constants }
+import org.osgi.framework.Constants
 
 package object osgi:
 

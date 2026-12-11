@@ -18,9 +18,8 @@ package org.openmole.gui.client.tool.bootstrapnative
  */
 
 
-import com.raquo.laminar.api.L.{*, given}
 import org.openmole.gui.client.tool.bootstrapnative
-import bootstrapnative.{BootstrapTags, stylesheet, stylesheet2}
+import bootstrapnative.BootstrapTags
 
 import scala.scalajs.js
 import scala.scalajs.js.Dynamic.literal as lit

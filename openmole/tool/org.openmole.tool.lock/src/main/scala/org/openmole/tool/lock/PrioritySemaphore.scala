@@ -19,7 +19,6 @@ package org.openmole.tool.lock
 
 import org.openmole.tool.collection.PriorityQueue
 
-import scala.jdk.CollectionConverters.*
 import java.util.concurrent.Semaphore
 
 

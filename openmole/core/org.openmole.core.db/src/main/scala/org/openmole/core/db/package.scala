@@ -6,22 +6,17 @@ import com.thoughtworks.xstream.XStream
 import com.thoughtworks.xstream.security.{ NoTypePermission }
 import squants.time.Time
 
-import scala.concurrent.{ Await, ExecutionContext, Future }
-import scala.concurrent.duration.Duration
 import scala.io.Source
 import org.openmole.tool.file._
 import org.openmole.tool.logger.JavaLogger
 
-import java.sql.DriverManager
 
 
-import scala.util.{Try, Failure, Success}
-import java.sql.{Connection, Statement, DriverManager}
+import java.sql.{Connection, DriverManager}
 import scala.collection.mutable.ListBuffer
 import java.sql.ResultSet
 import org.openmole.core.db.Transactor.AlreadyInDb
 import org.openmole.core.db.Transactor.Inserted
-import java.sql.PreparedStatement
 
 
 package object db extends JavaLogger {

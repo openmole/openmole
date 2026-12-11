@@ -17,8 +17,8 @@
 
 package org.openmole.core.workflow.sampling
 
-import org.openmole.core.context.{ PrototypeSet, Val, Variable }
-import org.openmole.core.argument.{ FromContext, Validate }
+import org.openmole.core.context.{ Val, Variable }
+import org.openmole.core.argument.FromContext
 
 /**
  * An explicit sampling associates a prototype to an explicit set of values given through an iterable.

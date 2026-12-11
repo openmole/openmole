@@ -22,19 +22,15 @@ import java.util.concurrent.TimeUnit
 import com.google.common.cache.*
 import org.openmole.core.preference.{Preference, PreferenceLocation}
 import org.openmole.core.threadprovider.{ThreadProvider, Updater}
-import org.openmole.tool.hash.*
 import org.openmole.core.workspace.*
-import org.openmole.tool.cache.AssociativeCache
 import org.openmole.tool.hash.*
 import org.openmole.tool.archive.*
-import org.openmole.tool.file.*
 import org.openmole.tool.thread.*
 import squants.*
 import squants.time.TimeConversions.*
 
-import java.util
-import scala.collection.mutable.{ListBuffer, WeakHashMap}
-import scala.ref.{PhantomReference, ReferenceQueue, WeakReference}
+import scala.collection.mutable.ListBuffer
+import scala.ref.WeakReference
 
 object FileService:
   val GCInterval = PreferenceLocation("FileService", "GCInterval", Some(1 minutes))

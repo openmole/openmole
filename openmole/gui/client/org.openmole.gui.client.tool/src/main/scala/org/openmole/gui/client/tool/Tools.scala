@@ -1,10 +1,8 @@
 package org.openmole.gui.client.tool
 
-import com.raquo.laminar.api.L.{*, given}
-import com.raquo.laminar.codecs.BooleanAsAttrPresenceCodec
+import com.raquo.laminar.api.L.*
 import com.raquo.laminar.nodes.ReactiveElement
-import org.openmole.gui.client.tool.bootstrapnative
-import org.openmole.gui.client.tool.bootstrapnative.Popup.{Bottom, HoverPopup, PopupPosition, PopupType}
+import org.openmole.gui.client.tool.bootstrapnative.Popup.{HoverPopup, PopupPosition, PopupType}
 
 object Tools {
 

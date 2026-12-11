@@ -17,7 +17,6 @@
 
 package org.openmole.plugin.environment.gridscale
 
-import java.io.InputStream
 
 import org.openmole.core.communication.storage._
 import org.openmole.plugin.environment.batch.environment.{ BatchEnvironment, AccessControl }

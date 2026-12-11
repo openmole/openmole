@@ -18,7 +18,6 @@ package org.openmole.core.workflow.execution
  */
 
 import org.openmole.core.workflow.mole.MoleServices
-import org.openmole.tool.cache.KeyValueCache
 
 object EnvironmentBuilder:
 
@@ -37,7 +36,7 @@ object EnvironmentBuilder:
         case Nil => cache
         case h :: t =>
           cache.get(h) match
-            case Some(e) => build0(t, cache)
+            case Some(_) => build0(t, cache)
             case None =>
               h match
                 case GenericEnvironmentBuilder(bp) => build0(t, cache + (h -> bp(services)))

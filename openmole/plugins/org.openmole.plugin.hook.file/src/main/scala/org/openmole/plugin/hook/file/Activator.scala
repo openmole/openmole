@@ -18,8 +18,7 @@
 package org.openmole.plugin.hook.file
 
 import org.openmole.core.highlight.HighLight
-import org.openmole.core.pluginmanager._
-import org.openmole.core.pluginregistry.{ PluginInfo, PluginRegistry }
+import org.openmole.core.pluginregistry.PluginRegistry
 import org.openmole.core.workflow.hook.CSVHook
 import org.osgi.framework.{ BundleActivator, BundleContext }
 

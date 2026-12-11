@@ -19,10 +19,8 @@ package org.openmole.core.workflow.hook
 
 import monocle.Focus
 import org.openmole.core.argument.*
-import org.openmole.core.context.*
 import org.openmole.core.setter.*
 import org.openmole.core.workflow.hook.{Hook, HookExecutionContext}
-import org.openmole.core.workflow.mole.*
 import org.openmole.core.workflow.dsl.*
 
 object ConditionHook:

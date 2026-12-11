@@ -1,7 +1,7 @@
 package org.openmole.core.market
 
 import org.openmole.core.pluginregistry.PluginRegistry
-import org.openmole.core.preference.{ Preference, PreferenceLocation }
+import org.openmole.core.preference.PreferenceLocation
 import org.osgi.framework.{ BundleActivator, BundleContext }
 
 class Activator extends BundleActivator {

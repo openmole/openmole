@@ -23,7 +23,6 @@ import org.openmole.core.context.Val
 import org.openmole.core.dsl._
 import org.openmole.core.setter._
 import org.openmole.plugin.hook.file.CopyFileHook.{ CopyFileHookBuilder, CopyOptions }
-import org.openmole.tool.outputredirection.OutputRedirection
 
 package file {
 
@@ -33,9 +32,7 @@ package file {
   trait FilePackage {
 
     def copies = new {
-      def +=[T: CopyFileHookBuilder: InputOutputBuilder](prototype: Val[File], destination: FromContext[File], remove: Boolean = false, compress: Boolean = false, move: Boolean = false): T => T =
-        (implicitly[CopyFileHookBuilder[T]].copies add ((prototype, destination, CopyOptions(remove, compress, move)))) andThen
-          (inputs += prototype) andThen (if (move) (outputs += prototype) else identity)
+      
     }
 
     lazy val AppendToCSVFileHook = CSVHook

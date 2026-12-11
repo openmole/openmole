@@ -19,7 +19,7 @@ package org.openmole.core.pluginmanager
 
 
 import org.openmole.tool.types.TypeTool
-import org.osgi.framework.{Bundle, BundleContext}
+import org.osgi.framework.Bundle
 
 import java.net.URL
 

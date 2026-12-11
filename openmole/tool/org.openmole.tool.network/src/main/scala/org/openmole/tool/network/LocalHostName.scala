@@ -19,7 +19,6 @@ package org.openmole.tool.network
 
 import java.net.InetAddress
 
-import scala.util.Try
 
 object LocalHostName {
 

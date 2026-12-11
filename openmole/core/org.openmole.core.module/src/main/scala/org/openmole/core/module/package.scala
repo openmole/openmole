@@ -18,7 +18,6 @@
 package org.openmole.core
 
 import java.io.File
-import java.nio.file.FileAlreadyExistsException
 
 import gridscale.http
 import org.openmole.core.pluginmanager.PluginManager

@@ -17,7 +17,6 @@ package org.openmole.gui.client.ext
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.scalajs.dom.Event
 import org.openmole.gui.client.tool.bootstrapnative.bsn._
 import com.raquo.laminar.api.L._
 

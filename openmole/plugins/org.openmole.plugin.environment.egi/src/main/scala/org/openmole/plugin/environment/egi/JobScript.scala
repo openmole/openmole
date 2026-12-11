@@ -132,5 +132,5 @@ object JobScript:
 
     functions + debugInfo + init + " && " + install + " && " + dl + " && " + run + s"; RETURNCODE=${if debug then "0" else "$?"};" + postDebugInfo + finish + "; exit $RETURNCODE;"
 
-  private def background(s: String) = "( " + s + " & )"
+  
 

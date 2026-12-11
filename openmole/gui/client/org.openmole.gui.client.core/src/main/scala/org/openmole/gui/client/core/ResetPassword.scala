@@ -19,8 +19,6 @@ package org.openmole.gui.client.core
 
 import org.openmole.gui.client.tool.bootstrapnative.bsn._
 
-import org.scalajs.dom.raw.HTMLFormElement
-import org.openmole.gui.client.ext._
 import com.raquo.laminar.api.L._
 
 class ResetPassword {

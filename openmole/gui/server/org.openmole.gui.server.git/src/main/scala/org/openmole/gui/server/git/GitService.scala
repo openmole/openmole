@@ -11,18 +11,12 @@ import scala.jdk.CollectionConverters.*
 import org.apache.sshd.client.SshClient
 import org.apache.sshd.client.config.hosts.{HostConfigEntry, HostConfigEntryResolver}
 import org.apache.sshd.common.AttributeRepository
-import org.apache.sshd.common.file.FileSystemFactory
-import org.apache.sshd.common.session.SessionContext
 import org.apache.sshd.common.signature.BuiltinSignatures
 import org.apache.sshd.git.transport.GitSshdSessionFactory
 import org.eclipse.jgit.api.ListBranchCommand.ListMode
 import org.eclipse.jgit.transport.{CredentialItem, CredentialsProvider, SshSessionFactory, SshTransport, URIish}
-import org.openmole.gui.shared.data
 
 import java.net.SocketAddress
-import java.nio.file.{FileSystem, Path}
-import java.security.Provider
-import org.openmole.tool.file.*
 
 object GitService:
 
@@ -84,8 +78,8 @@ object GitService:
         withConfiguredTransport(authentication, git.pull)(_.call)
         MergeStatus.Ok
       catch 
-        case e: CheckoutConflictException => MergeStatus.ChangeToBeResolved
-        case e: TransportException => MergeStatus.ConnectionFailed
+        case _: CheckoutConflictException => MergeStatus.ChangeToBeResolved
+        case _: TransportException => MergeStatus.ConnectionFailed
     else MergeStatus.Empty
 
   def push(git: Git, authentication: Seq[GitAuthentication.PrivateKey]): PushStatus =
@@ -93,7 +87,7 @@ object GitService:
       withConfiguredTransport(authentication, git.push)(_.call)
       PushStatus.Ok
     catch
-      case e: TransportException => PushStatus.AuthenticationRequired
+      case _: TransportException => PushStatus.AuthenticationRequired
 
   def branchList(implicit git: Git): Seq[String] =
     git.branchList.setListMode(ListMode.ALL).call().asScala.toSeq.map(_.getName).sorted
@@ -124,7 +118,7 @@ object GitService:
       try
         git.stashApply.call
         MergeStatus.Ok
-      catch case e: StashApplyFailureException => MergeStatus.ChangeToBeResolved
+      catch case _: StashApplyFailureException => MergeStatus.ChangeToBeResolved
     else MergeStatus.Empty
 
   private def getAllSubPaths(path: String) =
@@ -184,7 +178,7 @@ object GitService:
 
     keys.foreach(sshClient.addPublicKeyIdentity)
     sshClient.setHostConfigEntryResolver:
-      (host: String, port: Int, socketAddress: SocketAddress, username: String, jump: String, attributeRepository: AttributeRepository) =>
+      (host: String, port: Int, _: SocketAddress, username: String, jump: String, _: AttributeRepository) =>
         val portValue = if port < 0 then 22 else port
         HostConfigEntry(host, host, portValue, username, jump)
 

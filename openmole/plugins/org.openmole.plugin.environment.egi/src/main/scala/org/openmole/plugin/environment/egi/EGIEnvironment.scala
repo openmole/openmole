@@ -30,17 +30,15 @@ import org.openmole.plugin.environment.batch.environment.{BatchJobControl, *}
 import org.openmole.plugin.environment.batch.storage.*
 import org.openmole.tool.cache.*
 import org.openmole.tool.crypto.Cypher
-import org.openmole.tool.exception.*
 import org.openmole.tool.logger.JavaLogger
 import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
-import squants.information.*
 import squants.time.Time
 import squants.time.TimeConversions.*
 
 import scala.collection.immutable.TreeSet
 import scala.collection.mutable.{HashMap, MultiMap, Set}
-import scala.concurrent.{Await, Future}
+import scala.concurrent.Await
 
 object EGIEnvironment extends JavaLogger {
 

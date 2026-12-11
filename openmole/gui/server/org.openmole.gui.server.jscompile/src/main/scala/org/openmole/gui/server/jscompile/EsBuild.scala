@@ -7,7 +7,6 @@ import org.openmole.tool.logger.JavaLogger
 import org.openmole.core.networkservice.*
 
 
-import java.nio.file.Files
 
 object EsBuild extends JavaLogger:
 
@@ -20,8 +19,7 @@ object EsBuild extends JavaLogger:
     then fromNodeModules copy nodeModulesDirectory
     
     
-    import scala.sys.process.{BasicIO, Process, ProcessLogger}
-    import java.nio.file.attribute.PosixFilePermission._
+    import scala.sys.process.Process
     val nodeMajorVersion =
       Process("node --version").lazyLines.headOption match
         case Some(v) => v.dropWhile(_ == 'v').takeWhile(_.isDigit).toInt

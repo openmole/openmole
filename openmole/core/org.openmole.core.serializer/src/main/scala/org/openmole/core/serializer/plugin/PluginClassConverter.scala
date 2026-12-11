@@ -19,9 +19,7 @@ package org.openmole.core.serializer.plugin
 
 import com.thoughtworks.xstream.XStream
 import com.thoughtworks.xstream.converters.extended.JavaClassConverter
-import java.io.File
 import com.thoughtworks.xstream.core.ClassLoaderReference
-import org.openmole.core.pluginmanager.PluginManager
 import org.openmole.core.serializer.PluginAndFilesListing
 
 class PluginClassConverter(serializer: PluginAndFilesListing) extends JavaClassConverter(new ClassLoaderReference(classOf[XStream].getClassLoader)) {

@@ -16,11 +16,8 @@
  */
 package org.openmole.core.workflow.execution
 
-import org.jasypt.encryption.pbe.config.EnvironmentPBEConfig
 
 import java.io.PrintStream
-import org.openmole.core.workflow.mole.*
-import org.openmole.tool.cache.KeyValueCache
 import org.openmole.core.argument.OptionalArgument
 
 

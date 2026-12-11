@@ -18,13 +18,11 @@ package org.openmole.gui.client.tool.bootstrapnative
  */
 
 
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 
 package stylesheet {
 
   //import com.raquo.laminar.defs.ReactiveComplexHtmlKeys
-  import com.raquo.laminar.nodes
-  import com.raquo.laminar.nodes.{ReactiveElement, ReactiveHtmlElement}
 
   //package object bootstrap extends BootstrapPackage
 

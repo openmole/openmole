@@ -18,14 +18,9 @@
 package org.openmole.core.context
 
 import org.openmole.core.exception.*
-import org.openmole.core.workspace.Workspace
 import org.openmole.tool.logger.Prettifier
-import org.openmole.tool.random
-import shapeless3.typeable.Typeable
 
-import java.util
 import scala.reflect.ClassTag
-import scala.util.Random
 
 object Variable:
   /**
@@ -66,7 +61,6 @@ object Variable:
     prototype:  Val[?],
     collection: Iterable[?],
     toValue:    (Any, Class[?]) => Any) =
-    import scala.jdk.CollectionConverters.*
 
     val (multiArrayType, depth): (ValType[?], Int) = ValType.unArrayify(prototype.`type`)
 
@@ -93,7 +87,7 @@ object Variable:
             c.forall:
               case e: Iterable[?] => isRectangular0(e, currentDepth + 1)
               case a: Array[?] => isRectangular0(a, currentDepth + 1)
-              case e => false
+              case _ => false
 
       if isRectangular0(collection, 0)
       then Some(dimensions.map(_.get).toSeq)
@@ -160,14 +154,12 @@ object Variable:
         toValue: (Any, Class[?]) => Any,
         depth: Int): Any =
 
-        import org.openmole.tool.types.TypeTool._
-        import scala.jdk.CollectionConverters.*
 
         if depth > 0
         then
           if valType.isArray
           then
-            val fromArrayValType = ValType.fromArrayUnsecure(valType.asInstanceOf[ValType[Array[?]]])
+            ValType.fromArrayUnsecure(valType.asInstanceOf[ValType[Array[?]]])
             value match
               case collection: Iterable[Any] =>
                 val fromArrayValType = ValType.fromArrayUnsecure(valType.asInstanceOf[ValType[Array[?]]])
@@ -183,7 +175,7 @@ object Variable:
                   val ae = constructMultiDimensionalArray(e, fromArrayValType, toValue, depth - 1)
                   java.lang.reflect.Array.set(array, i, ae)
                 array
-              case v => throw UserBadDataError(s"The variable $prototype has dimension with is to low high to store the collection $collection")
+              case _ => throw UserBadDataError(s"The variable $prototype has dimension with is to low high to store the collection $collection")
           else throw UserBadDataError(s"The variable $prototype has dimension with is to low to store the collection $collection")
         else toValue(value, multiArrayType.runtimeClass.asInstanceOf[Class[?]])
 

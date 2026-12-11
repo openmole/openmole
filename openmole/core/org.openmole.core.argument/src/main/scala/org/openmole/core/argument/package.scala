@@ -62,7 +62,7 @@ package argument:
       v match
         case s: SeqValidate  => s.validate
         case l: LeafValidate => Iterable(l)
-        case success         => Iterable.empty
+        case _         => Iterable.empty
 
   trait ExpansionPackage:
     implicit def seqToSeqOfFromContext[T](s: Seq[T])(implicit toFromContext: ToFromContext[T, T]): Seq[FromContext[T]] = s.map(e => toFromContext.convert(e))

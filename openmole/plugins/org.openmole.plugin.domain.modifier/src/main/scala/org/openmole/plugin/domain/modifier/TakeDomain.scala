@@ -17,7 +17,6 @@
 
 package org.openmole.plugin.domain.modifier
 
-import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
 
 object TakeDomain:

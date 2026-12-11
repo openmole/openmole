@@ -20,11 +20,9 @@ package org.openmole.plugin.environment.batch.storage
 import java.io._
 
 import org.openmole.core.communication.storage._
-import org.openmole.core.preference.PreferenceLocation
 import org.openmole.plugin.environment.batch.environment._
 import org.openmole.plugin.environment.batch.refresh._
 import org.openmole.tool.logger.JavaLogger
-import squants.time.TimeConversions._
 
 object StorageService extends JavaLogger:
 

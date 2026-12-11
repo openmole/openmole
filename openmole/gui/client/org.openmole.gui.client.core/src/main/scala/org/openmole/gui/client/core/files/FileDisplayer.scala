@@ -6,13 +6,8 @@ import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.client.core.*
 import org.openmole.gui.client.core.files.TabContent.TabData
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.tool.plot.Plotter
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import com.raquo.laminar.api.L.*
-import com.raquo.laminar.nodes.ReactiveElement
-import org.openmole.gui.client.tool.bootstrapnative.bsn
-import org.scalajs.dom.HTMLDivElement
 
 import scala.concurrent.Future
 
@@ -73,7 +68,7 @@ object FileDisplayer:
       case _ =>
         val tab = buildTab(safePath)
         tab.foreach:
-          case Some((tabData, content)) => panels.tabContent.addTab(tabData)
+          case Some((tabData, _)) => panels.tabContent.addTab(tabData)
           case _ => 
 
 //  def update(safePath: SafePath, onUpdated: ()=> Unit = () => {})(using panels: Panels, api: ServerAPI, path: BasePath, plugins: GUIPlugins, pluginServices: PluginServices, notificationAPI: NotificationService) =

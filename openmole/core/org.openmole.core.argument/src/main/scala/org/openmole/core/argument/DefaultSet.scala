@@ -17,7 +17,6 @@
 
 package org.openmole.core.argument
 
-import monocle.Lens
 import org.openmole.core.context.*
 import org.openmole.core.argument.Default
 import org.openmole.tool.random.RandomProvider

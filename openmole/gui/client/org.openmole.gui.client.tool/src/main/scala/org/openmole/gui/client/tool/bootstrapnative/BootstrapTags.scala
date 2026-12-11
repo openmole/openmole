@@ -20,13 +20,12 @@ package org.openmole.gui.client.tool.bootstrapnative
 //import net.scalapro.sortable.{EventS, Sortable, SortableOptions}
 
 import org.openmole.gui.client.tool.randomId
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.spacing.*
 import Popup.*
 import Table.{DataContent, DataTableBuilder, ElementTableBuilder, Row}
 import org.openmole.gui.client.tool
 
-import scala.scalajs.js.|
 
 object BootstrapTags extends BootstrapTags
 
@@ -485,7 +484,7 @@ trait BootstrapTags {
                     refID: String = randomId)
 
   object Tabs {
-    def tabs[T](initialTabs: Seq[Tab[T]] = Seq(), isClosable: Boolean = false, tabStyle: HESetters = tool.bootstrapnative.bsnsheet.navTabs) = TabHolder(initialTabs, isClosable, 0, (tab: Tab[T]) => {}, tabStyle)
+    def tabs[T](initialTabs: Seq[Tab[T]] = Seq(), isClosable: Boolean = false, tabStyle: HESetters = tool.bootstrapnative.bsnsheet.navTabs) = TabHolder(initialTabs, isClosable, 0, (_: Tab[T]) => {}, tabStyle)
 
 
     //    def defaultSortOptions: (Var[Seq[Tab]], Int => Unit) => SortableOptions = (ts: Var[Seq[Tab]], setActive: Int => Unit) =>
@@ -759,7 +758,7 @@ trait BootstrapTags {
           small(initialToast.header.comment),
           button(`type` := "button", bsmargin.l.two, bsmargin.b.one, cls := "close", dataAttr("dismiss") := "toast", aria.label := "Close",
             span(aria.hidden := true, "×"),
-            onClick --> { e =>
+            onClick --> { _ =>
               hide(initialToast)
               if (unstackOnClose)
                 unstack(initialToast)

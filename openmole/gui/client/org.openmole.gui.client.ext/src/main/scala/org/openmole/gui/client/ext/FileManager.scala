@@ -1,10 +1,7 @@
 package org.openmole.gui.client.ext
 
-import org.openmole.gui.shared.data.*
 import org.scalajs.dom.*
-import com.raquo.laminar.api.L.*
 
-import scala.concurrent.ExecutionContext.Implicits.global
 
 /*
  * Copyright (C) 29/04/15 // mathieu.leclaire@openmole.org

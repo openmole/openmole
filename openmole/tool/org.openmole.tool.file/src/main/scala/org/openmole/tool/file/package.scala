@@ -20,11 +20,9 @@ import java.io._
 import java.nio.channels.FileChannel
 import java.nio.file._
 import java.util.UUID
-import java.util.concurrent.TimeoutException
 import java.util.logging.Logger
-import java.util.zip.{ GZIPInputStream, GZIPOutputStream, ZipFile }
+import java.util.zip.{ GZIPInputStream, GZIPOutputStream }
 
-import org.openmole.tool.thread._
 import org.openmole.tool.lock._
 
 import scala.collection.JavaConverters._
@@ -41,7 +39,6 @@ package file:
   import java.nio.file.attribute.PosixFilePermissions
   import java.util.concurrent.ThreadPoolExecutor
   import java.util.concurrent.atomic.AtomicLong
-  import org.openmole.tool.file
   import squants.time.Time
 
   import java.util
@@ -165,7 +162,7 @@ package file:
       def forceFileDelete = wrapError:
         try Files.deleteIfExists(file)
         catch
-          case t: Throwable =>
+          case _: Throwable =>
             FileTools.setAllPermissions(file)
             Files.deleteIfExists(file)
 
@@ -229,7 +226,7 @@ package file:
         else
           try Files.size(file)
           catch
-            case e: NoSuchFileException => 0L
+            case _: NoSuchFileException => 0L
 
       def mode =
         val f = file.realPath
@@ -285,7 +282,7 @@ package file:
       def contentOption =
         try Some(file.content)
         catch
-          case e: IOException => None
+          case _: IOException => None
 
       def isTextFile(bytes: Int = 10240) =
         withInputStream: is =>

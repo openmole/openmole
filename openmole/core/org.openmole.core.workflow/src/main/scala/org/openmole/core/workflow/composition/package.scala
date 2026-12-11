@@ -23,22 +23,18 @@ package org.openmole.core.workflow.composition
  * It also contains a large part of the DSL.
  */
 
-import java.io.PrintStream
 import org.openmole.core.context.{Context, Val}
-import org.openmole.core.argument.{Condition, FromContext, OptionalArgument, Validate}
+import org.openmole.core.argument.{Condition, OptionalArgument, Validate}
 import org.openmole.core.keyword.{By, On}
-import org.openmole.core.outputmanager.OutputManager
 import org.openmole.core.setter.DefinitionScope
 import org.openmole.core.workflow.composition.DSL.{ToDestination, ToOrigin}
-import org.openmole.core.workflow.execution.{EnvironmentBuilder, LocalEnvironmentBuilder}
+import org.openmole.core.workflow.execution.EnvironmentBuilder
 import org.openmole.core.workflow.hook.{Hook, OMRFileHook}
 import org.openmole.core.workflow.mole.*
-import org.openmole.core.workflow.sampling.Sampling
-import org.openmole.core.workflow.task.{EmptyTask, ExplorationTask, MoleTask, Task}
+import org.openmole.core.workflow.task.{EmptyTask, ExplorationTask, Task}
 import org.openmole.core.workflow.transition.*
 import org.openmole.core.workflow.validation.TypeUtil
 import org.openmole.core.format.*
-import org.openmole.core.format.WritableOutput.Display
 import org.openmole.core.workflow.composition
 
 object Puzzle:
@@ -240,7 +236,7 @@ object DSL:
     def delegated(t: DSL): Seq[Task] =
       t match
         case c: DSLContainer[?] => if c.delegate.nonEmpty then c.delegate else delegated(c.dsl)
-        case TaskNodeDSL(n)     => Seq()
+        case TaskNodeDSL(_)     => Seq()
         case --(o, d, _, _)     => (TransitionOrigin.dsl(o).toSeq ++ d.flatMap(TransitionDestination.dsl)).flatMap(delegated)
         case -<(o, d, _, _)     => (TransitionOrigin.dsl(o).toSeq ++ d.flatMap(TransitionDestination.dsl)).flatMap(delegated)
         case >-(o, d, _, _)     => (TransitionOrigin.dsl(o).toSeq ++ d.flatMap(TransitionDestination.dsl)).flatMap(delegated)

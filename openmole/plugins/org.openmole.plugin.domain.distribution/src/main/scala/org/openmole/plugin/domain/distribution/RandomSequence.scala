@@ -17,10 +17,8 @@ package org.openmole.plugin.domain.distribution
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 import org.openmole.plugin.domain.modifier.*
-import scala.util.Random
 
 
 object RandomSequence:
@@ -29,7 +27,6 @@ object RandomSequence:
     DiscreteFromContextDomain[RandomSequence[Int], Int]: domain =>
       Domain(
         FromContext: p =>
-          import p.*
 
           val r = p.random()
 
@@ -45,7 +42,6 @@ object RandomSequence:
     DiscreteFromContextDomain[RandomSequence[Long], Long]: d =>
       Domain(
         FromContext: p =>
-          import p.*
 
           val r = p.random()
 
@@ -61,7 +57,6 @@ object RandomSequence:
     DiscreteFromContextDomain[RandomSequence[Double], Double]: domain =>
       Domain(
         FromContext: p =>
-          import p.*
 
           val r = p.random()
 

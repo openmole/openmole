@@ -39,7 +39,6 @@ package object bytecode:
         case ClassByteCode(_, byteCode) => new ByteArrayInputStream(byteCode)
 
     def allClasses(directory: File): Seq[ClassFile] =
-      import java.nio.file._
       import scala.collection.JavaConverters._
       Files.walk(directory.toPath).
         filter(p => Files.isRegularFile(p) && p.toFile.getName.endsWith(".class")).iterator().asScala.

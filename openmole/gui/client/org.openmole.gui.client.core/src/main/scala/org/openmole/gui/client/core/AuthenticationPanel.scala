@@ -19,17 +19,13 @@ package org.openmole.gui.client.core
 
 import org.openmole.gui.client.ext.*
 import io.github.nguyenyou.webawesome.laminar.*
-import io.github.nguyenyou.webawesome.laminar.SharedTypes.ThemeVariant
 
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.shared.data.*
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.api.features.unitArrows
-import io.github.nguyenyou.webawesome.laminar.CommonKeys.ThemeVariant
 import org.openmole.gui.client.core.NotificationManager.toService
-import org.openmole.gui.shared.api.*
-import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
 import org.openmole.gui.client.tool.Tools.*
 
 object AuthenticationPanel:

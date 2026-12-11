@@ -67,8 +67,8 @@ class ProcessStateWaiter(processingState: Var[ProcessState]) {
         )
 
         pState match {
-          case x@(Processing(_) | Finalizing(_, _)) => waiterSpan
-          case y@(Processed(_)) => f(pState)
+          case (Processing(_) | Finalizing(_, _)) => waiterSpan
+          case (Processed(_)) => f(pState)
           case _ => div()
         }
       }
@@ -86,8 +86,8 @@ class ProcessStateWaiter(processingState: Var[ProcessState]) {
         )
 
         pState match {
-          case x@(Processing(_) | Finalizing(_, _)) => waiterSpan
-          case y@(Processed(_)) => f(pState)
+          case (Processing(_) | Finalizing(_, _)) => waiterSpan
+          case (Processed(_)) => f(pState)
           case _ => div()
         }
       }

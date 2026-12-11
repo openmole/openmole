@@ -1,14 +1,9 @@
 package org.openmole.gui.client.core.files
 
-import org.openmole.gui.client.tool.plot.Plot.*
-import org.openmole.plotlyjs.PlotlyImplicits.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.client.tool.plot.{ParallelPlot, PlotSettings, Plotter, ScatterPlot, SplomPlot, Tools, XYPlot}
-import org.openmole.gui.shared.data.SequenceData
-import org.openmole.plotlyjs.*
+import org.openmole.gui.client.tool.plot.{ParallelPlot, PlotSettings, ScatterPlot, SplomPlot, XYPlot}
 
-import scala.scalajs.js.timers
 
 object ResultPlot:
   object ResultPlotState:
@@ -103,7 +98,7 @@ class ResultPlot(plotData: ColumnData, methodPanel: Option[HtmlElement], val plo
           ToggleState(ah, s"btn ${btn_danger_string}")
 
         Some(exclusiveRadios(axisToggleStates, btn_secondary_string, s.indexes, SelectionSize.Infinite, todo = sel => plotState.set(s.copy(sel))))
-      case s: ResultPlotState.Method => None
+      case _: ResultPlotState.Method => None
 
   def fromColumnData =
     div(

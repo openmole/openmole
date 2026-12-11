@@ -1,6 +1,6 @@
 package org.openmole.gui.client.tool.bootstrapnative
 
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 
 trait JSDependency:
   def path: String

@@ -21,7 +21,6 @@ import java.util.concurrent._
 import org.openmole.tool.logger.JavaLogger
 
 import scala.concurrent.duration.Duration
-import scala.util.{ Failure, Success, Try }
 
 package object thread {
   object Log extends JavaLogger

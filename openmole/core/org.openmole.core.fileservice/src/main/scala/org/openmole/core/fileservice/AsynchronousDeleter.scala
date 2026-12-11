@@ -20,10 +20,9 @@ package org.openmole.core.fileservice
 import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
 import org.openmole.core.threadprovider.ThreadProvider
-import org.openmole.tool.thread._
 import org.openmole.tool.file._
 
-import scala.ref.{ ReferenceQueue, WeakReference }
+import scala.ref.WeakReference
 
 private class AsynchronousDeleter(fileService: WeakReference[FileService]):
   def stop = !fileService.get.isDefined

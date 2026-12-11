@@ -24,10 +24,8 @@ package org.openmole.core.workflow.sampling
 
 import org.openmole.core.context._
 import org.openmole.core.argument._
-import org.openmole.tool.types._
 import org.openmole.core.workflow.domain._
 import cats.implicits._
-import org.openmole.tool.logger.Prettifier
 
 
 object IsSampling:
@@ -61,7 +59,7 @@ trait SamplingPackage:
   type Sampling = org.openmole.core.workflow.sampling.Sampling
 
   object EmptySampling:
-    given IsSampling[EmptySampling] = s =>
+    given IsSampling[EmptySampling] = _ =>
       Sampling(
         FromContext.value(Iterator.empty),
         Seq(),

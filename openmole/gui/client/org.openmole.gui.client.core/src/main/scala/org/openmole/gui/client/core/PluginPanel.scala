@@ -3,9 +3,7 @@ package org.openmole.gui.client.core
 import io.github.nguyenyou.webawesome.laminar.*
 import com.raquo.laminar.api.L.*
 import scala.concurrent.ExecutionContext.Implicits.global
-import org.openmole.gui.client.core.files.TreeNodeManager
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
 
 

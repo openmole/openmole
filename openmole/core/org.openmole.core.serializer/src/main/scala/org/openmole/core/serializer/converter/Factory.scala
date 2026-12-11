@@ -18,7 +18,6 @@
 package org.openmole.core.serializer.converter
 
 import collection.mutable
-import com.thoughtworks.xstream.XStream
 import collection.mutable.ListBuffer
 
 class Factory[T](build: () => T, initialize: T => Unit, clean: T => Unit = (_: T) => {}) {

@@ -17,9 +17,7 @@
 
 package org.openmole.plugin.domain.range
 
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
-import org.openmole.core.workflow.domain
 
 import org.openmole.tool.math.BigDecimalOperations
 import java.math.{BigDecimal, MathContext, RoundingMode}

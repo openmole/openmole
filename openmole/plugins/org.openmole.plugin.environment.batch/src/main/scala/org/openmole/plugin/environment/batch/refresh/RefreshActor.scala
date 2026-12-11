@@ -20,7 +20,6 @@ package org.openmole.plugin.environment.batch.refresh
 import org.openmole.core.exception.InternalProcessingError
 import org.openmole.core.workflow.execution.ExecutionState._
 import org.openmole.plugin.environment.batch.environment.*
-import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
 
 object RefreshActor:

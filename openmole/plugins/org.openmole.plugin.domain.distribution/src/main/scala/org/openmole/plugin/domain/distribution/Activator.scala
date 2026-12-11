@@ -17,7 +17,7 @@
 
 package org.openmole.plugin.domain.distribution
 
-import org.openmole.core.pluginregistry.{ PluginInfo, PluginRegistry }
+import org.openmole.core.pluginregistry.PluginRegistry
 import org.osgi.framework._
 
 class Activator extends BundleActivator {

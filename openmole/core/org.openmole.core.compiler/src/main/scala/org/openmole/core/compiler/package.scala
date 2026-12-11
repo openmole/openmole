@@ -18,6 +18,5 @@ package org.openmole.core.compiler
  */
 
 import org.openmole.tool.file.File
-import org.openmole.core.compiler.*
 
 case class CompilationContext(classDirectory: File, classLoader: ClassLoader)

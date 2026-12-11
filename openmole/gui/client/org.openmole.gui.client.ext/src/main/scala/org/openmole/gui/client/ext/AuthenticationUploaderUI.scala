@@ -18,13 +18,10 @@ package org.openmole.gui.client.ext
  */
 
 import io.github.nguyenyou.webawesome.laminar.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.shared.data.*
-import org.scalajs.dom.raw.HTMLInputElement
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.shared.api.*
 
 object AuthenticationUploaderUI:
   def apply(existingKey: Option[String], directory: SafePath) =

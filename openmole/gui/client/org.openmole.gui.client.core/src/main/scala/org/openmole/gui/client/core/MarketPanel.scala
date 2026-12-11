@@ -26,10 +26,8 @@ import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.core.CoreUtils.*
 import org.openmole.gui.shared.data.*
 import Waiter.*
-import org.openmole.gui.client.core.files.TreeNodeManager
 import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.ext.InputFilter
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.client.tool.Tools.*
 
 
@@ -55,7 +53,7 @@ object MarketPanel:
     def downloadButton(entry: MarketIndexEntry, todo: () => Unit = () => {}) =
       downloading.signal.map {
         _.find { _._1 == entry }.map {
-          case (e, state: Var[ProcessState]) =>
+          case (_, state: Var[ProcessState]) =>
             state.withTransferWaiter() { _ =>
               glyphSpan(Seq(btn_danger, glyph_download_alt), onClick --> { _ => todo() }).amend("Download")
             }
@@ -64,7 +62,7 @@ object MarketPanel:
       }
 
     def overwrite(sp: SafePath, marketIndexEntry: MarketIndexEntry)(using api: ServerAPI, basePath: BasePath) =
-      api.deleteFiles(Seq(sp)).foreach { d =>
+      api.deleteFiles(Seq(sp)).foreach { _ =>
         download(marketIndexEntry)
       }
 
@@ -96,7 +94,7 @@ object MarketPanel:
       val path = manager.directory.now() ++ entry.name
       downloading.set(downloading.now().updatedFirst(_._1 == entry, (entry, Var(Processing()))))
 
-      api.getMarketEntry(entry, path).foreach { d =>
+      api.getMarketEntry(entry, path).foreach { _ =>
         downloading.update(d => d.updatedFirst(_._1 == entry, (entry, Var(Processed()))))
         panels.treeNodePanel.refresh
       }
@@ -121,7 +119,7 @@ object MarketPanel:
       )
 
     div(cls := "marketList",
-      children <-- tagFilter.nameFilter.signal.combineWith(marketIndex.signal).combineWith(selectedEntry.signal).map { case (nf, marketIndex, sEntry) =>
+      children <-- tagFilter.nameFilter.signal.combineWith(marketIndex.signal).combineWith(selectedEntry.signal).map { case (_, marketIndex, sEntry) =>
         marketIndex.map { mindex =>
           mindex.entries.filter { e => tagFilter.exists(e.tags :+ e.name) }.zipWithIndex.map { case (entry, id) =>
             val isSelected = Some(entry) == sEntry

@@ -19,16 +19,13 @@ package org.openmole.plugin.task.template
 
 import java.io.File
 
-import monocle.Focus
 import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 
-import org.openmole.core.argument.{ ExpandedString, FromContext }
-import org.openmole.core.setter._
+import org.openmole.core.argument.ExpandedString
 import org.openmole.core.workflow.dsl
 import org.openmole.core.workflow.dsl._
 import org.openmole.core.workflow.task._
-import org.openmole.core.setter.InfoBuilder
 
 object TemplateFileTask:
 

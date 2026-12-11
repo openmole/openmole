@@ -4,21 +4,12 @@ import org.openmole.gui.shared.data.*
 
 import scala.util.*
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
-import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
-import org.openmole.gui.client.core.CoreUtils
 import org.openmole.gui.client.ext.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import com.raquo.laminar.nodes.ReactiveHtmlElement
-import org.openmole.gui.client.core.Waiter.*
 import org.openmole.gui.client.tool.*
-import org.openmole.gui.client.core.*
-import org.openmole.gui.client.core.files.TreeNodePanel.MultiTool.{Git, On}
-import org.openmole.gui.client.ext.FileManager
-import org.openmole.gui.shared.api.*
+import org.openmole.gui.client.core.files.TreeNodePanel.MultiTool.Git
 import io.github.nguyenyou.webawesome.laminar.*
-import org.openmole.gui.shared.data.FirstLast.First
 
 /*
  * Copyright (C) 20/01/16 // mathieu.leclaire@openmole.org
@@ -95,7 +86,7 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
                 treeNodePanel.refresh
               )
 
-            val previous: Var[Option[String]] = Var(Some(bd.current))
+            Var(Some(bd.current))
             val branchItems =
               bd.list.map: b =>
                 UOption(_.value := b)(b)
@@ -134,7 +125,7 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
 
   def sortingGroup(using api: ServerAPI, basePath: BasePath) =
 
-    val sortSelection: Var[String] = Var("Sort by name")
+    Var("Sort by name")
 
     div(marginLeft.auto,
       child <-- treeNodeManager.fileSorting.signal.map: fs =>

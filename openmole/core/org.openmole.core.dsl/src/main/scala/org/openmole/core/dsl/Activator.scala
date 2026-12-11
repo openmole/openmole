@@ -17,7 +17,7 @@
 
 package org.openmole.core.dsl
 
-import org.openmole.core.pluginregistry.{ PluginInfo, PluginRegistry }
+import org.openmole.core.pluginregistry.PluginRegistry
 import org.osgi.framework.{ BundleActivator, BundleContext }
 
 class Activator extends BundleActivator:

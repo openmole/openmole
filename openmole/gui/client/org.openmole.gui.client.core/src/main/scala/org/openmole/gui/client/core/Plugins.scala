@@ -1,11 +1,7 @@
 package org.openmole.gui.client.core
 
-import org.openmole.gui.client.ext.*
 import org.openmole.gui.shared.data.*
 
-import scala.concurrent.ExecutionContext.Implicits.global
-import scala.scalajs.js
-import scala.scalajs.js.annotation.JSExportTopLevel
 /*
  * Copyright (C) 30/11/16 // mathieu.leclaire@openmole.org
  *

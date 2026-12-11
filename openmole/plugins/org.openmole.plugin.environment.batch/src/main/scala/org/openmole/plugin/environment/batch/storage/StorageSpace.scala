@@ -9,10 +9,7 @@ import scala.util.*
 import squants.time.TimeConversions.*
 import gridscale.*
 import org.openmole.core.exception.InternalProcessingError
-import org.openmole.core.outputmanager.OutputManager
 import org.openmole.plugin.environment.batch.environment.{AccessControl, BatchEnvironment}
-import org.openmole.plugin.environment.batch.refresh.{JobManager, RetryAction}
-import org.openmole.tool.cache.Lazy
 import org.openmole.tool.logger.JavaLogger
 import squants.*
 
