@@ -45,36 +45,40 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
 
   val searchValue = Var("")
   val focused = Var(false)
+  val filterOpen = Var(false)
 
   def filterTool(using api: ServerAPI, basePath: BasePath) =
-    Input(
-      _.value <-- searchValue.signal,
-      _.width <-- focused.signal.map {
-        case true => "200px"
-        case false => "120px"
-      },
-      _.transition := "width 0.2s ease",
-      _.onFocus.mapTo(true) --> focused,
-      _.onBlur.mapTo(false) --> focused,
-      _.placeholder := "Search",
-      _.onKeyDown
-        .filter(_.key == "Enter")
-        .preventDefault --> { _ =>
-        if searchValue.now() == ""
-        then treeNodeManager.resetFileFinder
-        treeNodeManager.find(searchValue.now())
-      },
-      _.onInput.mapToValue --> searchValue,
-      _.marginLeft := "30px",
-      _.slots.end(
-        child <-- searchValue.signal.map: sv =>
-          if sv.nonEmpty
-          then Icon(_.name := "xmark", _.onClick --> { _ =>
-            treeNodePanel.clearFileFinder
-          })(cursor.pointer)
-          else emptyNode
-      )
-    )()
+    div(flexRow, alignItems.center,
+      Icon(_.name := "magnifying-glass", _.marginRight.px(5), _.cursor.pointer, _.color.white, _.marginLeft.px(22), _.onClick --> {_=> filterOpen.update(!_)})(),
+      Input(
+        _.value <-- searchValue.signal,
+        _.width <-- filterOpen.signal.map {
+          case true => "200px"
+          case false => "0px"
+        },
+        _.opacity <-- filterOpen.signal.map(sv=> if (sv) 1 else 0) ,
+        _.transition := "width 0.2s ease",
+        _.placeholder := "Search",
+        _.onKeyDown
+          .filter(_.key == "Enter")
+          .preventDefault --> { _ =>
+          if searchValue.now() == ""
+          then treeNodeManager.resetFileFinder
+          treeNodeManager.find(searchValue.now())
+        },
+        _.onInput.mapToValue --> searchValue,
+        _.marginLeft.px(30),
+        _.slots.end(
+          child <-- searchValue.signal.map: sv =>
+            if sv.nonEmpty
+            then Icon(_.name := "xmark", _.onClick --> { _ =>
+              treeNodePanel.clearFileFinder
+            })(cursor.pointer)
+            else emptyNode
+        )
+      )()
+    )
+
 
   def gitTools(using api: ServerAPI, basePath: BasePath) =
     val selectedVar = Var("")

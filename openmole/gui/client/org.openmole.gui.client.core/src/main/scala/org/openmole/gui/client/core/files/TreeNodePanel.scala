@@ -543,6 +543,7 @@ class TreeNodePanel:
     treeNodeManager.resetFileFinder
     fileToolBar.searchValue.set("")
     fileToolBar.focused.set(false)
+    fileToolBar.filterOpen.set(false)
 
   private def treeView(using panels: Panels, pluginServices: PluginServices, api: ServerAPI, basePath: BasePath, plugins: GUIPlugins, notificationAPI: NotificationService): Div =
     val size = Var(100)
