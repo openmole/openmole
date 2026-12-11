@@ -1637,3 +1637,26 @@ wa-button.buttonWhite::part(base) {
     left: -1.5em;
     top: 0.675em;
 }
+
+.file-folder-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Même couleur pour les deux positions */
+.file-folder-switch wa-switch::part(control) {
+    background-color: #795c85;
+    border-color: #795c85;
+}
+
+/* Curseur blanc */
+.file-folder-switch wa-switch::part(thumb) {
+    background-color: white;
+}
+
+/* Labels */
+.file-folder-switch span {
+    font-size: 14px;
+    font-weight: 500;
+}

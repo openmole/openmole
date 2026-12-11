@@ -69,44 +69,54 @@ class TreeNodePanel:
 
   // New file tool
   val plusFile = Var(false)
-  val focused = Var(false)
   val newNode = Var("")
   val openFileTree = Var(true)
 
+  def applyCreateNode(using api: ServerAPI, basePath: BasePath, panels: Panels) =
+    if (newNode.now() != "")
+      createNewNode(newNode.now())
+      newNode.set("")
+      plusFile.set(false)
+
   def newNodeInput(using api: ServerAPI, basePath: BasePath, panels: Panels) =
     Input(
-      _.width <-- focused.signal.map {
-        case true => "200px"
-        case false => "120px"
-      },
+      _.width.px(200),
       _.value <-- newNode.signal.changes,
-      _.focus <-- focused.signal.changes,
-      _.transition := "width 0.2s ease",
-      _.onFocus.mapTo(true) --> focused,
-      _.onBlur.mapTo(false) --> focused,
-      _.placeholder <-- directoryToggle.toggled.signal.map { d => if d then "New folder" else "New file" },
-      _.slots.end(child <-- focused.signal.map(f => if f then uploadButton else div())),
+      _.placeholder <-- isFolder.signal.map { d => if d then "New folder" else "New file" },
+      _.slots.end(uploadButton),
       _.onInput.mapToValue --> newNode,
       _.onKeyDown
         .filter(_.key == "Enter")
         .preventDefault --> { _ =>
-        if (newNode.now() != "")
-          createNewNode(newNode.now())
-          newNode.set("")
-          plusFile.set(false)
+        applyCreateNode
       },
       _.marginLeft := "20px"
     )()
 
-  lazy val directoryToggle =
-    object FileType
-    val folder = ToggleState("Folder", "btn purple-button", () => {})
-    val file = ToggleState("File", "btn purple-button", () => {})
-    toggle(folder, false, file, () => focused.set(true))
+  val isFolder = Var(false)
+  def fileFolderSwitch = {
+
+    div(
+      cls := "file-folder-switch",
+
+      span("File"),
+
+      Switch(
+        _.checked <-- isFolder.signal,
+        _.onInput.mapToChecked --> { checked =>
+          isFolder.set(checked)
+        },
+        _.style := "--height: 28px; --thumb-size: 20px;",
+        _.margin.px(-5), _.width.px(48)
+      )(),
+
+      span("Folder")
+    )
+  }
 
   def createNewNode(newFile: String)(using api: ServerAPI, basePath: BasePath, panels: Panels) =
     val currentDirNode = treeNodeManager.directory
-    directoryToggle.toggled.now() match
+    isFolder.now() match
       case true => CoreUtils.createFile(currentDirNode.now(), newFile, directory = true).map(_ => refresh)
       case false => CoreUtils.createFile(currentDirNode.now(), newFile).map(_ => refresh)
 
@@ -119,7 +129,7 @@ class TreeNodePanel:
         `type` := "file",
         display.none,
         multiple := true,
-        ClientUtil.webkitdirectory <-- directoryToggle.toggled.signal
+        ClientUtil.webkitdirectory <-- isFolder.signal
       )
 
     ipt.ref.addEventListener(
@@ -152,13 +162,14 @@ class TreeNodePanel:
     )
 
   def createFileTool(using api: ServerAPI, basePath: BasePath, panels: Panels) =
-    div(flexRow, alignItems.center, height := "70px", color.white,
-      directoryToggle.element,
+    div(flexRow, alignItems.center, height := "70px", color.white, marginLeft.px(18),
+      fileFolderSwitch,
       newNodeInput,
       transferring.withTransferWaiter("white") {
         _ =>
           div()
-      }
+      },
+      Button(_.cls := "purple", _.width.px(45), _.marginLeft.px(10), _.onClick --> {_ => applyCreateNode})("OK")
     )
 
   val confirmationDiv: Var[Option[Div]] = Var(None)
@@ -453,10 +464,7 @@ class TreeNodePanel:
           }, onClick --> { _ =>
             plusFile.update(pf =>
               if !pf
-              then {
-                newNode.set("")
-                focused.set(true)
-              }
+              then newNode.set("")
               !pf
             )
           }),
@@ -464,7 +472,7 @@ class TreeNodePanel:
       },
       div(
         marginTop := "50", flexRow, alignItems.center,
-        opacity <-- plusFile.signal.map { pf => if pf then 0.5 else 1 },
+        opacity <-- plusFile.signal.map { pf => if pf then 0.1 else 1 },
         child <--
           gitFolder.signal.map: gf =>
             if gf
@@ -503,7 +511,7 @@ class TreeNodePanel:
           case None => multiTool.signal.map(_ != MultiTool.Off).expand(copyOrTrashTool)
       ,
       plusFile.toObservable --> Observer[Boolean]: v =>
-        if !v then directoryToggle.toggled.set(false)
+        if !v then isFolder.set(false)
     )
 
   def downloadFile(safePath: SafePath, hash: Boolean)(using api: ServerAPI, basePath: BasePath) =
