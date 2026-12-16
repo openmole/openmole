@@ -18,7 +18,6 @@
 package org.openmole.core
 
 import java.io._
-import java.net.URLDecoder
 
 import org.openmole.core.location._
 import org.osgi.framework._
@@ -36,7 +35,7 @@ package object pluginmanager {
     def headerExists(f: (String, String) => Boolean) = b.getHeaders.asScala.toSeq.exists { case (k, v) => f(k, v) }
 
     def openMOLEScope: Seq[String] =
-      b.getHeaders.asScala.toSeq.find { case (k, v) => k.toLowerCase == "openmole-scope" }.toSeq.flatMap(_._2.split(","))
+      b.getHeaders.asScala.toSeq.find { case (k, _) => k.toLowerCase == "openmole-scope" }.toSeq.flatMap(_._2.split(","))
     def isProvided = openMOLEScope.exists(_.toLowerCase == "provided")
 
     def isFullDynamic = headerExists { (k, v) => k.contains("DynamicImport-Package") && v.split(",").toSet.contains("*") }

@@ -53,7 +53,7 @@ object UnionCodec:
                 case None => report.errorAndAbort(s"No encoder found for type ${simpleType.show}")
 
     TypeRepr.of[X].dealias match
-      case OrType(l, r) =>
+      case OrType(_, _) =>
         val encoderFunc = handleType(TypeRepr.of[X])
         '{
           Encoder.instance[X]: x =>
@@ -88,7 +88,7 @@ object UnionCodec:
                   report.errorAndAbort(s"No decoder found for type ${simpleType.show}")
 
     TypeRepr.of[X].dealias match
-      case OrType(l, r) =>
+      case OrType(_, _) =>
         val decoder = handleType(TypeRepr.of[X])
         '{
           $decoder.asInstanceOf[Decoder[X]]

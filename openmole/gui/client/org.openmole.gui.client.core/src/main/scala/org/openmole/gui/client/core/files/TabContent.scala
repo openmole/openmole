@@ -5,10 +5,8 @@ import org.openmole.gui.shared.data.*
 import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.core.NotificationManager.{Alternative, toService}
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.shared.api.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import scala.scalajs.js.timers.{SetIntervalHandle, clearInterval, setInterval}
 import io.github.nguyenyou.webawesome.laminar.*
 import scala.concurrent.Future
 

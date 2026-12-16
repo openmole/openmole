@@ -19,7 +19,7 @@ package org.openmole.tool.random
 
 import java.util.UUID
 
-import org.apache.commons.math3.random.{ RandomAdaptor, RandomGenerator, Well44497b }
+import org.apache.commons.math3.random.{ RandomAdaptor, Well44497b }
 
 object Random { random =>
   def uuid2long(uuid: UUID) = uuid.getMostSignificantBits ^ uuid.getLeastSignificantBits

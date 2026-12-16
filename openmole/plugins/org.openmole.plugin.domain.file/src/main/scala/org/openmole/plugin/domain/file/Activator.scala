@@ -18,7 +18,7 @@
 package org.openmole.plugin.domain.file
 
 import org.openmole.core.highlight.HighLight
-import org.openmole.core.pluginregistry.{PluginInfo, PluginRegistry}
+import org.openmole.core.pluginregistry.PluginRegistry
 import org.osgi.framework.*
 
 class Activator extends BundleActivator {

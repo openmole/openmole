@@ -16,13 +16,12 @@
  */
 package org.openmole.plugin.environment.batch.storage
 
-import java.io.{ ByteArrayInputStream, File, InputStream }
+import java.io.{ File, InputStream }
 import java.nio.file.Files
 
 import gridscale._
 import org.openmole.core.communication.storage._
-import org.openmole.core.workspace._
-import org.openmole.plugin.environment.batch.environment.{ BatchEnvironment, AccessControl }
+import org.openmole.plugin.environment.batch.environment.AccessControl
 import org.openmole.tool.file._
 import org.openmole.tool.stream._
 

@@ -4,21 +4,12 @@ import org.openmole.gui.shared.data.*
 
 import scala.util.*
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
-import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
-import org.openmole.gui.client.core.CoreUtils
 import org.openmole.gui.client.ext.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import com.raquo.laminar.nodes.ReactiveHtmlElement
-import org.openmole.gui.client.core.Waiter.*
 import org.openmole.gui.client.tool.*
-import org.openmole.gui.client.core.*
-import org.openmole.gui.client.core.files.TreeNodePanel.MultiTool.{Git, On}
-import org.openmole.gui.client.ext.FileManager
-import org.openmole.gui.shared.api.*
+import org.openmole.gui.client.core.files.TreeNodePanel.MultiTool.Git
 import io.github.nguyenyou.webawesome.laminar.*
-import org.openmole.gui.shared.data.FirstLast.First
 
 /*
  * Copyright (C) 20/01/16 // mathieu.leclaire@openmole.org
@@ -45,36 +36,40 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
 
   val searchValue = Var("")
   val focused = Var(false)
+  val filterOpen = Var(false)
 
   def filterTool(using api: ServerAPI, basePath: BasePath) =
-    Input(
-      _.value <-- searchValue.signal,
-      _.width <-- focused.signal.map {
-        case true => "200px"
-        case false => "120px"
-      },
-      _.transition := "width 0.2s ease",
-      _.onFocus.mapTo(true) --> focused,
-      _.onBlur.mapTo(false) --> focused,
-      _.placeholder := "Search",
-      _.onKeyDown
-        .filter(_.key == "Enter")
-        .preventDefault --> { _ =>
-        if searchValue.now() == ""
-        then treeNodeManager.resetFileFinder
-        treeNodeManager.find(searchValue.now())
-      },
-      _.onInput.mapToValue --> searchValue,
-      _.marginLeft := "30px",
-      _.slots.end(
-        child <-- searchValue.signal.map: sv =>
-          if sv.nonEmpty
-          then Icon(_.name := "xmark", _.onClick --> { _ =>
-            treeNodePanel.clearFileFinder
-          })(cursor.pointer)
-          else emptyNode
-      )
-    )()
+    div(flexRow, alignItems.center,
+      Icon(_.name := "magnifying-glass", _.marginRight.px(5), _.cursor.pointer, _.color.white, _.marginLeft.px(22), _.onClick --> {_=> filterOpen.update(!_)})(),
+      Input(
+        _.value <-- searchValue.signal,
+        _.width <-- filterOpen.signal.map {
+          case true => "200px"
+          case false => "0px"
+        },
+        _.opacity <-- filterOpen.signal.map(sv=> if (sv) 1 else 0) ,
+        _.transition := "width 0.2s ease",
+        _.placeholder := "Search",
+        _.onKeyDown
+          .filter(_.key == "Enter")
+          .preventDefault --> { _ =>
+          if searchValue.now() == ""
+          then treeNodeManager.resetFileFinder
+          treeNodeManager.find(searchValue.now())
+        },
+        _.onInput.mapToValue --> searchValue,
+        _.marginLeft.px(30),
+        _.slots.end(
+          child <-- searchValue.signal.map: sv =>
+            if sv.nonEmpty
+            then Icon(_.name := "xmark", _.onClick --> { _ =>
+              treeNodePanel.clearFileFinder
+            })(cursor.pointer)
+            else emptyNode
+        )
+      )()
+    )
+
 
   def gitTools(using api: ServerAPI, basePath: BasePath) =
     val selectedVar = Var("")
@@ -91,7 +86,7 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
                 treeNodePanel.refresh
               )
 
-            val previous: Var[Option[String]] = Var(Some(bd.current))
+            Var(Some(bd.current))
             val branchItems =
               bd.list.map: b =>
                 UOption(_.value := b)(b)
@@ -109,7 +104,6 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
               _.value <-- selectedVar,
               _.onInput.mapToValue --> { b =>
                 selectedVar.set(b)
-                println("SelectVar " + selectedVar.now())
                 if !treeNodePanel.commitable.now().isEmpty
                 then
                   treeNodePanel.multiTool.set(Git)
@@ -131,7 +125,7 @@ class FileToolBar(treeNodePanel: TreeNodePanel, treeNodeManager: TreeNodeManager
 
   def sortingGroup(using api: ServerAPI, basePath: BasePath) =
 
-    val sortSelection: Var[String] = Var("Sort by name")
+    Var("Sort by name")
 
     div(marginLeft.auto,
       child <-- treeNodeManager.fileSorting.signal.map: fs =>

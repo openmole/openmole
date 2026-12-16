@@ -17,14 +17,10 @@
  */
 package org.openmole.gui.plugin.wizard.gama
 
-import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.ext
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.ext.wizard.*
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
-import org.scalajs.dom.raw.HTMLElement
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future

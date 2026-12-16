@@ -19,11 +19,9 @@ package org.openmole.plugin.sampling.file
 
 import java.io.File
 import monocle.{Focus, Lens}
-import org.openmole.core.context.{PrototypeSet, Val, Variable}
-import org.openmole.core.argument.{FileFromContext, FromContext, Validate}
+import org.openmole.core.argument.{FileFromContext, FromContext}
 import org.openmole.core.setter.{InputOutputBuilder, InputOutputConfig, Mapped, MappedOutputBuilder}
 import org.openmole.core.workflow.sampling.*
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 import org.openmole.core.format.CSVFormat
 

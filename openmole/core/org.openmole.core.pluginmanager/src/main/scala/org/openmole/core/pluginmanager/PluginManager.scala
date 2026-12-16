@@ -202,8 +202,7 @@ object PluginManager extends JavaLogger:
     updateBundles()
   }
 
-  private def getBundle(f: File) =
-    Option(Activator.contextOrException.getBundle(f.toURI.toString))
+  
 
   private def dependencies(bundles: Iterable[Bundle]): Iterable[Bundle] =
     val seen = mutable.Set[Bundle]() ++ bundles

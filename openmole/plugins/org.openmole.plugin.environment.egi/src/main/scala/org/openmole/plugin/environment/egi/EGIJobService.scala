@@ -1,7 +1,6 @@
 package org.openmole.plugin.environment.egi
 
 import gridscale.dirac.JobDescription
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 
 import org.openmole.plugin.environment.batch.environment.{ AccessControl, BatchEnvironment, SerializedJob }

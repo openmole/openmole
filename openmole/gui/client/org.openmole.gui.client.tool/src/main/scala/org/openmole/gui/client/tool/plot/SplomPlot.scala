@@ -6,7 +6,6 @@ import org.openmole.plotlyjs.SplomDataBuilder._
 import org.openmole.plotlyjs.PlotlyImplicits._
 import scala.scalajs.js.JSConverters._
 import scala.scalajs.js
-import com.raquo.laminar.api.L._
 
 
 object SplomPlot {
@@ -21,7 +20,7 @@ object SplomPlot {
 
     val nbDims = contents.size
     if (nbDims > 1) {
-      val size = nbDims * (if (nbDims < 3) 200 else 150)
+      nbDims * (if (nbDims < 3) 200 else 150)
       lazy val layout = Layout
         .showlegend(false)
         .autosize(true)

@@ -17,8 +17,6 @@
 
 package org.openmole.core.workflow.task
 
-import org.openmole.core.context.Context
-import org.openmole.core.argument.FromContext
 import org.openmole.core.setter.*
 
 import monocle.Focus

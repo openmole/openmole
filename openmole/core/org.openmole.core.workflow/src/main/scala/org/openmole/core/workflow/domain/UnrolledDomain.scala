@@ -16,9 +16,6 @@
  */
 package org.openmole.core.workflow.domain
 
-import org.openmole.core.context._
-import org.openmole.core.argument._
-import cats.implicits._
 
 object UnrolledDomain:
 

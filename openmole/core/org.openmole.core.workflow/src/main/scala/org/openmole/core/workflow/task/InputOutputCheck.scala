@@ -19,12 +19,8 @@ package org.openmole.core.workflow.task
 
 import org.openmole.core.context.*
 import org.openmole.core.exception.*
-import org.openmole.core.fileservice.FileService
 import org.openmole.core.argument.{DefaultSet, FromContext}
 import org.openmole.core.preference.Preference
-import org.openmole.core.workspace.TmpDirectory
-import org.openmole.tool.random.*
-import org.openmole.tool.cache.Lazy
 
 /**
  * Methods for the validation of inputs/outputs

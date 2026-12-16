@@ -21,7 +21,6 @@ import org.openmole.core.context.{ CompactedContext, Context, Variable }
 import org.openmole.core.exception.InternalProcessingError
 import org.openmole.core.workflow.mole._
 
-import scala.collection.mutable.ListBuffer
 
 object DataChannel {
   def levelDelta(mole: Mole)(dataChannel: DataChannel): Int =
@@ -44,7 +43,7 @@ object DataChannel {
       if (delta <= 0) dataChannelRegistry.remove(dataChannel, ticket).getOrElse(CompactedContext.empty)
       else {
         val workingOnTicket = (0 until delta).foldLeft(ticket) {
-          (c, e) => c.parent.getOrElse(throw new InternalProcessingError("Bug should never get to root."))
+          (c, _) => c.parent.getOrElse(throw new InternalProcessingError("Bug should never get to root."))
         }
         dataChannelRegistry.consult(dataChannel, workingOnTicket) getOrElse (CompactedContext.empty)
       }
@@ -70,7 +69,7 @@ object DataChannel {
     }
     else {
       val workingOnTicket = (delta until 0).foldLeft(ticket) {
-        (c, e) => c.parent.getOrElse(throw new InternalProcessingError("Bug should never get to root."))
+        (c, _) => c.parent.getOrElse(throw new InternalProcessingError("Bug should never get to root."))
       }
       val context = dataChannelRegistry.getOrElseUpdate(dataChannel, workingOnTicket, CompactedContext.empty)
       val compactedVariables = CompactedContext.compact(fromContext.values.filterNot(v => dataChannel.filter(v.prototype)))

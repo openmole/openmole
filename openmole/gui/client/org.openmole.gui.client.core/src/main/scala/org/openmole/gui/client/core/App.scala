@@ -1,27 +1,19 @@
 package org.openmole.gui.client.core
 
-import scala.scalajs.js
 import scala.scalajs.js.annotation.*
 import org.scalajs.dom
-import org.scalajs.dom.{KeyboardEvent, document}
+import org.scalajs.dom.KeyboardEvent
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
-import org.openmole.gui.client.core.files.{FileDisplayer, TabContent, TreeNodeManager, TreeNodePanel}
+import org.openmole.gui.client.core.files.TabContent
 import org.openmole.gui.client.tool.OMTags
-import org.openmole.gui.shared.data.*
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.client.ext.*
 import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.core.NotificationManager.toService
 import org.openmole.gui.client.core.files.TreeNodePanel.MultiTool
-import org.openmole.gui.client.ext.FileManager
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import io.github.nguyenyou.webawesome.laminar.*
 
-import scala.concurrent.Await
-import scala.concurrent.duration.*
-import scala.scalajs.js.timers.*
 
 /*
  * Copyright (C) 15/04/15 // mathieu.leclaire@openmole.org
@@ -256,7 +248,7 @@ class OpenMOLEGUI(using panels: Panels, pluginServices: PluginServices, api: Ser
               cls <-- panels.expandablePanel.signal.map: x =>
                 "collapse-bottom " + {
                   x match
-                    case Some(ep: Panels.ExpandablePanel) => ""
+                    case Some(_: Panels.ExpandablePanel) => ""
                     case _ => "close"
                 },
               div(cls := "splitter"),

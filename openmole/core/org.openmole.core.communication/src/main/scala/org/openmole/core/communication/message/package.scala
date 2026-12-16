@@ -21,11 +21,9 @@ import org.openmole.core.context.Context
 import org.openmole.core.exception.InternalProcessingError
 import org.openmole.core.fileservice.FileService
 import org.openmole.core.workflow.execution.*
-import org.openmole.core.workflow.job.Job.*
 import org.openmole.core.workflow.job.*
-import org.openmole.core.workflow.task.Task
 
-import org.openmole.core.workspace.{TmpDirectory, Workspace}
+import org.openmole.core.workspace.TmpDirectory
 
 import util.Try
 import org.openmole.tool.file.*

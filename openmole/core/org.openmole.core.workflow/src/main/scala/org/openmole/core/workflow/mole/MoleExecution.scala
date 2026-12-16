@@ -23,15 +23,13 @@ import java.util.logging.Level
 import org.openmole.core.context.{CompactedContext, Context, PrototypeSet, Variable}
 import org.openmole.core.event.*
 import org.openmole.core.exception.{InternalProcessingError, UserBadDataError}
-import org.openmole.core.threadprovider.ThreadProvider
 import org.openmole.core.workflow.composition.Puzzle
 import org.openmole.core.workflow.dsl.*
 import org.openmole.core.workflow.execution.*
 import org.openmole.core.workflow.hook.{Hook, HookExecutionContext}
-import org.openmole.core.workflow.job.State.*
 import org.openmole.core.workflow.job.*
 import org.openmole.core.workflow.mole
-import org.openmole.core.workflow.mole.MoleExecution.{Cleaned, MoleExecutionFailed, SubMoleExecutionState}
+import org.openmole.core.workflow.mole.MoleExecution.{MoleExecutionFailed, SubMoleExecutionState}
 import org.openmole.core.workflow.task.*
 import org.openmole.core.workflow.transition.{AggregationTransition, DataChannel, Transition, TransitionSlot}
 import org.openmole.core.workflow.validation.*
@@ -39,11 +37,11 @@ import org.openmole.tool.cache.KeyValueCache
 import org.openmole.tool.collection.{BlockingPriorityQueue, StaticArrayBuffer}
 import org.openmole.tool.lock.*
 import org.openmole.tool.thread.*
-import org.openmole.tool.logger.{JavaLogger, LoggerService}
+import org.openmole.tool.logger.LoggerService
 import org.openmole.core.argument.*
 
 import scala.collection.mutable
-import scala.collection.mutable.{Buffer, ArrayBuffer}
+import scala.collection.mutable.ArrayBuffer
 
 object MoleExecution:
 
@@ -63,7 +61,7 @@ object MoleExecution:
       case e: ExceptionRaised       => Some(e.capsule)
       case e: SourceExceptionRaised => Some(e.capsule)
       case e: HookExceptionRaised   => Some(e.capsule)
-      case e: MoleExecutionError    => None
+      case _: MoleExecutionError    => None
   
 
   sealed trait MoleExecutionFailed:

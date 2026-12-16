@@ -3,7 +3,6 @@ package org.openmole.gui.client.tool.plot
 import org.openmole.gui.shared.data.{ SequenceData, SequenceHeader }
 import Plot._
 import org.openmole.gui.client.tool.plot
-import org.openmole.gui.client.tool.bootstrapnative.bsn._
 import com.raquo.laminar.api.L._
 import org.openmole.gui.client.tool.bootstrapnative.Table
 
@@ -129,7 +128,7 @@ object Plotter {
       case LinePlot => Seq()
       case ColumnPlot =>
         header.zipWithIndex.filterNot {
-          case (x, i) => plotter.toBePlotted.indexes.contains(i)
+          case (_, i) => plotter.toBePlotted.indexes.contains(i)
         }.map { afe =>
           IndexedAxis(afe._1, afe._2)
         }
@@ -139,7 +138,7 @@ object Plotter {
   def jsClosure(closureFilter: ClosureFilter, value: String, col: Int) = {
     if (closureFilter.closure.isEmpty) true
     else {
-      closureFilter.filteredAxis.find(_.fullSequenceIndex == col).map { pc =>
+      closureFilter.filteredAxis.find(_.fullSequenceIndex == col).map { _ =>
         value + closureFilter.closure
       }.map { cf =>
         scala.util.Try(scala.scalajs.js.eval(s"function func() { return ${cf};} func()").asInstanceOf[Boolean]).toOption.getOrElse(true)

@@ -2,7 +2,6 @@ package org.openmole.site
 
 import org.scalajs.dom.*
 
-import scalajs.js
 
 /*
  * Copyright (C) 10/07/17 // mathieu.leclaire@openmole.org
@@ -46,7 +45,7 @@ object SVGStarter {
 
     val svgString = "position:absolute;margin-top:-70px"
     button.addEventListener("click", {
-      (e: MouseEvent) =>
+      (_: MouseEvent) =>
         animation.beginElement()
         button.setAttribute("style", "opacity:0;pointer:unset;" + svgString)
         org.scalajs.dom.window.setTimeout(() => button.setAttribute("style", "opacity:1;" + svgString), timeOut)

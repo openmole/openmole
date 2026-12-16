@@ -1,7 +1,7 @@
 package org.openmole.core.workflow.task
 
-import org.openmole.core.context.{ Context, Val }
-import org.openmole.core.argument.{ FromContext, Validate }
+import org.openmole.core.context.Context
+import org.openmole.core.argument.Validate
 import org.openmole.core.fileservice.FileService
 import org.openmole.core.preference.Preference
 import org.openmole.core.setter._
@@ -43,7 +43,7 @@ object FromContextTask:
    * @return
    */
   inline def apply(className: String)(inline fromContext: Parameters => Context)(using sourcecode.Name, DefinitionScope): FromContextTask =
-    build(className): bp =>
+    build(className): _ =>
       fromContext
 
   inline def build(className: String)(inline fromContext: BuildParameters => Parameters => Context)(using sourcecode.Name, DefinitionScope): FromContextTask =

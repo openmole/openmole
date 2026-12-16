@@ -3,7 +3,6 @@ package org.openmole.tool.file
 import java.io.IOException
 import java.nio.file.{CopyOption, FileVisitOption, Files, Path}
 import java.util.{EnumSet, Objects, Set}
-import scala.annotation.tailrec
 
 /*
  * Copyright (C) 2021 Romain Reuillon
@@ -84,7 +83,7 @@ object DirUtils:
       val list =
         try file.listFilesSafe
         catch
-          case t: IOException =>
+          case _: IOException =>
             FileTools.setAllPermissions(file)
             file.listFilesSafe
 

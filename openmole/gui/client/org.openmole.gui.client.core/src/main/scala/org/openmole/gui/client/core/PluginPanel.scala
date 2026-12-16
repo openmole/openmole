@@ -1,15 +1,10 @@
 package org.openmole.gui.client.core
 
-import org.openmole.gui.shared.data.*
-import org.scalajs.dom.raw.MouseEvent
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
-
-import scala.concurrent.ExecutionContext.Implicits.global
+import io.github.nguyenyou.webawesome.laminar.*
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.client.core.files.TreeNodeManager
+import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn
-import org.openmole.gui.shared.api.*
+import org.openmole.gui.shared.data.*
 
 
 /*
@@ -45,12 +40,12 @@ class PluginPanel:
               backgroundColor := {
                 if (i % 2 == 0) "#d1dbe4" else "#f4f4f4"
               },
-              div(p.projectSafePath.path.mkString, width := "550px"),
-              div(
-                cls := "badgeOM",
-                bsn.badge_dark,
-                CoreUtils.longTimeToString(p.time)
-              ), onClick --> { _ =>
+              div(p.projectSafePath.path.mkString, width.px(550)),
+              Badge(
+                _.variant.neutral, _.appearance.outlined,
+                _.backgroundColor := "#3f3d56", _.color.white, _.fontWeight.bold,
+                _.fontSize.px(14))(CoreUtils.longTimeToString(p.time)),
+              onClick --> { _ =>
                 panels.treeNodePanel.treeNodeManager.switch(p.projectSafePath.parent)
                 //panels.treeNodePanel.treeNodeManager.computeCurrentSons
                 panels.closeExpandable
@@ -62,8 +57,8 @@ class PluginPanel:
 
   def render(using api: ServerAPI, basePath: BasePath, panels: Panels): HtmlElement =
     div(
-      div(margin := "20px", flexRow, alignItems.center,
-        div(cls := "close-button bi-x", backgroundColor := "#bdadc4", borderRadius := "20px", onClick --> { _ => panels.closeExpandable }),
+      div(margin.px(20), flexRow, alignItems.center,
+        div(cls := "close-button bi-x", backgroundColor := "#bdadc4", borderRadius.px(20), onClick --> { _ => panels.closeExpandable }),
       ),
       pluginTable
     )

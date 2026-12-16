@@ -25,7 +25,6 @@ import org.openmole.core.pluginmanager.PluginManager
 import org.openmole.core.workflow.task.TaskExecutionContext
 import org.openmole.tool.logger.{JavaLogger, LoggerService}
 import org.openmole.core.workspace.{TmpDirectory, Workspace}
-import org.openmole.core.workflow.execution.*
 import org.openmole.core.communication.message.*
 import org.openmole.core.communication.storage.*
 import org.openmole.core.event.EventDispatcher
@@ -35,10 +34,8 @@ import org.openmole.core.preference.Preference
 import org.openmole.core.serializer.*
 import org.openmole.core.threadprovider.ThreadProvider
 import org.openmole.core.timeservice.TimeService
-import org.openmole.tool.file.uniqName
 import org.openmole.tool.system.*
 
-import scala.jdk.CollectionConverters.*
 import scala.collection.mutable.HashMap
 import util.{Failure, Success}
 import org.openmole.core.workflow.execution.*

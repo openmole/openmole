@@ -18,14 +18,12 @@ package org.openmole.gui.client.core
  */
 
 import org.openmole.core.market.{MarketIndex, MarketIndexEntry}
-import org.openmole.gui.client.core.NotificationManager.toService
 import org.openmole.gui.shared.data.*
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.ext.wizard.*
 import org.openmole.gui.shared.api.*
 import org.scalajs.dom.*
 
-import scala.concurrent.duration.*
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 import java.io.IOException
@@ -114,26 +112,26 @@ class OpenMOLERESTServerAPI(sttp: STTPInterpreter, notificationService: Notifica
     xhr.upload.onprogress = e =>
       fileTransferState(Processing((e.loaded.toDouble * 100 / e.total).toInt))
 
-    xhr.upload.onloadend = e =>
+    xhr.upload.onloadend = _ =>
       fileTransferState(Finalizing())
 
-    xhr.onloadend = e =>
+    xhr.onloadend = _ =>
       fileTransferState(Processed())
 
     val p = scala.concurrent.Promise[Seq[(RelativePath, SafePath)]]()
 
-    xhr.onload = e =>
+    xhr.onload = _ =>
       xhr.status match
         case s if s < 300 => p.success(files.map(_._1.path) zip destinationPaths)
         case s => p.failure(new IOException(s"Upload of files ${files} failed with status $s"))
 
-    xhr.onerror = e =>
+    xhr.onerror = _ =>
       p.failure(new IOException(s"Upload of files ${files} failed"))
 
-    xhr.onabort = e =>
+    xhr.onabort = _ =>
       p.failure(new IOException(s"Upload of file ${files} was aborted"))
 
-    xhr.ontimeout = e =>
+    xhr.ontimeout = _ =>
       p.failure(new IOException(s"Upload of file ${files} timed out"))
 
 
@@ -155,24 +153,24 @@ class OpenMOLERESTServerAPI(sttp: STTPInterpreter, notificationService: Notifica
       xhr.onprogress = (e: ProgressEvent) =>
         fileTransferState(Processing((e.loaded * 100 / size).toInt))
 
-      xhr.onloadend = e =>
+      xhr.onloadend = _ =>
         fileTransferState(Processed())
 
       val p = scala.concurrent.Promise[(String, Option[String])]()
 
-      xhr.onload = e =>
+      xhr.onload = _ =>
         val h = Option(xhr.getResponseHeader(hashHeader))
         xhr.status match
           case s if s < 300 => p.success((xhr.responseText, h))
           case s => p.failure(new IOException(s"Download of file ${safePath} failed with error ${s}"))
 
-      xhr.onerror = e =>
+      xhr.onerror = _ =>
         p.failure(new IOException(s"Download of file ${safePath} failed"))
 
-      xhr.onabort = e =>
+      xhr.onabort = _ =>
         p.failure(new IOException(s"Download of file ${safePath} was aborted"))
 
-      xhr.ontimeout = e =>
+      xhr.ontimeout = _ =>
         p.failure(new IOException(s"Download of file ${safePath} timed out"))
 
 

@@ -19,7 +19,7 @@ package org.openmole.gui.plugin.authentication.egi
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
+import io.github.nguyenyou.webawesome.laminar.*
 
 import scala.concurrent.Future
 import scala.scalajs.js.annotation.*
@@ -51,32 +51,33 @@ class EGIAuthenticationGUIFactory extends AuthenticationPluginFactory:
 class EGIAuthenticationGUI(data: EGIAuthenticationData = EGIAuthenticationData()) extends AuthenticationPlugin[EGIAuthenticationData]:
   def sttp = STTPInterpreter()
 
-  val password = inputTag(data.password).amend(placeholder := "Password", `type` := "password")
+  val password = Var[String](data.password)
+  val passwordInput = Input(_.label := "Password", _.value := data.password,  _.typ := "password", _.passwordToggle := true, _.marginTop.px(20), _.placeholder := "Password", _.onInput.mapToValue --> password)()
   val certificateUpload = AuthenticationUploaderUI(data.privateKey.map(_.name), EGIAuthenticationData.directory)
-  val voInputContent = Var[String]("")
-  val voInput = inputTag("").amend(placeholder := "vo1,vo2", onInput.mapToValue --> voInputContent)
+  val vo = Var[String]("")
+  val voInput = Input(_.label := "VO name for test", _.value <-- vo.signal, _.placeholder := """vo1,vo2""", _.onInput.mapToValue --> vo, _.marginTop.px(20))()
 
   def name = "egi.p12"
 
   def panel(using api: ServerAPI, basePath: BasePath, notificationAPI: NotificationService) =
 
     div(
-      flexColumn, width := "400px", height := "220",
-      div(cls := "verticalFormItem", div("Password", width := "150px"), password),
-      div(cls := "verticalFormItem", div("Certificate", width := "150px"), display.flex, div(certificateUpload.view.amend(flexRow, justifyContent.flexEnd), width := "100%")),
-      div(cls := "verticalFormItem", div("Test EGI credential on", width := "150px"), voInput),
-      EventStream.fromFuture(sttp.toRequest(EGIAuthenticationAPI.getVOTests)(()), true) --> Observer[Seq[String]] { v => voInput.ref.value = v.mkString(",") }
+      flexColumn,
+      certificateUpload.view.amend(marginTop.px(50)),
+      passwordInput,
+      voInput,
+      EventStream.fromFuture(sttp.toRequest(EGIAuthenticationAPI.getVOTests)(()), true) --> Observer[Seq[String]] { v => vo.set(v.mkString(",")) }
     )
 
   def save(using basePath: BasePath, notificationAPI: NotificationService) =
     def vos =
-      voInputContent.now() match
+      vo.now() match
         case "" => Seq()
         case s => s.trim.split(',').map(_.trim).toSeq
 
     for
       _ <- sttp.toRequest(EGIAuthenticationAPI.removeAuthentications)(data, false)
-      _ <- sttp.toRequest(EGIAuthenticationAPI.addAuthentication)(EGIAuthenticationData(password = password.ref.value, privateKey = certificateUpload.file.now().map(n => EGIAuthenticationData.directory / n)))
+      _ <- sttp.toRequest(EGIAuthenticationAPI.addAuthentication)(EGIAuthenticationData(password = password.now(), privateKey = certificateUpload.file.now().map(n => EGIAuthenticationData.directory / n)))
       _ <- sttp.toRequest(EGIAuthenticationAPI.setVOTests)(vos)
     yield ()
 

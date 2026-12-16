@@ -26,7 +26,6 @@ import org.openmole.core.setter.*
 import org.openmole.core.workflow.*
 import org.openmole.core.workflow.dsl.*
 import org.openmole.core.workflow.execution.*
-import org.openmole.core.workflow.job.Job
 import org.openmole.core.workflow.mole.*
 import org.openmole.core.workspace.TmpDirectory
 import org.openmole.tool.lock.*
@@ -147,7 +146,7 @@ case class MoleTask(
         executionContext.moleExecution.map: parentExecution =>
           implicit val ev = parentExecution.executionContext.services.eventDispatcher
           parentExecution listen:
-            case (_, ev: MoleExecution.Finished) =>
+            case (_, _: MoleExecution.Finished) =>
               MoleExecutionMessage.send(execution)(MoleExecutionMessage.CancelMoleExecution())
 
       try execution.run(Some(context), validate = false)

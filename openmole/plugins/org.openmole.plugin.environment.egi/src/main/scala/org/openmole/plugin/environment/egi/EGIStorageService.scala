@@ -54,9 +54,8 @@ package org.openmole.plugin.environment.egi
 
 import gridscale.egi.VOMS
 import org.openmole.core.communication.storage.*
-import org.openmole.core.workspace.TmpDirectory
 import org.openmole.plugin.environment.batch.environment.AccessControl.Priority
-import org.openmole.plugin.environment.batch.environment.{AccessControl, BatchEnvironment}
+import org.openmole.plugin.environment.batch.environment.AccessControl
 import org.openmole.plugin.environment.batch.storage.*
 import org.openmole.tool.cache.TimeCache
 import org.openmole.tool.file.*
@@ -137,13 +136,11 @@ import org.openmole.tool.file.*
 //}
 
 import java.io.File
-import java.net.URI
 
 import org.openmole.core.communication.storage
 import org.openmole.core.communication.storage.RemoteStorage
 import org.openmole.core.workspace.TmpDirectory
 import squants._
-import java.net._
 
 object CurlRemoteStorage {
   def run(cmd: String) =

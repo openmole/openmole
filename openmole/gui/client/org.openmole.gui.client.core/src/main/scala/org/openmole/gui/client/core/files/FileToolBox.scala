@@ -8,14 +8,10 @@ import org.openmole.gui.client.tool.OMTags
 import org.openmole.gui.shared.data.*
 import org.openmole.gui.client.ext.*
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.client.ext
 import org.openmole.gui.client.ext.ClientUtil
 import org.openmole.gui.shared.api.*
-import org.openmole.gui.client.core.Waiter.*
-import com.raquo.laminar.nodes.ReactiveHtmlElement
 import io.github.nguyenyou.webawesome.laminar.{Button, ButtonGroup}
 
-import scala.concurrent.Future
 
 object FileToolBox:
   def iconAction(icon: HESetters, text: String, todo: () => Unit = () => {}) =
@@ -99,7 +95,6 @@ class FileToolBox(initSafePath: SafePath, showExecution: () => Unit, pluginState
     )
 
   def execute(using panels: Panels, api: ServerAPI, path: BasePath) =
-    import scala.concurrent.duration._
     withSafePath { sp =>
       api.launchScript(sp).foreach { _ => showExecution() }
       closeToolBox

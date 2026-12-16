@@ -20,7 +20,6 @@ package org.openmole.core.serializer.file
 import com.thoughtworks.xstream.converters.extended.FileConverter
 import java.io.File
 
-import org.openmole.core.serializer.PluginAndFilesListing
 
 
 

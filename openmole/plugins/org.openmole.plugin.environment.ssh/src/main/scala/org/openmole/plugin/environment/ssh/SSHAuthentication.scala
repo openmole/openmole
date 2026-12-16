@@ -22,7 +22,6 @@ import java.io.File
 import org.openmole.core.exception._
 import org.openmole.core.authentication._
 import org.openmole.core.preference.Preference
-import org.openmole.core.serializer.SerializerService
 import org.openmole.tool.crypto.Cypher
 import org.openmole.core.json.given
 import scala.util.Try

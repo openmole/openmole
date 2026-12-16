@@ -17,9 +17,8 @@
  */
 package org.openmole.tool
 
-import java.util.concurrent.atomic.AtomicInteger
 
-import org.apache.commons.math3.random.{ RandomAdaptor, RandomGenerator }
+import org.apache.commons.math3.random.RandomGenerator
 import org.openmole.tool.cache._
 
 import scala.reflect.ClassTag

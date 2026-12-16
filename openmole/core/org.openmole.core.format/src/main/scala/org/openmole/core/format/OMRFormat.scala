@@ -23,23 +23,19 @@ import io.circe.*
 import io.circe.parser.*
 import io.circe.syntax.*
 import org.json4s.{JArray, JValue}
-import org.json4s.JsonAST.{JField, JString}
+import org.json4s.JsonAST.JString
 import org.json4s.jackson.JsonMethods.{compact, render}
 import org.openmole.core.json.*
-import org.openmole.core.context.{Val, ValType, Variable}
+import org.openmole.core.context.{Val, Variable}
 import org.openmole.core.exception.*
-import org.openmole.core.fileservice.FileService
 import org.openmole.core.format.OMRFormatV2.APIV2.SectionContent
 import org.openmole.core.format.OMRFormatV2.DataMode
 import org.openmole.core.timeservice.TimeService
-import org.openmole.core.workspace.TmpDirectory
-import org.openmole.tool.stream.{DefaultBufferSize, StringInputStream, inputStreamSequence}
+import org.openmole.tool.stream.{StringInputStream, inputStreamSequence}
 import org.openmole.tool.file.*
 import org.openmole.tool.archive.*
 
-import java.util
 import java.util.UUID
-import scala.collection.mutable
 
 object OMRFormat:
   def methodNameField = "method-name"
@@ -646,7 +642,7 @@ object OMRFormatV2:
 
 
   def dataFiles(omrFile: File): Seq[(String, File)] =
-    val parent = omrFile.getParentFile
+    omrFile.getParentFile
     val index = omrContent(omrFile)
     index.`data-content`.section.map: s =>
       (s.`data-file`, omrFile.getParentFile / s.`data-file`)
@@ -807,7 +803,7 @@ object OMRFormatV2:
     def contentData =
       OMRFormatV2.DataContent:
         (data.section zip dataFiles zipWithIndex).map:
-          case ((s, dataFileName), index) =>
+          case ((s, dataFileName), _) =>
             def variables = s.variables.map(v => ValData(v.prototype))
             DataContent.Section(s.name, variables, dataFileName, s.mode)
 

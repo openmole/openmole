@@ -68,8 +68,7 @@ case class CSVSource(
         v ← transposed
       } yield {
         val p = v.head.prototype
-        val content =
-          if (v.isEmpty) Array()(using ClassTag(p.`type`.runtimeClass))
+        if (v.isEmpty) Array()(using ClassTag(p.`type`.runtimeClass))
           else v.map(_.value).toArray(using ClassTag(p.`type`.runtimeClass))
 
         Variable.unsecure(p.toArray, v.map(_.value).toArray(using ClassTag(p.`type`.runtimeClass)))

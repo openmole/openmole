@@ -19,7 +19,6 @@ package org.openmole.plugin.task.scala
 
 import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
-import org.openmole.core.serializer.plugin.Plugins
 import org.openmole.plugin.task.external.*
 
 import monocle.*

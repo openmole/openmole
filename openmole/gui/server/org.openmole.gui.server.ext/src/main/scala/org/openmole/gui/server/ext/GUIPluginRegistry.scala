@@ -18,7 +18,6 @@
 package org.openmole.gui.server.ext
 
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.shared.api.*
 import org.openmole.core.services.*
 
 import scala.collection.JavaConverters.*

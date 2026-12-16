@@ -1,7 +1,6 @@
 package org.openmole.core.workflow.domain
 
 import scala.annotation.implicitNotFound
-import org.openmole.core.context.Val
 
 object FixDomain:
   def apply[D, T](f: D => Domain[Iterable[T]]) =

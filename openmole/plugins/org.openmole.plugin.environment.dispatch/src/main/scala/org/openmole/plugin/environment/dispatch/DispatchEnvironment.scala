@@ -2,13 +2,10 @@ package org.openmole.plugin.environment.dispatch
 
 import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
-import org.openmole.core.preference.{ Preference, PreferenceLocation }
 import org.openmole.core.workflow.execution.{ExceptionEvent, ExecutionState}
 import org.openmole.core.workflow.execution.{ Environment, EnvironmentBuilder, ExecutionJob, SubmissionEnvironment }
 import org.openmole.core.workflow.job.{ JobGroup, JobId }
-import org.openmole.plugin.environment.batch.environment._
 import org.openmole.core.event._
-import org.openmole.core.replication.ReplicaCatalog
 
 import java.util.concurrent.atomic.AtomicLong
 import scala.collection.mutable

@@ -18,16 +18,12 @@
 
 package org.openmole.plugin.task.container
 
-import org.openmole.core.context.PrototypeSet
 import org.openmole.core.exception.UserBadDataError
 import org.openmole.core.argument.FromContext
 import org.openmole.core.dsl._
 import org.openmole.core.dsl.`extension`._
-import org.openmole.plugin.task.external._
-import org.openmole.core.workflow.validation.*
 import org.openmole.tool.cache.*
 
-import monocle.Focus
 
 object HostFile:
   implicit def tupleToHostFile(t: (String, String)): HostFile = HostFile(t._1, t._2)
@@ -89,7 +85,7 @@ def outputPathResolver(fileBindings: Seq[FileBinding], rootDirectory: File, cont
         File(local) / relativiseFromParent(bind, f).getPath
 
   def absolutePathInArchive = containerPathResolver(filePath)
-  def pathToResolve = containerPathResolver(filePath)
+  
 
   resolveFile(absolutePathInArchive) getOrElse (rootDirectory / absolutePathInArchive.getPath)
 
@@ -118,7 +114,7 @@ object InstalledSingularityImage:
         case i: InstalledSIFOverlayImage => i.containerSystem.embedResources
         case i: InstalledSIFDirectoryOverlayImage => i.containerSystem.embedResources
         case i: InstalledSIFMemoryImage => i.containerSystem.embedResources
-        case i: InstalledFlatImage => false
+        case _: InstalledFlatImage => false
 
 
   extension (img: InstalledSIFImage)

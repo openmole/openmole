@@ -3,7 +3,6 @@
 import org.openmole.plotlyjs._
 import org.openmole.plotlyjs.PlotlyImplicits._
 import com.raquo.laminar.api.L._
-import org.openmole.plotlyjs.Margin._
 
 //case class BasePlot(
 //  title:   String        = "",

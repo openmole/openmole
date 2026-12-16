@@ -20,13 +20,12 @@ package org.openmole.gui.client.tool.bootstrapnative
 //import net.scalapro.sortable.{EventS, Sortable, SortableOptions}
 
 import org.openmole.gui.client.tool.randomId
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.spacing.*
 import Popup.*
 import Table.{DataContent, DataTableBuilder, ElementTableBuilder, Row}
 import org.openmole.gui.client.tool
 
-import scala.scalajs.js.|
 
 object BootstrapTags extends BootstrapTags
 
@@ -84,12 +83,6 @@ trait BootstrapTags {
   //val input_group_lg = "input-group-lg"
 
   // for multiple files, add multiple := true attr
-  def fileInput(todo: Input => Unit) =
-    input(
-      idAttr := "fileinput",
-      `type` := "file",
-      inContext(thisNode => onChange --> { _ => todo(thisNode) })
-    )
 
   // CHECKBOX
   def checkbox(isChecked: Boolean) = input(`type` := "checkbox", checked := isChecked)
@@ -476,36 +469,6 @@ trait BootstrapTags {
 
   }
 
-  // COLLAPSERS
-  implicit class TagCollapserOnClick[S <: HtmlElement](trigger: S) {
-    def expandOnclick[T <: HtmlElement](inner: T) = {
-
-      val clicked: Var[Boolean] = Var(false)
-      div(
-        trigger.amend(
-          onClick --> { _ =>
-            clicked.update(!_)
-          }
-        ),
-        clicked.signal.expand(inner)
-      )
-    }
-  }
-
-  implicit class TTagCollapserWithReactive(r: Signal[Boolean]) {
-
-    def expand(inner: HtmlElement) = {
-      div(overflow.hidden,
-        transition := "height 300ms",
-        height <-- r.map { rr =>
-          if (rr) inner.ref.style.height
-          else "0px"
-        },
-        inner
-      )
-    }
-  }
-
 
   // TABS
   type TabID = String
@@ -521,7 +484,7 @@ trait BootstrapTags {
                     refID: String = randomId)
 
   object Tabs {
-    def tabs[T](initialTabs: Seq[Tab[T]] = Seq(), isClosable: Boolean = false, tabStyle: HESetters = tool.bootstrapnative.bsnsheet.navTabs) = TabHolder(initialTabs, isClosable, 0, (tab: Tab[T]) => {}, tabStyle)
+    def tabs[T](initialTabs: Seq[Tab[T]] = Seq(), isClosable: Boolean = false, tabStyle: HESetters = tool.bootstrapnative.bsnsheet.navTabs) = TabHolder(initialTabs, isClosable, 0, (_: Tab[T]) => {}, tabStyle)
 
 
     //    def defaultSortOptions: (Var[Seq[Tab]], Int => Unit) => SortableOptions = (ts: Var[Seq[Tab]], setActive: Int => Unit) =>
@@ -795,7 +758,7 @@ trait BootstrapTags {
           small(initialToast.header.comment),
           button(`type` := "button", bsmargin.l.two, bsmargin.b.one, cls := "close", dataAttr("dismiss") := "toast", aria.label := "Close",
             span(aria.hidden := true, "×"),
-            onClick --> { e =>
+            onClick --> { _ =>
               hide(initialToast)
               if (unstackOnClose)
                 unstack(initialToast)

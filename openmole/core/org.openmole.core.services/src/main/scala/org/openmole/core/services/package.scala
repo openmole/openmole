@@ -1,7 +1,5 @@
 package org.openmole.core
 
-import java.io.PrintStream
-import java.util.UUID
 import java.util.logging.Level
 
 import org.openmole.core.authentication._
@@ -15,7 +13,6 @@ import org.openmole.core.workspace._
 import org.openmole.tool.crypto._
 import org.openmole.tool.random._
 import org.openmole.tool.file._
-import org.openmole.tool.outputredirection._
 import org.openmole.core.networkservice._
 import org.openmole.core.timeservice.TimeService
 import org.openmole.tool.logger.LoggerService
@@ -23,7 +20,6 @@ import org.openmole.tool.outputredirection.OutputRedirection
 
 package services {
 
-  import org.openmole.tool.cache.KeyValueCache
 
   /**
    * Methods to get implicit services (workspace, files, random provider, network, etc.)

@@ -3,8 +3,8 @@ package org.openmole.gui.client.core.files
 import org.openmole.gui.client.core.CoreUtils
 import org.openmole.gui.client.core.Waiter.*
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
+import org.openmole.gui.client.tool.Tools.*
 import org.scalajs.dom.raw.*
 import org.openmole.gui.client.core.*
 import org.openmole.gui.client.ext.*
@@ -14,15 +14,11 @@ import TreeNode.*
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.nodes.ReactiveElement
 import org.openmole.gui.client.core.files.FileToolBox.{glyphItemize, iconAction}
-import org.openmole.gui.client.ext.FileManager
 import org.openmole.gui.client.tool.OMTags
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.GitStatus.{Conflicting, Modified, Untracked}
 
-import scala.collection.immutable.ArraySeq
-import org.openmole.gui.client.core.files.TabContent.TabData
 import io.github.nguyenyou.webawesome.laminar.*
-import org.scalajs.dom.html
 
 /*
  * Copyright (C) 16/04/15 // mathieu.leclaire@openmole.org
@@ -68,44 +64,54 @@ class TreeNodePanel:
 
   // New file tool
   val plusFile = Var(false)
-  val focused = Var(false)
   val newNode = Var("")
   val openFileTree = Var(true)
 
+  def applyCreateNode(using api: ServerAPI, basePath: BasePath, panels: Panels) =
+    if (newNode.now() != "")
+      createNewNode(newNode.now())
+      newNode.set("")
+      plusFile.set(false)
+
   def newNodeInput(using api: ServerAPI, basePath: BasePath, panels: Panels) =
     Input(
-      _.width <-- focused.signal.map {
-        case true => "200px"
-        case false => "120px"
-      },
+      _.width.px(200),
       _.value <-- newNode.signal.changes,
-      _.focus <-- focused.signal.changes,
-      _.transition := "width 0.2s ease",
-      _.onFocus.mapTo(true) --> focused,
-      _.onBlur.mapTo(false) --> focused,
-      _.placeholder <-- directoryToggle.toggled.signal.map { d => if d then "New folder" else "New file" },
-      _.slots.end(child <-- focused.signal.map(f => if f then uploadButton else div())),
+      _.placeholder <-- isFolder.signal.map { d => if d then "New folder" else "New file" },
+      _.slots.end(uploadButton),
       _.onInput.mapToValue --> newNode,
       _.onKeyDown
         .filter(_.key == "Enter")
         .preventDefault --> { _ =>
-        if (newNode.now() != "")
-          createNewNode(newNode.now())
-          newNode.set("")
-          plusFile.set(false)
+        applyCreateNode
       },
       _.marginLeft := "20px"
     )()
 
-  lazy val directoryToggle =
-    object FileType
-    val folder = ToggleState("Folder", "btn purple-button", () => {})
-    val file = ToggleState("File", "btn purple-button", () => {})
-    toggle(folder, false, file, () => focused.set(true))
+  val isFolder = Var(false)
+  def fileFolderSwitch = {
+
+    div(
+      cls := "file-folder-switch",
+
+      span("File"),
+
+      Switch(
+        _.checked <-- isFolder.signal,
+        _.onInput.mapToChecked --> { checked =>
+          isFolder.set(checked)
+        },
+        _.style := "--height: 28px; --thumb-size: 20px;",
+        _.margin.px(-5), _.width.px(48)
+      )(),
+
+      span("Folder")
+    )
+  }
 
   def createNewNode(newFile: String)(using api: ServerAPI, basePath: BasePath, panels: Panels) =
     val currentDirNode = treeNodeManager.directory
-    directoryToggle.toggled.now() match
+    isFolder.now() match
       case true => CoreUtils.createFile(currentDirNode.now(), newFile, directory = true).map(_ => refresh)
       case false => CoreUtils.createFile(currentDirNode.now(), newFile).map(_ => refresh)
 
@@ -118,12 +124,12 @@ class TreeNodePanel:
         `type` := "file",
         display.none,
         multiple := true,
-        OMTags.webkitdirectory <-- directoryToggle.toggled.signal
+        ClientUtil.webkitdirectory <-- isFolder.signal
       )
 
     ipt.ref.addEventListener(
       "change",
-      (e: org.scalajs.dom.Event) => {
+      (_: org.scalajs.dom.Event) => {
         val current = treeNodeManager.directory.now()
 
         api.upload(
@@ -151,13 +157,14 @@ class TreeNodePanel:
     )
 
   def createFileTool(using api: ServerAPI, basePath: BasePath, panels: Panels) =
-    div(flexRow, alignItems.center, height := "70px", color.white,
-      directoryToggle.element,
+    div(flexRow, alignItems.center, height := "70px", color.white, marginLeft.px(18),
+      fileFolderSwitch,
       newNodeInput,
       transferring.withTransferWaiter("white") {
         _ =>
           div()
-      }
+      },
+      Button(_.cls := "purple", _.width.px(45), _.marginLeft.px(10), _.onClick --> {_ => applyCreateNode})("OK")
     )
 
   val confirmationDiv: Var[Option[Div]] = Var(None)
@@ -181,7 +188,7 @@ class TreeNodePanel:
       message,
       ButtonGroup(_.label := "OMSControl")(
         Button(_.appearance.outlined, _.variant.neutral, _.cls := "buttonWhite", _.onClick --> { _ => closeMultiTool })("Cancel"),
-        Button(_.variant.danger,_.onClick --> { _ => todo() })(okText)
+        Button(_.variant.danger, _.onClick --> { _ => todo() })(okText)
       )
     )
 
@@ -205,7 +212,7 @@ class TreeNodePanel:
         confirmationDiv.set:
           Some:
             confirmation(s"${existing.size} files have already the same name. Overwrite them?", "Overwrite", () =>
-              api.copyFiles(selectedFiles.map(toTarget(target)), overwrite = true).foreach: b =>
+              api.copyFiles(selectedFiles.map(toTarget(target)), overwrite = true).foreach: _ =>
                 refresh
                 closeMultiTool
             )
@@ -238,7 +245,7 @@ class TreeNodePanel:
       Some:
         val selectedFiles = treeNodeManager.selected.now()
 
-        def toTarget(target: SafePath)(p: SafePath) = p -> (target ++ p.name)
+        
 
         confirmation(s"${selectedFiles.size} files copied. Browse to the target folder and press Paste", "Paste", () =>
           val target = treeNodeManager.directory.now()
@@ -276,7 +283,7 @@ class TreeNodePanel:
               Some(
                 confirmationWithMessage(messageInput, "Commit",
                   () =>
-                    val target = treeNodeManager.directory.now()
+                    treeNodeManager.directory.now()
                     val commitMsg = messageInput.ref.value
                     if !commitMsg.isEmpty
                     then
@@ -452,10 +459,7 @@ class TreeNodePanel:
           }, onClick --> { _ =>
             plusFile.update(pf =>
               if !pf
-              then {
-                newNode.set("")
-                focused.set(true)
-              }
+              then newNode.set("")
               !pf
             )
           }),
@@ -463,7 +467,7 @@ class TreeNodePanel:
       },
       div(
         marginTop := "50", flexRow, alignItems.center,
-        opacity <-- plusFile.signal.map { pf => if pf then 0.5 else 1 },
+        opacity <-- plusFile.signal.map { pf => if pf then 0.1 else 1 },
         child <--
           gitFolder.signal.map: gf =>
             if gf
@@ -502,7 +506,7 @@ class TreeNodePanel:
           case None => multiTool.signal.map(_ != MultiTool.Off).expand(copyOrTrashTool)
       ,
       plusFile.toObservable --> Observer[Boolean]: v =>
-        if !v then directoryToggle.toggled.set(false)
+        if !v then isFolder.set(false)
     )
 
   def downloadFile(safePath: SafePath, hash: Boolean)(using api: ServerAPI, basePath: BasePath) =
@@ -534,6 +538,7 @@ class TreeNodePanel:
     treeNodeManager.resetFileFinder
     fileToolBar.searchValue.set("")
     fileToolBar.focused.set(false)
+    fileToolBar.filterOpen.set(false)
 
   private def treeView(using panels: Panels, pluginServices: PluginServices, api: ServerAPI, basePath: BasePath, plugins: GUIPlugins, notificationAPI: NotificationService): Div =
     val size = Var(100)
@@ -641,7 +646,7 @@ class TreeNodePanel:
         span(
           flexDirection.row, alignItems.center,
           cls := "close-button close-button-tab bi-x", color.white, marginLeft := "5px",
-          onClick --> { e => panels.treeNodePanel.clearCurrentErrorView }
+          onClick --> { _ => panels.treeNodePanel.clearCurrentErrorView }
         )
       )
 
@@ -740,9 +745,16 @@ class TreeNodePanel:
         case _ => ""
 
     def render(using panels: Panels, api: ServerAPI, basePath: BasePath, plugins: GUIPlugins, pluginServices: PluginServices, notificationAPI: NotificationService): HtmlElement =
+      val hovered = Var(false)
       div(display.flex, flexDirection.column,
-        div(display.flex, alignItems.center, lineHeight := "30px",
-          backgroundColor <-- treeNodeManager.selected.signal.map { s => if (isSelected(s)) toolBoxColor else "" },
+        onMouseOver --> { _ => hovered.set(true) },
+        onMouseLeave --> { _ => hovered.set(false) },
+          div(display.flex, alignItems.center, lineHeight := "30px",
+          backgroundColor <-- treeNodeManager.selected.signal.combineWith(hovered.signal).map { case (s, h) =>
+            if (isSelected(s)) "#795c85"
+            else if (h) "#778899"
+            else ""
+          },
           dropPairs,
           onDragStart --> { e =>
             e.dataTransfer.setData("text/plain", "nothing") //  FIREFOX TRICK
@@ -761,8 +773,8 @@ class TreeNodePanel:
             cls := s"file1 ${gitDivStatus(tn)}", fileClick(todo), draggable := true
           ),
           child <-- multiTool.signal.map:
-            case On=> div()
-            case _=> i(timeOrSize(tn), cls := "file2")
+            case On => div()
+            case _ => i(timeOrSize(tn), cls := "file2")
           ,
           child <--
             multiTool.signal.map:

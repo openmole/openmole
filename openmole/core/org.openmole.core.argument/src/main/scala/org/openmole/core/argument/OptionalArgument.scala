@@ -1,7 +1,7 @@
 package org.openmole.core.argument
 
 import org.openmole.core.exception.UserBadDataError
-import org.openmole.tool.types.{ToDouble, TypeConverter}
+import org.openmole.tool.types.TypeConverter
 
 trait LowPriorityOptionalArgumentImplicit:
   given [T]: Conversion[T, OptionalArgument[T]] = v => OptionalArgument(v)

@@ -17,7 +17,6 @@
 
 package org.openmole.plugin.domain.collection
 
-import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
 import org.openmole.plugin.domain.modifier.*
 

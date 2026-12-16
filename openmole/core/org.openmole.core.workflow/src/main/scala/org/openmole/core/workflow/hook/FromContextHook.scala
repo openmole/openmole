@@ -1,6 +1,5 @@
 package org.openmole.core.workflow.hook
 
-import monocle.macros._
 import org.openmole.core.context._
 import org.openmole.core.argument._
 import org.openmole.core.fileservice.FileService
@@ -8,7 +7,6 @@ import org.openmole.core.preference.Preference
 import org.openmole.core.serializer.SerializerService
 import org.openmole.core.threadprovider.ThreadProvider
 import org.openmole.core.setter._
-import org.openmole.core.workflow.validation
 import org.openmole.core.workflow.validation.ValidateHook
 import org.openmole.core.workspace.{ TmpDirectory, Workspace }
 import org.openmole.tool.cache.KeyValueCache

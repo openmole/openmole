@@ -1,21 +1,15 @@
 package org.openmole.core.format
 
 import io.circe.*
-import io.circe.parser.*
 import io.circe.syntax.*
-import org.json4s.JArray
 import org.openmole.core.context.Variable
-import org.openmole.core.script.Imports.*
 import org.openmole.core.format.*
 import org.openmole.core.script.*
-import org.openmole.core.json.*
-import org.openmole.core.exception.*
 import org.openmole.core.argument.*
 import org.openmole.core.timeservice.TimeService
 import org.openmole.core.workspace.*
-import org.openmole.tool.stream.{StringInputStream, inputStreamSequence}
 
-import java.io.{PrintStream, SequenceInputStream}
+import java.io.PrintStream
 
 
 object OMROutputFormat:
@@ -55,10 +49,7 @@ object OMROutputFormat:
     omrFile: File,
     content: OutputContent,
     method: M)(using methodData: MethodMetaData[M], scriptData: ScriptSourceData): FromContext[Unit] =
-    FromContext: p =>
-      import p.*
-      import org.json4s.*
-      import executionContext.tmpDirectory
+    FromContext: _ =>
       import executionContext.timeService
 
       given Encoder[M] = methodData.encoder
@@ -75,7 +66,7 @@ object OMROutputFormat:
 
       def script =
         scriptData match
-          case data: ScriptSourceData.ScriptData =>
+          case _: ScriptSourceData.ScriptData =>
             val scriptContent = ScriptSourceData.scriptContent(scriptData)
             val imports = ScriptSourceData.imports(scriptData)
             Some(OMRFormat.Script(scriptContent, imports))

@@ -83,7 +83,7 @@ object Mapped:
 
   def noFile(mapped: Vector[Mapped[?]]) =
     mapped.flatMap:
-      case Mapped(Val.caseFile(v), _) => Seq[ Mapped[?]]()
+      case Mapped(Val.caseFile(_), _) => Seq[ Mapped[?]]()
       case m                          => Seq(m)
 
   @implicitNotFound("To map on a Val of type File, you must provide a file name or path: v mapped \"file.txt\"")

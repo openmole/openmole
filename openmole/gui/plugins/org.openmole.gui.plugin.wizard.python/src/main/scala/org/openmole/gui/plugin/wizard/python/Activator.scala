@@ -20,7 +20,6 @@ package org.openmole.gui.plugin.wizard.python
 import org.openmole.gui.server.ext.*
 import org.osgi.framework.{BundleActivator, BundleContext}
 
-import scala.concurrent.ExecutionContext.Implicits.global
 
 class Activator extends BundleActivator:
 

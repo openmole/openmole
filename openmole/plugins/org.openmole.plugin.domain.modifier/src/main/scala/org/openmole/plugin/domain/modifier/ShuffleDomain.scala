@@ -16,9 +16,7 @@
  */
 package org.openmole.plugin.domain.modifier
 
-import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
-import org.openmole.core.workflow.domain
 import org.openmole.tool.random._
 
 object ShuffleDomain {

@@ -18,7 +18,7 @@
 package org.openmole.tool.hash
 
 import scala.util.hashing.MurmurHash3
-import java.io.{File, FileInputStream, InputStream}
+import java.io.{File, InputStream}
 import java.security.MessageDigest
 import org.openmole.tool.stream.*
 import org.openmole.tool.file.*

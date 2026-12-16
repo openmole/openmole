@@ -21,7 +21,7 @@ import org.openmole.core.pluginregistry.PluginRegistry
 import org.openmole.core.preference.PreferenceLocation
 import org.openmole.core.replication.ReplicaCatalog
 import org.openmole.plugin.environment.batch.environment.BatchEnvironment
-import org.openmole.plugin.environment.batch.storage.{ StorageInterface, StorageService, StorageSpace }
+import org.openmole.plugin.environment.batch.storage.{ StorageService, StorageSpace }
 import org.osgi.framework.{ BundleActivator, BundleContext }
 
 class Activator extends BundleActivator {

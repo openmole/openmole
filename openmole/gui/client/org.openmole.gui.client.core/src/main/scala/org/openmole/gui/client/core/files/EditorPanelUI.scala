@@ -1,28 +1,16 @@
 package org.openmole.gui.client.core.files
 
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.client.ext.FileExtension.*
 
 import scala.scalajs.js
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 
-import scala.scalajs.js.JSConverters.*
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.tool.OMTags
-import org.scalajs.dom.raw.Event
-import org.openmole.gui.client.tool.bootstrapnative.Popup.{ClickPopup, HoverPopup, Manual, PopupPosition}
 import com.raquo.laminar.api.L.*
-import com.raquo.laminar.nodes.ReactiveElement
-import org.openmole.gui.client.tool.Component
 import org.openmole.gui.shared.data
-import org.scalajs.dom.MouseEvent
-import org.openmole.gui.client.tool.bootstrapnative.Tools.MyPopoverBuilder
 
-import scala.scalajs.js.timers.*
 import scala.scalajs.js.annotation.JSImport
 import org.openmole.gui.client.core.Panels
 import org.openmole.gui.client.tool
-import org.openmole.gui.client.tool.bootstrapnative.Popup
 
 /*
  * Copyright (C) 07/04/15 // mathieu.leclaire@openmole.org

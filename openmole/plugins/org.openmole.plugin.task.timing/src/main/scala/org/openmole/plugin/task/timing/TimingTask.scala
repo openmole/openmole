@@ -2,11 +2,9 @@ package org.openmole.plugin.task.timing
 
 import monocle.Focus
 import org.openmole.core.context.Val
-import org.openmole.core.argument.FromContext
 import org.openmole.core.setter.*
 import org.openmole.core.workflow.task.*
 import org.openmole.core.workflow.dsl.*
-import org.openmole.core.workflow.validation.ValidateTask
 
 object TimingTask:
 
@@ -36,7 +34,7 @@ case class TimingTask(
 
   override def apply(taskExecutionBuildContext: TaskExecutionBuildContext) =
     val taskExecution = task(taskExecutionBuildContext)
-    val taskExecutionInfo = TaskExecutionInfo(task)
+    TaskExecutionInfo(task)
     TaskExecution:  p =>
       import p.*
       val starttime = System.currentTimeMillis()

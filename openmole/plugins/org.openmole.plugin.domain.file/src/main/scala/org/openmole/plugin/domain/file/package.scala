@@ -22,7 +22,6 @@ import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 import cats.implicits.*
 import org.openmole.core.exception.UserBadDataError
-import org.openmole.core.argument.OptionalArgument
 
 package object file:
 

@@ -1,6 +1,5 @@
 package org.openmole.core.workspace
 
-import java.util.UUID
 
 import org.openmole.core.workspace.Workspace._
 import org.openmole.tool.file._

@@ -201,7 +201,7 @@ object ContainerTask:
     val installedImage =
       cacheDirectory.withLockInDirectory:
         TmpDirectory.withTmpDir: tmpDirectory =>
-          val containerDirectory = tmpDirectory / "fs"
+          tmpDirectory / "fs"
           val singularityImageFile = cacheDirectory / "image.sif"
 
           if noCache then serializedSingularityImage.delete

@@ -69,7 +69,7 @@ object ExternalTask:
    * @return
    */
   inline def apply(className: String)(inline fromContext: Parameters => Context)(using sourcecode.Name, DefinitionScope): ExternalTask =
-    build(className): bp =>
+    build(className): _ =>
       (fromContext, None)
 
   inline def build(className: String)(inline fromContext: BuildFunction)(using sourcecode.Name, DefinitionScope): ExternalTask =

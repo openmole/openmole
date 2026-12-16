@@ -29,7 +29,6 @@ import org.openmole.tool.logger.JavaLogger
 import squants.time.TimeConversions._
 
 import scala.annotation.tailrec
-import scala.concurrent.Await
 import scala.util.{ Success, Try }
 
 object ReplicaCatalog extends JavaLogger {

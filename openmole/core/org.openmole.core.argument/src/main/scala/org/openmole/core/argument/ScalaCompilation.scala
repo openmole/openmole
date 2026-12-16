@@ -23,7 +23,6 @@ import org.openmole.core.exception.*
 import org.openmole.core.fileservice.FileService
 import org.openmole.core.pluginmanager.*
 import org.openmole.core.script.CodePackage
-import org.openmole.tool.types.TypeTool.*
 import org.openmole.core.workspace.TmpDirectory
 import org.openmole.tool.cache.*
 import org.openmole.tool.random.*

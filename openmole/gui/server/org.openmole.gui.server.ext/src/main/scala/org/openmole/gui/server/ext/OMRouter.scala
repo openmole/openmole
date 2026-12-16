@@ -4,8 +4,6 @@ package org.openmole.gui.server.ext
 import cats.effect.IO
 import org.http4s.HttpRoutes
 
-import scala.reflect.ClassTag
-import java.nio.ByteBuffer
 
 /*
  * Copyright (C) 30/11/16 // mathieu.leclaire@openmole.org

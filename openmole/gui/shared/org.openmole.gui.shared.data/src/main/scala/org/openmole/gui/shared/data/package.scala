@@ -22,12 +22,9 @@ import io.circe.generic.auto.*
 import org.openmole.core.exception.UserBadDataError
 import org.openmole.gui.shared.data
 
-import scala.deriving.Mirror
 import scala.reflect.ClassTag
 import java.io.{PrintWriter, StringWriter}
 import scala.collection.immutable.ArraySeq
-import scala.scalajs.js.annotation.JSExport
-import org.openmole.gui.shared.data.SafePath.*
 
 
 object ServerFileSystemContext:

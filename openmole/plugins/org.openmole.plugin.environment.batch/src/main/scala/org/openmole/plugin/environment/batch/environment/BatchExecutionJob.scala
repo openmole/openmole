@@ -26,8 +26,6 @@ import org.openmole.core.workflow.job.JobGroup
 import org.openmole.core.workspace.TmpDirectory
 import org.openmole.plugin.environment.batch.environment.JobStore.StoredJob
 import org.openmole.tool.bytecode.*
-import org.openmole.tool.cache.KeyValueCache
-import org.openmole.tool.file.*
 import org.openmole.tool.osgi.*
 
 import java.io.File

@@ -3,8 +3,6 @@ package org.openmole.gui.client.core.files
 
 import org.openmole.gui.shared.data.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
-import org.openmole.gui.client.tool.nouislider
-import org.openmole.gui.client.tool.nouislider.NoUISliderImplicits.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import com.raquo.laminar.api.L.*
@@ -13,8 +11,6 @@ import org.openmole.gui.client.core.Panels
 import org.openmole.gui.client.core.files.TabContent.TabData
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.core.CoreUtils
-import org.openmole.gui.shared.data.GUIVariable.ValueType
-import org.openmole.gui.shared.data.GUIVariable.ValueType.unwrap
 import org.openmole.gui.client.tool.OMTags.btn_purple
 import org.openmole.gui.client.core.Waiter
 import org.openmole.gui.client.tool.Component
@@ -113,7 +109,7 @@ object PlotContent:
 
               //We only keep data of dimension 0 or 1
               PlotView(fcd, resPlot)
-            case ms: MetadataState =>
+            case _: MetadataState =>
 //              val metadataHistory =
 //                div(
 //                  child <--

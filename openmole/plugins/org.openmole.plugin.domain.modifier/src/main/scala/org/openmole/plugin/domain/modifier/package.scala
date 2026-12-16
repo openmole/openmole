@@ -19,7 +19,6 @@ package org.openmole.plugin.domain
 
 import java.io.File
 import java.nio.file.Path
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 
 package object modifier:

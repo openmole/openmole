@@ -19,7 +19,6 @@ package org.openmole.core
 
 import java.util.zip.GZIPInputStream
 import org.openmole.tool.file.*
-import org.openmole.tool.archive.*
 import org.openmole.core.context.*
 import org.openmole.core.argument.*
 import org.openmole.core.fileservice.FileService

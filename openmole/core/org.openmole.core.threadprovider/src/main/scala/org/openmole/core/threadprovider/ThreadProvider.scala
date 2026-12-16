@@ -3,7 +3,6 @@ package org.openmole.core.threadprovider
 import java.util.UUID
 import java.util.concurrent._
 
-import org.openmole.core.preference._
 import org.openmole.tool.collection._
 import cats.effect.unsafe.IORuntime
 import scala.concurrent.ExecutionContext

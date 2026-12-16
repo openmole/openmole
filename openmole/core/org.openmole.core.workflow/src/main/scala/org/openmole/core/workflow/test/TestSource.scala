@@ -20,7 +20,6 @@ import org.openmole.core.context.Context
 import org.openmole.core.argument.FromContext
 import org.openmole.core.setter.{ InfoConfig, InputOutputBuilder, InputOutputConfig }
 import org.openmole.core.workflow.mole.{ MoleExecutionContext, Source }
-import org.openmole.core.workflow.test.Stubs._
 import monocle.Focus
 
 object TestSource {

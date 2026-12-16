@@ -1,18 +1,12 @@
 package org.openmole.gui.client.core.files
 
 
-import org.openmole.gui.client.core.{ExecutionPanel, Panels, Waiter}
-import org.openmole.gui.shared.data.*
+import org.openmole.gui.client.core.{ExecutionPanel, Panels}
 import org.openmole.gui.shared.data.*
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.api.features.unitArrows
 import org.openmole.gui.client.core.files.TabContent.TabData
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.tool.ace.Editor
-import org.openmole.gui.client.tool.{Component, OMTags}
-import org.openmole.gui.shared.api.*
-import org.openmole.gui.shared.data.ErrorData.stackTrace
-import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import io.github.nguyenyou.webawesome.laminar.*
 import scala.concurrent.ExecutionContext.Implicits.global
 
@@ -26,7 +20,6 @@ object OMSContent:
     lazy val controlElement =
       val compileDisabled = Var(false)
 
-      import scala.concurrent.duration._
 
       ButtonGroup(_.label := "OMSControl")(
         Button(

@@ -17,37 +17,25 @@
 
 package org.openmole.core.serializer
 
-import com.thoughtworks.xstream.XStream
 
 import java.io.File
-import java.io.FileInputStream
 import java.io.InputStream
 import java.io.OutputStream
 import com.thoughtworks.xstream.XStream
-import com.thoughtworks.xstream.core.{Caching, ClassLoaderReference, DefaultConverterLookup}
+import com.thoughtworks.xstream.core.{ClassLoaderReference, DefaultConverterLookup}
 import com.thoughtworks.xstream.converters.{Converter, ConverterRegistry}
-import com.thoughtworks.xstream.io.json.*
 import com.thoughtworks.xstream.mapper.Mapper
 import com.thoughtworks.xstream.security.*
 import com.thoughtworks.xstream.io.binary.BinaryStreamDriver
 import org.openmole.tool.file.*
-import org.openmole.core.serializer.converter.*
 
-import java.util.concurrent.locks.{ReadWriteLock, ReentrantReadWriteLock}
 import org.openmole.core.fileservice.FileService
-import org.openmole.core.workspace.{TmpDirectory, Workspace}
-import org.openmole.tool.logger.JavaLogger
-import org.openmole.tool.stream
+import org.openmole.core.workspace.TmpDirectory
 import org.openmole.tool.archive.*
-import org.openmole.tool.lock.*
 import org.openmole.tool.cache.*
 
-import collection.mutable.ListBuffer
 import org.openmole.core.serializer.file.{FileInjection, FileSerialisation, FileWithGCConverter}
-import org.openmole.core.exception.InternalProcessingError
-import org.openmole.core.fileservice.FileService.FileWithGC
 import org.openmole.core.pluginmanager.PluginManager
-import org.openmole.core.workspace
 
 import scala.util.NotGiven
 

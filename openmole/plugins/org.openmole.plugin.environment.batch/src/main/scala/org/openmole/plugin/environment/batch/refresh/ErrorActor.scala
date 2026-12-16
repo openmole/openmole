@@ -3,9 +3,9 @@ package org.openmole.plugin.environment.batch.refresh
 import java.io.FileNotFoundException
 
 import gridscale.authentication.AuthenticationException
-import org.openmole.core.exception.{ InternalProcessingError, UserBadDataError }
+import org.openmole.core.exception.UserBadDataError
 import org.openmole.core.workflow.execution.Environment
-import org.openmole.plugin.environment.batch.environment.{ BatchEnvironment, BatchExecutionJob, FailedJobExecution, AccessControl }
+import org.openmole.plugin.environment.batch.environment.{ BatchEnvironment, BatchExecutionJob, FailedJobExecution }
 import org.openmole.tool.logger._
 
 object ErrorActor {

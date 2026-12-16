@@ -24,7 +24,6 @@ import shapeless3.typeable.{ TypeCase, Typeable }
 
 import scala.annotation.tailrec
 import scala.reflect.*
-import izumi.reflect.{TagK}
 import izumi.reflect.macrortti.LightTypeTag
 
 trait LowPriorityValTag:

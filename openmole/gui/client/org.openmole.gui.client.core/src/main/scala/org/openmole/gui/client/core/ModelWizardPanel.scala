@@ -17,20 +17,16 @@ package org.openmole.gui.client.core
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.gui.client.core.files.*
 import org.openmole.gui.shared.data.*
-import org.scalajs.dom.html.TextArea
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import org.openmole.gui.client.ext.*
 import com.raquo.laminar.api.L.*
 import Waiter.*
 import org.openmole.gui.client.ext.*
 import org.openmole.gui.client.ext.wizard.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.tool.{Component, OMTags, TagBadge}
-import org.openmole.gui.shared.api.*
-import org.openmole.gui.client.tool.bootstrapnative.Selector.Options
+import org.openmole.gui.client.tool.Tools.*
 
 import scala.concurrent.Future
 
@@ -123,7 +119,7 @@ object ModelWizardPanel:
             div(
               child <--
                 uploadDirectorySwitch.checked.signal.map: directory =>
-                  OMTags.omFileInput(fInput =>
+                  ClientUtil.fileInput(fInput =>
                     if fInput.ref.files.length > 0
                     then uploadAndParse(tmpDirectory, fInput).andThen { _ => fInput.ref.value = "" },
                     directory = directory
@@ -136,7 +132,7 @@ object ModelWizardPanel:
                       div(mmd.files.map(p => p._1.mkString).mkString(", "), btn_primary, cls := " badgeUploadModel"),
                       successDiv
                     )
-                  case x: Any => div("Upload", btn_primary, cls := "badgeUploadModel")
+                  case _: Any => div("Upload", btn_primary, cls := "badgeUploadModel")
               )
             )
       )
@@ -156,8 +152,7 @@ object ModelWizardPanel:
       val defaultPrototype = PrototypeData(variableName, PrototypeData.Double, "0.0", Some(param))
       (mmd.data.inputs ++ mmd.data.outputs).find(p => p.name == variableName).getOrElse(defaultPrototype)
 
-    def browseToPath(safePath: SafePath)(using panels: Panels) =
-      a(safePath.path.mkString, onClick --> { _ => panels.treeNodePanel.treeNodeManager.switch(safePath.parent)})
+    
 
     def buildTask(directory: SafePath, tmpDirectory: SafePath, mmd: Option[ParsedModelMetadata])(using panels: Panels): Future[Unit] =
       mmd match

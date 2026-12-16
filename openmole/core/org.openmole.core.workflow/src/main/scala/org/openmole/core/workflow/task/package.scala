@@ -17,7 +17,6 @@
 
 package org.openmole.core.workflow.task
 
-import org.openmole.core.workflow.mole._
 import monocle.Focus
 
 import org.openmole.core.context._

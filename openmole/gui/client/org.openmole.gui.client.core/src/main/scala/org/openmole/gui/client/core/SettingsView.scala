@@ -2,17 +2,14 @@ package org.openmole.gui.client.core
 
 
 import scala.concurrent.ExecutionContext.Implicits.global
-import org.scalajs.dom
-import org.openmole.gui.client.ext.ClientUtil.*
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
 import org.openmole.gui.client.ext.*
-import org.openmole.gui.client.core.files.{FileDisplayer, FileToolBox}
+import org.openmole.gui.client.core.files.FileToolBox
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.api.features.unitArrows
 import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
 
-import scala.scalajs.js.timers
 
 /*
  * Copyright (C) 07/11/16 // mathieu.leclaire@openmole.org

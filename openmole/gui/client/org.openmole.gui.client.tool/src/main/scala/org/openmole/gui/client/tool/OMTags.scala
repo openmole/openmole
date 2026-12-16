@@ -1,10 +1,8 @@
 package org.openmole.gui.client.tool
 
-import org.scalajs.dom.raw._
 import org.openmole.gui.client.tool.bootstrapnative.bsn._
 import com.raquo.laminar.api.L
 import com.raquo.laminar.api.L._
-import com.raquo.laminar.codecs.*
 
 /*
  * Copyright (C) 02/09/15 // mathieu.leclaire@openmole.org
@@ -108,25 +106,3 @@ object OMTags:
 
   def glyphSpan(glyCA: HESetters, linkName: String = "", todo: => Unit = () => {}): HtmlElement =
     span(cursor := "pointer", glyCA, linkName, onClick --> (_ => todo))
-
-  def uploadButton(todo: Input => Unit): HtmlElement = {
-    span(
-      cls := "btn-file",
-      cursor.pointer,
-      idAttr := "success-like",
-      glyphSpan(glyph_upload),
-      fileInput(todo).amend(multiple := true)
-    )
-  }
-
-  val webkitdirectory = new HtmlAttr[Boolean]("webkitdirectory", BooleanAsAttrPresenceCodec)
-  val mozdirectory = new HtmlAttr[Boolean]("mozdirectory", BooleanAsAttrPresenceCodec)
-
-  def omFileInput(todo: Input => Unit, directory: Boolean = false) =
-    fileInput(todo).amend(L.multiple := true,
-      if directory
-      then Seq(
-        webkitdirectory := true,
-        mozdirectory := true)
-      else emptyMod
-    )

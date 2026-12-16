@@ -18,7 +18,6 @@
 package org.openmole.core.workflow.domain
 
 import org.openmole.core.argument.*
-import org.openmole.core.keyword.*
 import scala.annotation.implicitNotFound
 
 /**

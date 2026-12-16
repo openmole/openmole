@@ -18,14 +18,13 @@
 package org.openmole.plugin.domain.modifier
 
 import org.openmole.core.highlight.HighLight
-import org.openmole.core.pluginregistry.{ PluginInfo, PluginRegistry }
+import org.openmole.core.pluginregistry.PluginRegistry
 import org.osgi.framework._
 
 class Activator extends BundleActivator {
   override def stop(context: BundleContext): Unit = PluginRegistry.unregister(this)
 
   override def start(context: BundleContext): Unit = {
-    import org.openmole.core.highlight.HighLight._
 
     val highLight: Vector[HighLight] =
       Vector()

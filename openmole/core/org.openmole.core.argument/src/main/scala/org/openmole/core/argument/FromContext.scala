@@ -26,7 +26,6 @@ import org.openmole.tool.file.*
 import org.openmole.core.fileservice.FileService
 import org.openmole.core.workspace.TmpDirectory
 
-import scala.annotation.tailrec
 
 import cats.*
 import cats.implicits.*

@@ -17,7 +17,6 @@
 
 package org.openmole.plugin.environment.batch.environment
 
-import org.openmole.plugin.environment.batch.storage._
 import org.openmole.core.communication.message._
 
 case class SerializedJob(

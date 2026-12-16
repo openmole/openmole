@@ -6,7 +6,6 @@ import org.openmole.core.dsl.*
 import org.openmole.core.argument.*
 import org.openmole.core.setter.*
 import org.openmole.core.workflow.hook.{Hook, HookExecutionContext}
-import org.openmole.core.workflow.mole.*
 import org.openmole.core.workflow.validation.*
 
 import scala.annotation.implicitNotFound

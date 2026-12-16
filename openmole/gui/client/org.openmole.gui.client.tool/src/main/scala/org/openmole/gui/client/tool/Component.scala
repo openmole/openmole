@@ -2,7 +2,6 @@ package org.openmole.gui.client.tool
 
 import com.raquo.laminar.api.L
 import com.raquo.laminar.api.L.*
-import com.raquo.laminar.nodes.ReactiveElement.isActive
 import com.raquo.laminar.api.features.unitArrows
 import org.openmole.gui.client.tool.bootstrapnative.bsn.{btn_secondary_string, btn_success_string}
 
@@ -37,7 +36,6 @@ object Component:
 
   case class ExclusiveButtons(buttons: Seq[String], activeStateClass: String, unactiveStateClass: String, selected: Var[Int]):
 
-    import bootstrapnative.*
 
     lazy val element =
       div(

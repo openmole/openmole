@@ -18,7 +18,6 @@
 package org.openmole.gui.client.ext
 
 import com.raquo.laminar.api.L.*
-import org.openmole.gui.shared.api.*
 import org.openmole.gui.shared.data.*
 
 import scala.concurrent.Future

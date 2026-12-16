@@ -35,7 +35,7 @@ package object egi extends JavaLogger {
         case h :: tail =>
           try f(h)
           catch
-            case t: Throwable => findWorking0(tail)
+            case _: Throwable => findWorking0(tail)
 
     try findWorking0(servers.toList)
     catch

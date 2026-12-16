@@ -1,6 +1,5 @@
 package org.openmole.plugin.domain.bounds
 
-import org.openmole.core.dsl.*
 import org.openmole.core.dsl.extension.*
 
 import org.openmole.core.argument.*

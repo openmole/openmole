@@ -20,16 +20,14 @@ package org.openmole.core.workflow.transition
 import cats.implicits.*
 import org.openmole.core.context.*
 import org.openmole.core.exception.{InternalProcessingError, UserBadDataError}
-import org.openmole.core.argument.{Condition, Validate}
+import org.openmole.core.argument.Condition
 import org.openmole.core.workflow.mole.MoleExecution.{AggregationTransitionRegistryRecord, SubMoleExecutionState}
 import org.openmole.core.workflow.mole.MoleExecutionMessage.PerformTransition
 import org.openmole.core.workflow.mole.*
 import org.openmole.core.workflow.task.*
-import org.openmole.core.workflow.validation.TypeUtil.*
 import org.openmole.core.workflow.validation.*
 
-import scala.collection.mutable
-import scala.collection.mutable.{ArrayBuffer, HashSet, ListBuffer}
+import scala.collection.mutable.{HashSet, ListBuffer}
 import scala.util.{Failure, Success, Try}
 
 object Transition {
@@ -223,7 +221,7 @@ object ExplorationTransition {
 
   def submitIn(transition: Transition, condition: Condition, context: Context, ticket: Ticket, samples: CompactedSampleList, subMole: SubMoleExecutionState, executionContext: MoleExecutionContext) = {
     val moleExecution = subMole.moleExecution
-    val mole = moleExecution.mole
+    moleExecution.mole
     val (typedFactors, outputs) = factors(transition.start, moleExecution)
     val factorVals = typedFactors.map { f => Val.copyWithType(f, ValType.fromArrayUnsecure(f.`type`)) }
 
@@ -292,7 +290,7 @@ object AggregationTransition {
     val vals = aggregatedOutputs(moleExecution, transition)
 
     val resultValues = results.values.value
-    val size = resultValues.size
+    resultValues.size
 
     def resultsArrays = (resultValues zip results.ids.value).sortBy(_._2).map(_._1).transpose
 
@@ -365,7 +363,7 @@ class AggregationTransition(val start: MoleCapsule, val end: TransitionSlot, val
     MoleExecutionMessage.PerformTransition(subMole) { subMoleState =>
       import executionContext.services._
       val moleExecution = subMoleState.moleExecution
-      val mole = moleExecution.mole
+      moleExecution.mole
       val parentTicket = ticket.parent.getOrElse(throw new UserBadDataError("Aggregation transition should take place after an exploration."))
 
       if ( /*!subMole.canceled && */ !AggregationTransition.hasBeenPerformed(this, subMoleState, parentTicket)) {

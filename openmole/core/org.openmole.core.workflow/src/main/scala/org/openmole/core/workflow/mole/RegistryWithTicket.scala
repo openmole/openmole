@@ -17,7 +17,6 @@
 
 package org.openmole.core.workflow.mole
 
-import org.openmole.core.workflow.dsl.*
 import org.openmole.core.workflow.mole.*
 
 import scala.collection.mutable

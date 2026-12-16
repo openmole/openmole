@@ -20,33 +20,23 @@ package org.openmole.core.compiler
 import org.openmole.core.compiler
 
 import java.net.URLClassLoader
-import java.util
-import java.util.UUID
-import javax.script.*
-import org.openmole.core.exception.*
 import org.openmole.core.pluginmanager.*
 import org.osgi.framework.Bundle
 
-import scala.annotation.tailrec
 //import scala.reflect.internal.util.{ NoPosition, Position }
 //import scala.tools.nsc._
 //import scala.tools.nsc.reporters._
-import scala.concurrent._
 //import scala.tools.nsc.interpreter._
 import org.openmole.core.fileservice.FileService
 import org.openmole.core.workspace.TmpDirectory
 
 //import scala.tools.nsc.io.AbstractFile
-import org.openmole.tool.osgi._
 import org.openmole.tool.file._
 import java.io.{ File => JFile }
 
 import scala.reflect.ClassTag
 //import scala.tools.nsc
 //import scala.tools.nsc.interpreter.shell.{ ReplReporterImpl, ShellConfig }
-import monocle.macros._
-import org.openmole.tool.outputredirection.OutputRedirection
-import dotty.tools.dotc.semanticdb.Diagnostic.Severity
 import dotty.tools.repl.OpenMOLEReplDriver
 
 object Interpreter {
@@ -182,7 +172,6 @@ class Interpreter(val driver: OpenMOLEReplDriver, val classDirectory: java.io.Fi
 
   def dottyCompile(code: String, state: OpenMOLEReplDriver.CompilerState = initialState) =
      synchronized {
-      import dotty.tools.dotc.reporting.Diagnostic._
 
       val compiled = driver.justCompile(code, state)
 
@@ -201,8 +190,7 @@ class Interpreter(val driver: OpenMOLEReplDriver, val classDirectory: java.io.Fi
 
     def getResult(state: dotty.tools.repl.State): Any =
       //(1 to (state.valIndex + 4)).map(i => scala.util.Try(resultClass(state, Some(i)).getDeclaredMethods.toList)).map(println)
-      val compiledState =
-        c.compiled match
+      c.compiled match
           case Left((_, state)) => state
           case Right((_, state)) => state
 

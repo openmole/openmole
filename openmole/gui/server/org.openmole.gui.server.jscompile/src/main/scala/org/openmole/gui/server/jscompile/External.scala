@@ -2,9 +2,8 @@ package org.openmole.gui.server.jscompile
 
 import org.openmole.core.exception.InternalProcessingError
 
-import java.io.{File, InputStream}
-import scala.sys.process.{BasicIO, Process, ProcessLogger}
-import org.openmole.tool.file.*
+import java.io.File
+import scala.sys.process.{Process, ProcessLogger}
 
 object External {
 

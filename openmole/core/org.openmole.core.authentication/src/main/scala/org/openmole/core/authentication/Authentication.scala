@@ -17,15 +17,10 @@
 
 package org.openmole.core.authentication
 
-import java.io.File
-import java.util.UUID
 
-import org.openmole.core.workspace.Workspace
-import org.openmole.tool.file.*
 import org.openmole.tool.logger.JavaLogger
 import io.circe.*
 
-import scala.util.{ Failure, Success, Try }
 
 object Authentication extends JavaLogger:
   def category[T](using m: Manifest[T]): String = s"${m.runtimeClass.getCanonicalName}.json"

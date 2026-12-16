@@ -18,7 +18,6 @@
 package org.openmole.core.project
 
 import org.openmole.core.compiler.*
-import org.openmole.core.pluginmanager.*
 import org.openmole.core.script.Imports.{SourceFile, Tree}
 import org.openmole.tool.file.*
 import monocle.function.all.*
@@ -78,7 +77,7 @@ object Project:
 
         val source = classContent.parse[Source].get
         val cls = source.stats.last.asInstanceOf[Defn.Object]
-        val lastStat = cls.templ.stats.last
+        cls.templ.stats.last
 
         def filterTermAndAddLazy(stat: Stat) =
           stat match 

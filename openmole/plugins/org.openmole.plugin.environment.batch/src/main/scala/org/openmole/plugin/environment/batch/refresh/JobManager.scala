@@ -21,10 +21,8 @@ import java.util.concurrent.TimeUnit
 import org.openmole.core.workflow.execution._
 import org.openmole.core.workflow.mole.MoleExecution.moleJobIsFinished
 import org.openmole.core.workflow.mole.{ MoleExecution, MoleExecutionMessage }
-import org.openmole.plugin.environment.batch.environment.BatchEnvironment.ExecutionJobRegistry
 import org.openmole.plugin.environment.batch.environment.JobStore.StoredJob
 import org.openmole.plugin.environment.batch.environment._
-import org.openmole.tool.logger.JavaLogger
 import org.openmole.tool.thread._
 import org.openmole.core.dsl.extension.Logger
 

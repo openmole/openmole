@@ -22,7 +22,6 @@ import org.openmole.core.argument.FromContext
 import org.openmole.core.workflow.domain._
 import org.openmole.core.workflow.dsl._
 import org.openmole.core.workflow.sampling._
-import org.openmole.plugin.domain.collection._
 import org.openmole.plugin.domain.modifier._
 import org.openmole.core.argument._
 

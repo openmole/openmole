@@ -1,29 +1,19 @@
 package org.openmole.gui.server.ext
 
-import java.io.FileOutputStream
 import java.nio.file.attribute.BasicFileAttributes
 import java.util.logging.Level
-import java.util.zip.ZipFile
-import scala.collection.JavaConverters.*
 import org.openmole.core.fileservice.*
-import org.openmole.core.highlight.HighLight
-import org.openmole.core.module
 import org.openmole.core.pluginmanager.*
 import org.openmole.core.serializer.SerializerService
-import org.openmole.core.services.Services
 import org.openmole.core.workspace.{TmpDirectory, Workspace}
 import org.openmole.gui.shared.data
 import org.openmole.gui.shared.data.*
 import org.openmole.tool.file.*
-import org.openmole.tool.logger.JavaLogger
 import org.openmole.gui.server.git.*
 import org.eclipse.jgit.api.Git
 
-import java.text.SimpleDateFormat
 import scala.annotation.tailrec
-import scala.io.{BufferedSource, Codec}
 import scala.util.{Failure, Success, Try}
-import collection.JavaConverters.*
 import scala.collection.mutable.ListBuffer
 
 
@@ -172,7 +162,7 @@ object utils:
             case None =>
               if f.isDirectory
               then
-                GitService.withGit(f, currentFile): git =>
+                GitService.withGit(f, currentFile): _ =>
                   GitStatus.Root
               else None
           fileToTreeNodeData(f, pluggedList, testPlugin = testPlugin, gitStatus = gitStatus, directorySize = directorySize)
@@ -332,7 +322,6 @@ object utils:
 
 
   def removePlugin(safePath: SafePath)(implicit workspace: Workspace): Unit = synchronized {
-    import org.openmole.core.module
     val file: File = safePathToFile(safePath)
     val bundle = PluginManager.bundle(file)
     bundle.foreach(PluginManager.remove)
@@ -345,7 +334,6 @@ object utils:
     import org.http4s.*
     import org.http4s.dsl.io.*
     import org.http4s.headers.*
-    import org.http4s.implicits.*
     import org.http4s.multipart.{Multipart, Part}
 
     def multipartContent(multipart: Multipart[IO], name: String, shouldBeFile: Boolean = false) =
@@ -442,7 +430,6 @@ object utils:
         .map { r => HTTP.setFileHeaders(exportFile, r, Some(exportName)) }
 
     def stackError(t: Throwable) =
-      import org.openmole.tool.logger.Prettifier.*
       import io.circe.*
       import io.circe.syntax.*
       import io.circe.generic.auto.*

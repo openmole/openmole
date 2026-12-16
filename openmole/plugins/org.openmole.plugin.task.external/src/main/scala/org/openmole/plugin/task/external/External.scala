@@ -20,7 +20,6 @@ package org.openmole.plugin.task.external
 import org.openmole.core.dsl._
 import org.openmole.core.dsl.`extension`._
 import org.openmole.core.workflow.task.InputOutputCheck
-import org.openmole.tool.system.OS
 
 object External:
   val PWD = Val[String]("PWD")
@@ -176,7 +175,6 @@ object External:
 
 
 
-import org.openmole.plugin.task.external.External._
 
 case class External(
   inputFiles:      Vector[External.InputFile]      = Vector.empty,

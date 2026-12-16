@@ -1,6 +1,5 @@
 package org.openmole.plugin.task
 
-import org.openmole.spatialsampling
 
 package object spatial {
 

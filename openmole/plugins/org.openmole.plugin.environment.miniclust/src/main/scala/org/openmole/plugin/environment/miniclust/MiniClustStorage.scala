@@ -4,7 +4,6 @@ import org.openmole.core.communication.storage.*
 import org.openmole.core.workspace.TmpDirectory
 import org.openmole.plugin.environment.batch.environment.*
 import org.openmole.tool.file.*
-import org.openmole.core.communication.message.*
 import org.openmole.plugin.environment.batch.environment.AccessControl.Priority
 import org.openmole.plugin.environment.batch.storage.*
 
@@ -47,8 +46,8 @@ object MiniClustStorage:
       dest.createLinkTo((FileTools.homeDirectory / nodeInputPath(src)).getAbsoluteFile)
 
 
-  private def exists(f: String)(using _root_.gridscale.miniclust.Miniclust) = _root_.gridscale.miniclust.exists(f)
-  private def remove(f: String)(using _root_.gridscale.miniclust.Miniclust) = _root_.gridscale.miniclust.rmFile(f)
+  
+  
   private def id(using mc: _root_.gridscale.miniclust.Miniclust) = s"${mc.minio.server}-${mc.bucket.name}"
 
   given HierarchicalStorageInterface[MiniClustStorage]:

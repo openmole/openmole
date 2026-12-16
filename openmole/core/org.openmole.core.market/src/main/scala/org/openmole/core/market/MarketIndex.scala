@@ -16,9 +16,6 @@
  */
 package org.openmole.core.market
 
-import org.openmole.core.buildinfo
-import org.openmole.core.preference.PreferenceLocation
-import org.openmole.core.workspace.Workspace
 
 
 case class MarketIndexEntry(name: String, archive: String, readme: Option[String], tags: Seq[String]):

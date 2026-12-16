@@ -7,7 +7,6 @@ import org.openmole.plotlyjs.PlotlyImplicits.*
 
 import scala.scalajs.js.JSConverters.*
 import scala.scalajs.js
-import com.raquo.laminar.api.L.*
 object ParallelPlot:
 
   def apply(

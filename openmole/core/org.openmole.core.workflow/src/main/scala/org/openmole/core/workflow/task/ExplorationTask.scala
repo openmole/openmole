@@ -24,11 +24,8 @@ import org.openmole.core.workflow.mole.{ Mole, MoleCapsule, Sources, Hooks }
 import org.openmole.core.workflow.sampling._
 
 import scala.collection.immutable.TreeMap
-import scala.collection.mutable.ArrayBuffer
-import cats.implicits._
 import org.openmole.core.setter._
 
-import scala.collection.mutable
 
 /**
  * ExplorationTask is a wrapper for a sampling
@@ -73,7 +70,7 @@ object ExplorationTask:
        variablesValues.map { (k, v) =>
          try Variable.unsecure(k.toArray, v)
          catch
-           case e: ArrayStoreException => throw new UserBadDataError("Cannot fill factor values in " + k.toArray + ", values " + v)
+           case _: ArrayStoreException => throw new UserBadDataError("Cannot fill factor values in " + k.toArray + ", values " + v)
        }: Context
      } set (
        inputs ++= sampling().inputs.toSeq,

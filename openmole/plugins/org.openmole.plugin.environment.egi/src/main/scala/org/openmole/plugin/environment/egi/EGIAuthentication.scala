@@ -20,7 +20,6 @@ package org.openmole.plugin.environment.egi
 import java.io.{ File, _ }
 
 import gridscale.authentication.P12Authentication
-import gridscale.egi._
 import gridscale.http.HTTP
 import org.openmole.core.authentication._
 import org.openmole.tool.crypto.Cypher
@@ -28,10 +27,8 @@ import java.util.zip.GZIPInputStream
 
 import org.openmole.core.exception._
 import org.openmole.core.fileservice._
-import org.openmole.core.outputmanager.OutputManager
 import org.openmole.tool.file._
 import org.openmole.tool.logger.JavaLogger
-import org.openmole.tool.stream._
 import org.openmole.core.preference._
 import org.openmole.core.workspace.Workspace
 import org.openmole.tool.archive.*
@@ -41,7 +38,6 @@ import org.openmole.core.json.given
 
 object EGIAuthentication extends JavaLogger {
 
-  import Log._
 
   val updatedFile = ".updated"
 

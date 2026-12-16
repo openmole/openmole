@@ -27,7 +27,6 @@ import org.apache.http.impl.client.HttpClients
 import org.apache.http.impl.conn.BasicHttpClientConnectionManager
 import org.apache.http.client.methods.{CloseableHttpResponse, HttpGet}
 import org.apache.http.message.BasicHeader
-import org.bouncycastle.mime.Headers
 
 import java.io.InputStream
 import java.net.URI

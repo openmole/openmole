@@ -17,7 +17,7 @@ package org.openmole.gui.client.tool.bootstrapnative
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 import org.scalajs.dom.raw.Event
 import bsn.*
 import org.openmole.gui.client.tool.randomId
@@ -126,7 +126,7 @@ object Selector {
       def onClickOutside(f: () => Unit) =
         org.scalajs.dom.document.addEventListener(
           "mousedown",
-          (e: org.scalajs.dom.Event) => f()
+          (_: org.scalajs.dom.Event) => f()
         )
 
     selector.ref.onClickOutside(() => close)

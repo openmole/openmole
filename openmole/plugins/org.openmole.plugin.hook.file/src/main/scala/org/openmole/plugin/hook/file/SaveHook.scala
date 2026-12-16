@@ -26,9 +26,7 @@ import org.openmole.core.argument.*
 import org.openmole.core.serializer.*
 import org.openmole.core.setter.*
 import org.openmole.core.workflow.hook.{Hook, HookExecutionContext}
-import org.openmole.core.workflow.mole.*
 import org.openmole.core.workflow.validation.*
-import org.openmole.tool.random.*
 import org.openmole.tool.file.*
 
 object SaveHook {

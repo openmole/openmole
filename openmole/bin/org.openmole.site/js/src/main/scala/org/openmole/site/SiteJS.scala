@@ -3,7 +3,6 @@ package org.openmole.site
 import scala.scalajs.js.annotation._
 import scala.scalajs.js.Dynamic.{literal => lit}
 import scala.scalajs.js
-import scala.scalajs.js.annotation.JSExportTopLevel
 import com.raquo.laminar.api.L._
 import org.scalajs.dom
 import org.scalajs.dom.document

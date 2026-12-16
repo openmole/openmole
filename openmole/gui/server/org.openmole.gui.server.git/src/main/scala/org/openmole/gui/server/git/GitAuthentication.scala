@@ -17,7 +17,6 @@ package org.openmole.gui.server.git
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.openmole.gui.shared.data.GitPrivateKeyAuthenticationData
 import org.openmole.tool.file.*
 
 object GitAuthentication:

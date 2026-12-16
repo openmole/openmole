@@ -17,31 +17,54 @@ package org.openmole.gui.client.ext
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.scalajs.dom.raw.Event
+import org.scalajs.dom.Event
 import com.raquo.laminar.api.L.*
+import com.raquo.laminar.codecs.BooleanAsAttrPresenceCodec
 
 import scala.scalajs.js
 import scala.scalajs.js.Date
 
 object ClientUtil:
-  def longToDate(date: Long) = s"${new Date(date).toLocaleDateString}, ${new Date(date).toLocaleTimeString}"
+  def longToDate(date: Long) = s"${new Date(date).toLocaleDateString()}, ${new Date(date).toLocaleTimeString()}"
 
   implicit class TagCollapserOnClickRX(triggerCondition: Signal[Boolean]):
     def expandDiv(inner: HtmlElement, onended: () => Unit = () => {}) =
       val expanded = div(
         cls := "hidden-div",
-        cls.toggle("expanded") <-- triggerCondition,
+        cls("expanded") <-- triggerCondition,
         inner
       )
 
-      expanded.ref.addEventListener("transitionend", (e: Event) => { onended() })
+      expanded.ref.addEventListener("transitionend", (_: Event) => {
+        onended()
+      })
       expanded
 
   def toJSObject(pluginFactory: GUIPluginFactory) = new js.Object {
-    val factory = pluginFactory
+    pluginFactory
   }
 
   def errorTextArea(content: String) =
     val errorStyle = Seq(height := "400px", padding := "10px", overflowWrap.breakWord, overflow.hidden, width := "100%", border := "0px")
     textArea(errorStyle, content)
 
+
+  val webkitdirectory = new HtmlAttr[Boolean]("webkitdirectory", BooleanAsAttrPresenceCodec)
+  val mozdirectory = new HtmlAttr[Boolean]("mozdirectory", BooleanAsAttrPresenceCodec)
+
+  def fileInput(/*file: Var[Option[String]],*/ todo: Input=> Unit, directory: Boolean = false)(using api: ServerAPI, path: BasePath): Input =
+
+    val ipt: Input =
+      input(
+        `type` := "file",
+        display.none,
+        webkitdirectory := directory,
+        mozdirectory := directory,
+        multiple := true,
+      )
+
+    ipt.ref.addEventListener(
+      "change",
+      (_: org.scalajs.dom.Event) => todo(ipt))
+
+    ipt

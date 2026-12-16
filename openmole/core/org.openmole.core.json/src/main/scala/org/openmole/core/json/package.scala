@@ -109,7 +109,6 @@ package object json:
       case (value: JArray, Val.caseBoolean(v)) if unwrapArrays => Variable(v, jValueToBoolean(value.arr.head))
 
       case (value: JArray, v) =>
-        import scala.jdk.CollectionConverters._
 
         def jValueToValue(value: Any, arrayType: Class[?]) =
           (value, arrayType) match
@@ -119,7 +118,7 @@ package object json:
             case (value: JValue, c) if c == classOf[Boolean] => jValueToBoolean(value)
             case (value: JValue, c) if c == classOf[String] => jValueToString(value)
             case (value: JValue, c) if c == classOf[java.io.File] => jValueToFile(value)
-            case (jValue, c) =>
+            case (jValue, _) =>
               (jValue, default) match
                 case (value: JValue, Some(serializer)) => serializer(value, arrayType)
                 case _ => throw new UserBadDataError(s"Can not fetch value $value of type ${value.getClass} to type ${arrayType}")
@@ -146,9 +145,7 @@ package object json:
   lazy val objectMapper =
     import org.json4s.jackson.Json4sScalaModule
     import com.fasterxml.jackson.core.*
-    import com.fasterxml.jackson.core.json.*
     import com.fasterxml.jackson.databind.*
-    import com.fasterxml.jackson.module.scala.*
 
     val m = JsonMapper.builder()
       .addModule(DefaultScalaModule)
@@ -169,7 +166,6 @@ package object json:
 
 
   lazy val jsonParser =
-    import com.fasterxml.jackson.databind.*
 
     val jsonMethods = new org.json4s.jackson.JsonMethods:
       override def mapper = objectMapper

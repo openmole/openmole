@@ -19,7 +19,7 @@ package org.openmole.core.event
 
 import java.util.concurrent.atomic.AtomicLong
 
-import scala.collection.mutable.{ ListBuffer, WeakHashMap }
+import scala.collection.mutable.WeakHashMap
 
 object EventDispatcher:
   type Listner[T] = PartialFunction[(T, Event[T]), Unit]

@@ -1,10 +1,10 @@
 package org.openmole.gui.client.tool.bootstrapnative
 
-import com.raquo.laminar.api.L.{*, given}
-import Sorting.*
+import com.raquo.laminar.api.L.*
 import Table.{Column, DataContent}
 import bsn.*
 import org.openmole.gui.client.tool.randomId
+import org.openmole.gui.client.tool.Tools.*
 
 import scala.util.Try
 
@@ -136,7 +136,7 @@ object Table {
     def rowRender(rowID: RowID, initialRow: Row, rowStream: Signal[Row]): HtmlElement = {
 
       initialRow match {
-        case br: BasicRow =>
+        case _: BasicRow =>
           tr(bsTableStyle.rowStyle,
             backgroundColor <-- selected.signal.map {
               s => if (Some(initialRow.rowID) == s) bsTableStyle.selectionColor else ""
@@ -144,7 +144,7 @@ object Table {
             onClick --> (_ => if (showSelection) selected.set(Some(initialRow.rowID))),
             children <-- rowStream.map(r => r.tds)
           )
-        case er: ExpandedRow =>
+        case _: ExpandedRow =>
           tr(
             child <-- rowStream.map(rs => rs.tds.head)
           )
@@ -297,7 +297,7 @@ object Table {
       val lastRow = initialRows.last
 
       lastRow match {
-        case br: BasicRow => copy(initialRows = initialRows.appended(ExpandedRow(element, signal)))
+        case _: BasicRow => copy(initialRows = initialRows.appended(ExpandedRow(element, signal)))
         case _ => this
       }
     }

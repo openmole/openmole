@@ -27,7 +27,7 @@ import org.scalajs.linker.*
 import java.io.File
 import org.openmole.tool.file.*
 import org.openmole.core.workspace.*
-import org.scalajs.logging.{NullLogger, ScalaConsoleLogger}
+import org.scalajs.logging.ScalaConsoleLogger
 import org.openmole.core.networkservice.*
 import org.openmole.core.threadprovider.ThreadProvider
 

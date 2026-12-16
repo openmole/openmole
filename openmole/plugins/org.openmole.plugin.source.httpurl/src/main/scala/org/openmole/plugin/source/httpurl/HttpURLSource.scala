@@ -19,7 +19,6 @@ package org.openmole.plugin.source.httpurl
 
 import org.openmole.core.dsl._
 import org.openmole.core.dsl.extension._
-import org.openmole.core.networkservice._
 
 import java.io.File
 

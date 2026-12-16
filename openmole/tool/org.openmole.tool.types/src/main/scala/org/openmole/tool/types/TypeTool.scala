@@ -17,14 +17,8 @@
 
 package org.openmole.tool.types
 
-import java.util
 import scala.annotation.tailrec
-import scala.collection.mutable
-import scala.collection.mutable.ListBuffer
-import java.lang.reflect.{Type as JType, Array as _, *}
-import javax.swing.JToolBar.Separator
 import scala.reflect.ClassTag
-import scala.reflect.Manifest.{arrayType, classType, intersectionType, wildcardType}
 
 object TypeTool:
 
@@ -102,7 +96,7 @@ object TypeTool:
 
   def assignable(from: Manifest[?], to: Manifest[?]): Boolean =
     unArrayify(from, to) match
-      case (c1, c2, _) =>
+      case (_, _, _) =>
         val eqFrom = classEquivalence(from.runtimeClass).map(_.manifest).getOrElse(from)
         val eqTo = classEquivalence(to.runtimeClass).map(_.manifest).getOrElse(to)
         eqTo.runtimeClass.isAssignableFrom(eqFrom.runtimeClass)

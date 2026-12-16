@@ -19,7 +19,6 @@ package org.openmole.gui.shared.api
 
 
 import sttp.tapir.*
-import sttp.model.*
 import sttp.tapir.generic.auto.*
 import sttp.tapir.json.circe.*
 import io.circe.generic.auto.*

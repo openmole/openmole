@@ -19,9 +19,8 @@ package org.openmole.core.project
 
 import org.openmole.core.compiler._
 import org.openmole.core.dsl._
-import org.openmole.core.exception.InternalProcessingError
 import org.openmole.core.fileservice.FileService
-import org.openmole.core.pluginregistry.{ PluginInfo, PluginRegistry }
+import org.openmole.core.pluginregistry.PluginRegistry
 import org.openmole.core.workspace.TmpDirectory
 
 object OpenMOLEREPL:

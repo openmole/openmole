@@ -18,20 +18,8 @@
 package org.openmole.core.workspace
 
 import java.util.UUID
-import java.util.concurrent.atomic.AtomicLong
-import java.util.logging.Level
-import java.util.logging.Logger
-import org.jasypt.util.text.*
-import org.openmole.core.event.{Event, EventDispatcher}
-import org.openmole.core.exception.{InternalProcessingError, UserBadDataError}
-import org.openmole.tool.types.*
-import org.openmole.tool.crypto.Certificate
+import org.openmole.core.event.Event
 import org.openmole.tool.file.*
-import org.openmole.core.workspace.Workspace.{fixedDir, fixedPostfix, fixedPrefix}
-import org.openmole.tool.network.fixHostName
-import org.openmole.tool.random
-import org.openmole.tool.random.Random
-import org.openmole.tool.random.Random.*
 
 import java.io.FileOutputStream
 

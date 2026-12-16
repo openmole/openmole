@@ -19,12 +19,8 @@ package org.openmole.core.argument
 
 import java.io.InputStream
 
-import org.openmole.core.context.{ Context, Val }
 import org.openmole.core.exception.UserBadDataError
-import org.openmole.core.fileservice.FileService
-import org.openmole.core.workspace.TmpDirectory
 import org.openmole.tool.stream.{ StringInputStream, StringOutputStream }
-import org.openmole.tool.random._
 
 import scala.collection.mutable.ListBuffer
 import scala.util.Try
@@ -129,7 +125,7 @@ object ExpandedString {
         Try(code.toDouble).toOption orElse
           Try(code.toLong).toOption orElse
           Try(code.toLowerCase.toBoolean).toOption match {
-            case Some(v) => true
+            case Some(_) => true
             case None    => false
           }
       }

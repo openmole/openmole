@@ -1,26 +1,19 @@
 package org.openmole.gui.client.core
 
-import com.raquo.laminar.DomApi
 
-import java.util.concurrent.atomic.AtomicBoolean
-import scala.util.{Failure, Success}
+import scala.util.Success
 import org.openmole.gui.client.ext.*
 
-import scala.scalajs.js.timers.*
 import scala.concurrent.ExecutionContext.Implicits.global
 import org.openmole.gui.shared.data.ErrorData
 import org.openmole.gui.shared.data.*
-import org.openmole.gui.client.core.files.{OMSContent, TabContent}
-import org.openmole.gui.client.tool.{Component, OMTags}
+import org.openmole.gui.client.tool.Tools.*
+import org.openmole.gui.client.tool.Component
 import org.openmole.gui.shared.data.ExecutionState.{BuildStage, CapsuleExecution, Failed}
-import com.raquo.laminar.api.L.{*, given}
+import com.raquo.laminar.api.L.*
 import com.raquo.laminar.api.features.unitArrows
-import com.raquo.laminar.api.Laminar
 import com.raquo.laminar.nodes.ReactiveElement
-import org.openmole.gui.client.core.Panels.ExpandablePanel
 import org.openmole.gui.client.ext.ClientUtil
-import org.openmole.gui.shared.api.*
-import org.openmole.gui.shared.data.ErrorData.stackTrace
 import org.scalajs.dom.HTMLDivElement
 
 import org.openmole.gui.client.tool.bootstrapnative.bsn.*
@@ -331,10 +324,7 @@ class ExecutionPanel:
         .unshowSelection
         .render.render.amend(idAttr := "exec")
 
-    def envErrorLevelToColor(level: ErrorStateLevel) =
-      level match
-        case ErrorStateLevel.Error => "#c8102e"
-        case _ => "#555"
+    
 
     def environmentRow(executionId: ExecutionId, e: EnvironmentState) =
       val openEnvironmentErrors: Var[Boolean] = Var(false)

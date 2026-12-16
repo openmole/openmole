@@ -17,7 +17,7 @@
 
 package org.openmole.console
 
-import java.io.{File, IOException, StringReader}
+import java.io.{File, IOException}
 import java.util.logging.Level
 import org.openmole.core.buildinfo
 import org.openmole.core.compiler.*
@@ -29,17 +29,12 @@ import org.openmole.core.project.*
 import org.openmole.core.workflow.execution.Environment
 import org.openmole.core.workflow.mole.{Mole, MoleExecution, MoleServices}
 import org.openmole.core.workflow.validation.Validation
-import org.openmole.core.module
 import org.openmole.core.pluginmanager.PluginManager
 import org.openmole.core.preference.Preference
-import org.openmole.core.replication.ReplicaCatalog
-import org.openmole.core.threadprovider.ThreadProvider
 import org.openmole.core.workspace.{TmpDirectory, Workspace}
-import org.openmole.core.services.*
 import org.openmole.tool.cache.KeyValueCache
 import org.openmole.tool.crypto.Cypher
-import org.openmole.tool.random.{RandomProvider, Seeder}
-import org.openmole.tool.file.*
+import org.openmole.tool.random.RandomProvider
 import org.jline.terminal.Terminal
 import org.openmole.tool.logger.Prettifier
 
@@ -213,7 +208,7 @@ class Command(val console: REPL, val variables: ConsoleVariables, val terminal: 
       else
         Console.dealWithLoadError(org.openmole.core.module.install(toInstall), interactive = true) match
           case Seq() => println("The module(s) has/have been successfully installed, please restart the console to enable it/them.")
-          case e => println("There was some errors during the installation, please restart the console to enable the installed module(s).")
+          case _ => println("There was some errors during the installation, please restart the console to enable the installed module(s).")
 
 
 }

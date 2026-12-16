@@ -1,13 +1,13 @@
 package org.openmole.gui.client.core
 
 import org.openmole.gui.shared.data.*
-import org.scalajs.dom.raw.HTMLElement
+import org.scalajs.dom.HTMLElement
 import com.raquo.laminar.api.L._
 import org.openmole.gui.client.ext
 
 import scala.scalajs.concurrent.JSExecutionContext.Implicits.queue
 import scala.concurrent.Future
-import scala.util.{ Failure, Success }
+import scala.util.{Failure, Success}
 
 /*
  * Copyright (C) 22/12/15 // mathieu.leclaire@openmole.org
@@ -31,20 +31,20 @@ object Waiter {
 
   implicit def fTStateToClientTState[S](f: Future[S]): FutureWaiter[S] = new FutureWaiter(f)
 
-  def waiter(foregroundColor: String = "black") = 
+  def waiter(foregroundColor: String = "black") =
     div(cls := "spinner-wave", div(backgroundColor := foregroundColor), div(backgroundColor := foregroundColor), div(backgroundColor := foregroundColor))
 
 
-  def doOrWait(actionDiv: Div, action: () => Option[Future[_]], onSuccess: ()=> Unit, waiter: Div = Waiter.waiter()) = 
+  def doOrWait(actionDiv: Div, action: () => Option[Future[?]], onSuccess: () => Unit, waiter: Div = Waiter.waiter()) =
     val processing: Var[Boolean] = Var(false)
     div(
-      child <-- processing.signal.map: p=> 
+      child <-- processing.signal.map: p =>
         p match
-          case true=> waiter
-          case false=> actionDiv.amend(
-            onClick --> { _=>
+          case true => waiter
+          case false => actionDiv.amend(
+            onClick --> { _ =>
               processing.set(true)
-              action().foreach: a=> 
+              action().foreach: a =>
                 a.foreach: _ =>
                   processing.set(false)
                   onSuccess()
@@ -57,8 +57,24 @@ import Waiter._
 
 class ProcessStateWaiter(processingState: Var[ProcessState]) {
 
-  def withTransferWaiter[T <: HTMLElement](foregroundColor: String = "black")(f: ProcessState => HtmlElement): HtmlElement = {
+  def withTransferState[T <: HtmlElement](f: ProcessState => HtmlElement): HtmlElement =
+    div(
+      child <-- processingState.signal.map { pState =>
+        val ratio = pState.ratio
+        val waiterSpan = div(
+          if (ratio == 0 || ratio == 100) span()
+          else span(ratio + " %")
+        )
 
+        pState match {
+          case (Processing(_) | Finalizing(_, _)) => waiterSpan
+          case (Processed(_)) => f(pState)
+          case _ => div()
+        }
+      }
+    )
+
+  def withTransferWaiter[T <: HTMLElement](foregroundColor: String = "black")(f: ProcessState => HtmlElement): HtmlElement =
     div(
       child <-- processingState.signal.map { pState =>
         val ratio = pState.ratio
@@ -70,22 +86,22 @@ class ProcessStateWaiter(processingState: Var[ProcessState]) {
         )
 
         pState match {
-          case x @ (Processing(_) | Finalizing(_, _)) => waiterSpan
-          case y @ (Processed(_))                     => f(pState)
-          case _                                      => div()
+          case (Processing(_) | Finalizing(_, _)) => waiterSpan
+          case (Processed(_)) => f(pState)
+          case _ => div()
         }
       }
     )
-  }
+
 }
 
 class FutureWaiter[S](waitingForFuture: Future[S]) {
 
   def withFutureWaiter[T <: HTMLElement](
-    waitingString:    String,
-    onsuccessElement: HtmlElement,
-    foregroundColor: String = "black"
-  ): HtmlElement = {
+                                          waitingString: String,
+                                          onsuccessElement: HtmlElement,
+                                          foregroundColor: String = "black"
+                                        ): HtmlElement = {
 
     val processing: Var[HtmlElement] = Var(waiter(foregroundColor))
     waitingForFuture.andThen {
@@ -99,10 +115,10 @@ class FutureWaiter[S](waitingForFuture: Future[S]) {
   }
 
   def withFutureWaiterAndSideEffect[T <: HTMLElement](
-    waitingString:    String,
-    onsuccessElement: S => Any,
-    foregroundColor: String = "black"
-  ): HtmlElement = {
+                                                       waitingString: String,
+                                                       onsuccessElement: S => Any,
+                                                       foregroundColor: String = "black"
+                                                     ): HtmlElement = {
 
     val processing: Var[HtmlElement] = Var(waiter(foregroundColor))
     waitingForFuture.andThen {
