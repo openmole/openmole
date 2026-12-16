@@ -28,6 +28,5 @@ class Activator extends BundleActivator:
 
     PluginRegistry.register(
       this,
-      nameSpaces = Vector(this.getClass.getPackage),
       highLight = keyWords)
 
